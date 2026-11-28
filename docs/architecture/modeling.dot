@@ -15,7 +15,7 @@ measure [label="MeasurementRegistry\npure versioned Measurement strategies", fil
 train [label="TrainingPipeline / EvaluationPipeline\nscenario · splits · output · backend", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-training-pipeline-py", target="_top", tooltip="src/zombie_sim/training_pipeline.py"];
 backend [label="LearningBackend protocol\nRecurrentPPOBackend", fillcolor="#fff0d8", URL="code-index.html#src-zombie-sim-training-pipeline-py", target="_top", tooltip="src/zombie_sim/training_pipeline.py"];
 learning [label="ControlledAgentEnv / DecisionBatchAEC\nCandidateCodec / LearnedModel\nbyte-preserved learning kernels", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-learning-py", target="_top", tooltip="src/zombie_sim/learning.py"];
-builtin [label="HumanDefaultModel / ZombieDefaultModel\nRandomLegalModel / UtilityModel\nbyte-preserved policy kernels", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-policies-py", target="_top", tooltip="src/zombie_sim/policies.py"];
+builtin [label="HumanDefaultModel / ZombieDefaultModel\nRandomLegalModel / UtilityModel\nperceived RoutingWorkspace reuse", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-policies-py", target="_top", tooltip="src/zombie_sim/policies.py"];
 framework -> builder [label="", style="solid"];
 framework -> experiment [label="", style="solid"];
 framework -> registry [label="", style="solid"];

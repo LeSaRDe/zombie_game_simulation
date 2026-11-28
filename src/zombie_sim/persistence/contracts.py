@@ -35,6 +35,11 @@ class AtomicCommitPort(Protocol):
     def resolve_transaction(self, transaction_id: str) -> CommitResult | None: ...
 
 
+class SceneHistoryPort(Protocol):
+    """Optional compact read capability; callers support full-history fallback."""
+    def scene_at(self, time=None, revision=None, *, check_cancelled=None): ...
+
+
 class HistoryQueryPort(Protocol):
     """Detached records and bounded cursors; SQL/compression stay in adapters."""
     @property

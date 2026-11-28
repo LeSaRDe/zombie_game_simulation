@@ -1,38 +1,38 @@
 {
-  "definitions": 438,
-  "implementation_definitions": 324,
-  "verification_definitions": 114,
+  "definitions": 459,
+  "implementation_definitions": 332,
+  "verification_definitions": 127,
   "by_language": {
-    "Python": 410,
-    "TypeScript": 28
+    "Python": 429,
+    "TypeScript": 30
   },
   "by_group": {
     "examples": 2,
-    "gui": 28,
-    "verification": 114,
+    "gui": 30,
+    "verification": 127,
     "operations": 7,
-    "engine": 24,
+    "engine": 26,
     "application": 22,
-    "persistence": 25,
+    "persistence": 27,
     "analysis": 19,
     "domain": 92,
-    "models": 11,
+    "models": 13,
     "rules": 55,
     "contracts": 8,
     "learning": 10,
     "state": 21
   },
   "by_kind": {
-    "class": 283,
-    "interface": 9,
+    "class": 299,
+    "interface": 10,
     "abstract class": 4,
-    "exception": 25,
+    "exception": 28,
     "dataclass": 99,
-    "protocol": 18
+    "protocol": 19
   },
-  "reviewed_relationships": 268,
-  "declared_inheritance_and_implements": 218,
-  "external_base_references": 23,
+  "reviewed_relationships": 280,
+  "declared_inheritance_and_implements": 231,
+  "external_base_references": 24,
   "scope": "All named Python class declarations and TypeScript class/interface declarations in source roots; includes nested classes and verification code. External dependency implementations, historical artifacts, generated bundles, pure functions, anonymous runtime-generated types and TS type aliases are not project class definitions.",
   "source_roots": [
     "src/zombie_sim",
@@ -51,15 +51,15 @@
       "name": "overview"
     },
     "application-all": {
-      "classes": 322,
+      "classes": 330,
       "boundary_classes": 0,
-      "relationships": 375,
+      "relationships": 387,
       "name": "application-all"
     },
     "whole-project": {
-      "classes": 438,
-      "boundary_classes": 23,
-      "relationships": 486,
+      "classes": 459,
+      "boundary_classes": 24,
+      "relationships": 511,
       "name": "whole-project"
     },
     "domain": {
@@ -70,8 +70,8 @@
     },
     "rules": {
       "classes": 55,
-      "boundary_classes": 15,
-      "relationships": 82,
+      "boundary_classes": 19,
+      "relationships": 86,
       "name": "rules"
     },
     "state": {
@@ -81,9 +81,9 @@
       "name": "state"
     },
     "engine": {
-      "classes": 24,
-      "boundary_classes": 25,
-      "relationships": 44,
+      "classes": 26,
+      "boundary_classes": 26,
+      "relationships": 49,
       "name": "engine"
     },
     "contracts": {
@@ -93,27 +93,27 @@
       "name": "contracts"
     },
     "models": {
-      "classes": 11,
+      "classes": 13,
       "boundary_classes": 11,
-      "relationships": 24,
+      "relationships": 25,
       "name": "models"
     },
     "persistence": {
-      "classes": 25,
+      "classes": 27,
       "boundary_classes": 12,
-      "relationships": 39,
+      "relationships": 43,
       "name": "persistence"
     },
     "application": {
       "classes": 22,
-      "boundary_classes": 14,
-      "relationships": 60,
+      "boundary_classes": 15,
+      "relationships": 61,
       "name": "application"
     },
     "analysis": {
       "classes": 19,
-      "boundary_classes": 10,
-      "relationships": 30,
+      "boundary_classes": 12,
+      "relationships": 32,
       "name": "analysis"
     },
     "learning": {
@@ -123,9 +123,9 @@
       "name": "learning"
     },
     "gui": {
-      "classes": 28,
+      "classes": 30,
       "boundary_classes": 0,
-      "relationships": 12,
+      "relationships": 13,
       "name": "gui"
     },
     "operations": {
@@ -141,9 +141,9 @@
       "name": "examples"
     },
     "verification": {
-      "classes": 114,
-      "boundary_classes": 26,
-      "relationships": 75,
+      "classes": 127,
+      "boundary_classes": 31,
+      "relationships": 87,
       "name": "verification"
     }
   }

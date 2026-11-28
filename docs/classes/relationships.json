@@ -6,7 +6,7 @@
     "label": "events / decisions / random_draws",
     "source_multiplicity": "",
     "target_multiplicity": "*",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": "Three ledger views attached by attach_histories; root class stores them."
   },
   {
@@ -16,7 +16,7 @@
     "label": "_pool",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": "Created lazily by DecisionService through coordinator context; runtime close owns shutdown."
   },
   {
@@ -26,7 +26,7 @@
     "label": "history",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/storage.py:498",
+    "evidence": "src/zombie_sim/storage.py:512",
     "note": "Injected History may be shared; close() forwards closure. SQLiteStore creates its own instance."
   },
   {
@@ -36,7 +36,7 @@
     "label": "history",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/storage.py:569",
+    "evidence": "src/zombie_sim/storage.py:583",
     "note": ""
   },
   {
@@ -46,7 +46,7 @@
     "label": "structural store contract",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/storage.py:498",
+    "evidence": "src/zombie_sim/storage.py:512",
     "note": ""
   },
   {
@@ -266,7 +266,7 @@
     "label": "batch decision contract",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/policies.py:568",
+    "evidence": "src/zombie_sim/policies.py:578",
     "note": ""
   },
   {
@@ -276,7 +276,7 @@
     "label": "scores candidate records",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/policies.py:568",
+    "evidence": "src/zombie_sim/policies.py:578",
     "note": "Candidates are transient generated decision inputs, not owned fields."
   },
   {
@@ -307,7 +307,7 @@
     "source_multiplicity": "1",
     "target_multiplicity": "1",
     "evidence": "src/zombie_sim/config.py:114",
-    "note": "Dependency is indirect through make_agent \u2192 DEFAULT_AGENT_FACTORY.create; field agent_factory is a callable, not necessarily an AgentFactory object."
+    "note": "Dependency is indirect through make_agent → DEFAULT_AGENT_FACTORY.create; field agent_factory is a callable, not necessarily an AgentFactory object."
   },
   {
     "source": "src/zombie_sim/config.py::ConfigurationService",
@@ -736,7 +736,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -746,7 +746,7 @@
     "label": "workers",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -756,7 +756,7 @@
     "label": "configuration",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -766,7 +766,7 @@
     "label": "metrics",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -776,7 +776,7 @@
     "label": "comparisons",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -786,7 +786,7 @@
     "label": "timelines",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -796,7 +796,7 @@
     "label": "visualization",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -806,7 +806,7 @@
     "label": "queries",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": ""
   },
   {
@@ -816,7 +816,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:487",
+    "evidence": "src/zombie_sim/application.py:593",
     "note": ""
   },
   {
@@ -826,7 +826,7 @@
     "label": "spawns process entry",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:487",
+    "evidence": "src/zombie_sim/application.py:593",
     "note": "Separate process through _run_worker; no RunWorker object is held by the parent supervisor."
   },
   {
@@ -856,7 +856,7 @@
     "label": "history_factory",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:395",
+    "evidence": "src/zombie_sim/application.py:501",
     "note": "Stores the factory/class, not one persistent History instance."
   },
   {
@@ -866,7 +866,7 @@
     "label": "history(run_id) creates read-only reader",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": "Returned reader is caller-owned; cached readers belong to HistoryQueryService."
   },
   {
@@ -876,7 +876,7 @@
     "label": "cohort survival through compatibility functions",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:791",
+    "evidence": "src/zombie_sim/application.py:906",
     "note": ""
   },
   {
@@ -886,7 +886,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:585",
+    "evidence": "src/zombie_sim/application.py:697",
     "note": ""
   },
   {
@@ -896,7 +896,7 @@
     "label": "visualization",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:585",
+    "evidence": "src/zombie_sim/application.py:697",
     "note": ""
   },
   {
@@ -906,7 +906,7 @@
     "label": "_head_all_readers / cache",
     "source_multiplicity": "",
     "target_multiplicity": "*",
-    "evidence": "src/zombie_sim/application.py:585",
+    "evidence": "src/zombie_sim/application.py:697",
     "note": "Eight cached slots plus temporary readers for requests when all cached readers are busy; retired readers are closed."
   },
   {
@@ -1393,7 +1393,7 @@
     "kind": "composition",
     "label": "declared continuation fields",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1402,7 +1402,7 @@
     "kind": "composition",
     "label": "committed state owner",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1411,7 +1411,7 @@
     "kind": "aggregation",
     "label": "injected/default game rules",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1420,7 +1420,7 @@
     "kind": "composition",
     "label": "compatible persistence components",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1429,7 +1429,7 @@
     "kind": "aggregation",
     "label": "backend factory",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": "Injected factory contract; the default implementation is PersistenceBundleFactory."
   },
   {
@@ -1438,7 +1438,7 @@
     "kind": "composition",
     "label": "execution and compatibility services",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1447,7 +1447,7 @@
     "kind": "aggregation",
     "label": "execution component bindings",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1456,7 +1456,7 @@
     "kind": "composition",
     "label": "dated observation/research projection",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1465,7 +1465,7 @@
     "kind": "dependency",
     "label": "stage continuation for publication",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1474,7 +1474,7 @@
     "kind": "dependency",
     "label": "typed operation request",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -1546,7 +1546,7 @@
     "kind": "dependency",
     "label": "heap order; exact time and phases",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/core/scheduler.py:12",
+    "evidence": "src/zombie_sim/core/scheduler.py:13",
     "note": ""
   },
   {
@@ -1555,7 +1555,7 @@
     "kind": "dependency",
     "label": "local observations through facade",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/core/decisions.py:13",
+    "evidence": "src/zombie_sim/core/decisions.py:14",
     "note": ""
   },
   {
@@ -1564,7 +1564,7 @@
     "kind": "dependency",
     "label": "submit inferred proposals through facade",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/core/decisions.py:13",
+    "evidence": "src/zombie_sim/core/decisions.py:14",
     "note": ""
   },
   {
@@ -1591,7 +1591,7 @@
     "kind": "aggregation",
     "label": "reviewed handler definitions",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:394",
+    "evidence": "src/zombie_sim/game_rules/session.py:417",
     "note": ""
   },
   {
@@ -1600,7 +1600,7 @@
     "kind": "dependency",
     "label": "create isolated draft workspace",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/game_rules/session.py:394",
+    "evidence": "src/zombie_sim/game_rules/session.py:417",
     "note": ""
   },
   {
@@ -1609,7 +1609,7 @@
     "kind": "dependency",
     "label": "return immutable plan",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/game_rules/session.py:394",
+    "evidence": "src/zombie_sim/game_rules/session.py:417",
     "note": ""
   },
   {
@@ -1618,7 +1618,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1627,7 +1627,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1636,7 +1636,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1645,7 +1645,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1654,7 +1654,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1663,7 +1663,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1672,7 +1672,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1681,7 +1681,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1690,7 +1690,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1699,7 +1699,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1708,7 +1708,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1717,7 +1717,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1726,7 +1726,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1735,7 +1735,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1744,7 +1744,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1753,7 +1753,7 @@
     "kind": "composition",
     "label": "per-plan collaborator",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -1762,7 +1762,7 @@
     "kind": "aggregation",
     "label": "shared stateless handlers",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/game_rules/session.py:106",
+    "evidence": "src/zombie_sim/game_rules/session.py:129",
     "note": ""
   },
   {
@@ -2104,7 +2104,7 @@
     "kind": "association",
     "label": "immutable aggregate",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/state_management/world.py:131",
+    "evidence": "src/zombie_sim/state_management/world.py:132",
     "note": ""
   },
   {
@@ -2113,7 +2113,7 @@
     "kind": "association",
     "label": "read base",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/state_management/world.py:194",
+    "evidence": "src/zombie_sim/state_management/world.py:195",
     "note": ""
   },
   {
@@ -2122,7 +2122,7 @@
     "kind": "dependency",
     "label": "typed changed entities only",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/state_management/world.py:194",
+    "evidence": "src/zombie_sim/state_management/world.py:195",
     "note": ""
   },
   {
@@ -2383,7 +2383,7 @@
     "kind": "association",
     "label": "shared immutable base",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/state_management/world.py:194",
+    "evidence": "src/zombie_sim/state_management/world.py:195",
     "note": ""
   },
   {
@@ -2392,7 +2392,7 @@
     "kind": "composition",
     "label": "materialized local overlays",
     "target_multiplicity": "*",
-    "evidence": "src/zombie_sim/state_management/world.py:194",
+    "evidence": "src/zombie_sim/state_management/world.py:195",
     "note": ""
   },
   {
@@ -2419,7 +2419,7 @@
     "kind": "realization",
     "label": "structural read contract",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/storage.py:498",
+    "evidence": "src/zombie_sim/storage.py:512",
     "note": ""
   },
   {
@@ -2428,7 +2428,7 @@
     "kind": "realization",
     "label": "structural read contract",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/storage.py:569",
+    "evidence": "src/zombie_sim/storage.py:583",
     "note": ""
   },
   {
@@ -2464,7 +2464,7 @@
     "kind": "dependency",
     "label": "creates scheduled transaction guard",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/engine.py:169",
+    "evidence": "src/zombie_sim/engine.py:181",
     "note": ""
   },
   {
@@ -2473,7 +2473,7 @@
     "kind": "dependency",
     "label": "prepares each due task through context",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/core/scheduler.py:12",
+    "evidence": "src/zombie_sim/core/scheduler.py:13",
     "note": ""
   },
   {
@@ -2547,5 +2547,125 @@
     "target_multiplicity": "1",
     "evidence": "src/zombie_sim/domain_model/profiles.py:133",
     "note": ""
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunWorker",
+    "target": "src/zombie_sim/execution/preparation_control.py::PreparationControl",
+    "kind": "composition",
+    "label": "one preparation interval",
+    "source_multiplicity": "",
+    "target_multiplicity": "0..1",
+    "evidence": "src/zombie_sim/application.py:102",
+    "note": "Managed owner supplies FIFO guarded probe and phase callback."
+  },
+  {
+    "source": "src/zombie_sim/execution/preparation_control.py::PreparationControl",
+    "target": "src/zombie_sim/engine.py::Simulation",
+    "kind": "association",
+    "label": "temporary activation",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/execution/preparation_control.py:14",
+    "note": "Operational capability excluded from durable runtime and isolated rules."
+  },
+  {
+    "source": "src/zombie_sim/execution/preparation_control.py::PreparationControl",
+    "target": "src/zombie_sim/execution/preparation_control.py::PreparationCancelled",
+    "kind": "dependency",
+    "label": "raises cancellation",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/execution/preparation_control.py:14",
+    "note": "Scheduler restores the unpublished ScheduledBoundary."
+  },
+  {
+    "source": "src/zombie_sim/core/scheduler.py::SchedulerService",
+    "target": "src/zombie_sim/execution/scheduled_boundary.py::ScheduledBoundary",
+    "kind": "dependency",
+    "label": "restore on preparation yield",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/core/scheduler.py:13",
+    "note": "Never commits a partial same-time decision batch."
+  },
+  {
+    "source": "src/zombie_sim/geometry.py::RoutingScope",
+    "target": "src/zombie_sim/geometry.py::RoutingWorkspace",
+    "kind": "composition",
+    "label": "bounded workspaces",
+    "source_multiplicity": "",
+    "target_multiplicity": "*",
+    "evidence": "src/zombie_sim/geometry.py",
+    "note": "Per-model-call context owns a configured bounded set of workspaces (default maximum eight), keyed by the exact supplied ordered geometry and bounds; policy source pins remain unchanged."
+  },
+  {
+    "source": "src/zombie_sim/storage.py::History",
+    "target": "src/zombie_sim/persistence/scene.py::SceneHistoryProjection",
+    "kind": "dependency",
+    "label": "private decoded scene",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/storage.py:157",
+    "note": "Checks full anchors/patches before omitting hidden action history from copies."
+  },
+  {
+    "source": "src/zombie_sim/persistence/memory.py::InMemoryHistory",
+    "target": "src/zombie_sim/persistence/scene.py::SceneHistoryProjection",
+    "kind": "dependency",
+    "label": "detached selected records",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/persistence/memory.py:15",
+    "note": "Full state query contract remains complete."
+  },
+  {
+    "source": "src/zombie_sim/visualization.py::VisualizationService",
+    "target": "src/zombie_sim/persistence/contracts.py::SceneHistoryPort",
+    "kind": "dependency",
+    "label": "optional scene_at",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/visualization.py:37",
+    "note": "Fallback uses HistoryQueryPort.state_at; custom projectors retain complete input."
+  },
+  {
+    "source": "src/zombie_sim/storage.py::History",
+    "target": "src/zombie_sim/persistence/contracts.py::SceneHistoryPort",
+    "kind": "realization",
+    "label": "optional scene query",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/storage.py:157",
+    "note": "Structural capability; no mandatory SDK method added."
+  },
+  {
+    "source": "src/zombie_sim/persistence/memory.py::InMemoryHistory",
+    "target": "src/zombie_sim/persistence/contracts.py::SceneHistoryPort",
+    "kind": "realization",
+    "label": "optional scene query",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/persistence/memory.py:15",
+    "note": "Structural capability; detached output."
+  },
+  {
+    "source": "gui/src/core/ReplaySession.ts::ReplaySession",
+    "target": "gui/src/core/ViewSession.ts::ViewSession",
+    "kind": "dependency",
+    "label": "injected read callback",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "gui/src/core/ReplaySession.ts:4",
+    "note": "Workspace injects generation-guarded loadView; single-flight playback demand."
+  },
+  {
+    "source": "src/zombie_sim/engine.py::Simulation",
+    "target": "src/zombie_sim/geometry.py::RoutingScope",
+    "kind": "dependency",
+    "label": "model-call routing context",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/engine.py",
+    "note": "The module-level policy-call boundary creates and disposes each transient geometry scope; no state/SDK argument changes."
   }
 ]

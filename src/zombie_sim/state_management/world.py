@@ -122,6 +122,7 @@ class _RecordCollection(Mapping):
 
     def __len__(self): return len(self.entries)
     def __iter__(self): return iter(self.entries)
+    def __contains__(self, key): return str(key) in self.entries
     def __getitem__(self, key): return _encode(self.entries[str(key)])
     def values(self): return (_encode(value) for value in self.entries.values())
     def items(self): return ((key, _encode(value)) for key, value in self.entries.items())

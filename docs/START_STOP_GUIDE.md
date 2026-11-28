@@ -308,16 +308,21 @@ resumable when otherwise valid.
 
 ### Understand acknowledgement and delays
 
-Pause and termination take effect at a committed engine boundary. An already
-running synchronous checkpoint must finish before these commands can be applied;
-large runs can therefore remain pending for a considerable time. A terminal run
-status can appear before all process cleanup has finished.
+Pause and termination take effect at a committed engine boundary. Termination
+can discard unpublished preparation and use the preceding complete boundary.
+An atomic publication or already-running synchronous checkpoint finishes safely;
+an arbitrary custom model already executing may also need to return. The GUI
+reports the current termination phase. A terminal run status can appear before
+all process cleanup has finished; wait for **Worker cleanup complete**.
 
 If a request times out, do not assume it failed. For a request issued through
 **Run commands**, use that dialog's **Retry original command** to reconcile its
-existing reference and payload. For a toolbar error, refresh and check the
-selected run's status before issuing another operation; the dialog does not
-retain toolbar requests. If another tab changed the control generation, use
+existing reference and payload. For a toolbar transport error, use **Check
+original command** to reconcile that same reference while the page is open.
+Toolbar references are not retained across a page reload; afterward check the
+selected run's status and any recorded receipt before issuing another operation.
+An acknowledged command releases the controls even while a scene is loading.
+If another tab changed the control generation, use
 **Refresh controls** before submitting a new command. Closing or refreshing a
 browser does not stop the worker.
 
@@ -693,7 +698,7 @@ commands such as `pkill python`.
 | Browser connection refused | Confirm the service terminal is still running and the browser uses its actual host and port. |
 | Existing runs are missing | Check the absolute `--experiments-dir`; a different directory is a different workspace. |
 | Run stays initializing | Check service errors and placement settings. Dense exact sampling can be slow; do not launch duplicates to retry a pending creation. |
-| Pause/terminate stays pending | Wait for current atomic work or a synchronous checkpoint; check the command result and service log. Browser disconnection does not cancel the request. |
+| Pause/terminate stays pending | Read the phase notice: a model call, atomic publication or existing checkpoint may need to finish. Check the original command receipt; browser disconnection does not cancel it. |
 | Run is paused but processes remain | This is expected. Use **Stop & save** or **Terminate without a new checkpoint** to release the worker. |
 | Stale control generation | Refresh controls, especially after another tab/client acted. Retry uncertain requests with their original ID/body. |
 | API says to establish a local session | Perform a fresh GET to obtain the service cookie, especially after a service restart. |

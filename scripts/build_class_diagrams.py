@@ -56,7 +56,7 @@ def category(path):
     if name in {"engine", "actions", "parallel", "interrupts"} or "/core/" in path: return "engine"
     if name in {"entities", "domain", "config", "config_io", "registry", "initial_state"}: return "domain"
     if name == "interfaces": return "contracts"
-    if name in {"policies", "modeling", "model_catalog", "framework"}: return "models"
+    if name in {"policies", "geometry", "modeling", "model_catalog", "framework"}: return "models"
     if name in {"learning", "training_pipeline"}: return "learning"
     if name in {"metrics", "measurements", "comparison", "cohort_survival", "timeline", "visualization", "export_jobs", "ontology_export"}: return "analysis"
     if name == "faults": return "verification"

@@ -14,7 +14,8 @@ class ObservationBuilder:
 
     def _view_agent(self, aid):
         context = self.context
-        a = context._evaluate(deepcopy(context.state["agents"][str(aid)]), context.time)
+        record = getattr(context, '_agent_record', None)
+        a = context._evaluate(record(aid) if record else deepcopy(context.state["agents"][str(aid)]), context.time)
         a.update(profile(a, stamp(context.time)))
         a["status"] = status(a)
         a["action_state"] = "DEAD" if a["life"] == 0 else "BUSY" if a.get("active_action") else "IDLE"
@@ -38,17 +39,24 @@ class ObservationBuilder:
 
     def observe(self, aid):
         context = self.context
+        check = getattr(context, '_preparation_check', None)
+        if check: check()
         observer = context._view_agent(aid)
         radius = float(observer["sense_r"])
         here = point(observer)
         visible = {}
+        # One detached map per observation; compatibility views otherwise encode
+        # every barrier again for every LOS and visible-surface predicate.
+        barriers = dict(context.state["barriers"].items())
+        agent_life = getattr(context, '_agent_life', None)
         for other in context._nearby(here,radius):
+            if check: check()
             if other == str(aid):
                 continue
-            if context.state["agents"][other]["life"] == 0:
+            if (agent_life(other) if agent_life else context.state["agents"][other]["life"]) == 0:
                 continue
             location=context._position_cache[other]
-            if math.dist(here,location)>radius or not segment_clear(here,location,context.state["barriers"]):
+            if math.dist(here,location)>radius or not segment_clear(here,location,barriers):
                 continue
             a = context._view_agent(other)
             if a["life"] > 0:
@@ -56,22 +64,25 @@ class ObservationBuilder:
         environment = {"barriers": {}, "stockpiles": {}, "remains": {}}
         for name in ("stockpiles", "remains"):
             for key, obj in context.state[name].items():
+                if check: check()
                 nonempty = sum(obj.get("inventory",{}).values()) > 0 if name == "stockpiles" else obj["biomass"] > 0
-                if nonempty and math.dist(here,point(obj)) <= radius and segment_clear(here,point(obj),context.state["barriers"]):
+                if nonempty and math.dist(here,point(obj)) <= radius and segment_clear(here,point(obj),barriers):
                     environment[name][key] = deepcopy(obj)
                     if name=="stockpiles":
                         environment[name][key]["available"]={resource:quantity-obj.get("reserved",{}).get(resource,0)
                                                                for resource,quantity in obj["inventory"].items()}
-        for key, b in context.state["barriers"].items():
+        for key, b in barriers.items():
+            if check: check()
             if distance_to(here,b) > radius:
                 continue
-            portions=_visible_surface(here,radius,b,context.state["barriers"])
+            portions=_visible_surface(here,radius,b,barriers)
             if portions:
                 # Only visible surface segments are exposed, not hidden corners.
                 environment["barriers"][key] = {k: deepcopy(v) for k,v in b.items() if k != "footprint"}
                 environment["barriers"][key]["visible_segments"] = portions
         signals = []
         for signal in context.state["signals"].values():
+            if check: check()
             if str(aid) not in signal["recipients"] or context.time >= clock(signal["expires_at"]):
                 continue
             view = {k:deepcopy(v) for k,v in signal.items() if k not in {"recipients","payload"}}
@@ -97,12 +108,14 @@ class ObservationBuilder:
         their actors. Candidates still use exact trajectory coordinates and LOS.
         """
         context = self.context
+        check = getattr(context, '_preparation_check', None)
         cell_size = context._spatial_index.cell_size
         if getattr(context, '_spatial_time', None) != context.time:
             context._spatial_time = context.time
             context._position_cache = {}
         index = context._spatial_index
         for aid in getattr(context, '_runtime_spatial_dirty', ()):
+            if check: check()
             context._position_cache.pop(aid, None)
             agent = context.state['agents'].get(aid)
             if agent is None:
@@ -116,6 +129,7 @@ class ObservationBuilder:
         candidates = index.candidates(position, radius)
         # Match the established point-grid order after exact-time evaluation.
         for aid in candidates:
+            if check: check()
             context._position_at(aid)
         return sorted(candidates, key=lambda aid: (
             math.floor(context._position_cache[aid][0]/cell_size),

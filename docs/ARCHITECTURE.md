@@ -28,7 +28,7 @@ Equal immutable `ProfileValues` decoded from records share instances through a c
 
 Roles are a separate hierarchy: `DoctorRole`, `WarriorRole`, `ScoutRole` and `EngineerRole` derive from `HumanRoleDefinition`; `TyrantRole`, `RunnerRole`, `SpitterRole` and `ScreamerRole` derive from `ZombieRoleDefinition`. The immutable definition is shared, while `RoleAssignment` holds individual state such as Spitter charges. A role does not choose the decision model or permanently classify an identity.
 
-The existing SDK views in `entities.py` remain plugin-facing detached records. Their implementation bytes and the pinned modeling/policy/learning files were preserved. The authoritative domain classes live in `domain_model`; similar names in these two boundaries represent different responsibilities.
+The existing SDK views in `entities.py` remain plugin-facing detached records. Modeling and learning SDK contracts remain unchanged. Policy implementation bytes remain unchanged so existing model artifact pins remain valid. The execution boundary owns a per-model-call `RoutingScope`, which reuses bounded `RoutingWorkspace` objects only for identical supplied perceived geometry and bounds; exact outputs are checked against the preserved implementation. The authoritative domain classes live in `domain_model`; similar names in these two boundaries represent different responsibilities.
 
 ## Actions, events and scheduled work
 
@@ -51,6 +51,10 @@ These types share explicit codec and lifecycle boundaries without merging their 
 
 `ScheduledBoundary` also protects the preparation that happens before rule planning. It retains the prior runtime owner and gives the scheduler a separate heap and decision set. A failed transaction restores that owner, exact time, pending tasks and preparation anchors; a confirmed durable commit keeps the published successor. This avoids consuming a scheduled task merely because a storage write failed.
 
+Managed `PreparationControl` checks the next FIFO termination request and its generation/revision guards during unpublished work. `PreparationCancelled` restores the whole scheduled boundary; it is neither a model fallback nor a storage failure. Rule planners retain no command-database capability. Publication and checkpoint protocols complete atomically, and worker cleanup is reported separately from the terminal receipt. Arbitrary synchronous custom model calls remain cooperative boundaries.
+
+`RunWorker` publishes operational phases on a best-effort basis: a reporting failure cannot change a decision, mask a checkpoint error or prevent cleanup. It keeps a failure counter and the latest bounded diagnostic outside durable simulation state. Cleanup attempts each safe resource release, preserves the first failure and removes the lease only after simulation shutdown returns successfully. Authoritative command, journal and commit operations retain their normal failure handling.
+
 ## Continuation without copying every model memory
 
 `RuntimeState` declares the complete continuation field register: configuration, exact time, queue, random/counter state, private memories and operational anchors. An unexpected durable field is rejected. Snapshot export is detached and preserves list, tuple and set distinctions. Cache comparisons preserve numeric wire distinctions, including signed zero, through publication, journaling and restore. Snapshot sharing also preserves exact path spelling when path equality ignores case.
@@ -67,6 +71,8 @@ Journal change detection compares immutable memory-cell identities. Movement or 
 
 `AtomicCommitPort` exposes revision-checked commit and transaction resolution. `HistoryQueryPort` exposes dated world/runtime/event/measurement queries. SQL remains inside `SQLiteHistoryQueries`, run-catalog and checkpoint adapters; game rules and generic state ownership do not import SQLite. Analysis services consume the query interface and preserve frozen revisions.
 
+The optional `SceneHistoryPort` and `SceneHistoryProjection` remove only the intent and inactive-occurrence records already omitted by the scene contract, before repeated projection copying. Anchors/patches retain full integrity checks. `VisualizationService.scene_state()` projects a request-owned record once, with a full-history fallback for alternate adapters/custom projectors. The bounded scene cache still keys run, exact revision/time and mode and returns independent values to each requester.
+
 World and runtime encoders are explicit, versioned boundaries. New schema/implementation versions are validated before restart. Existing compatible default wiring and legacy records remain supported through the documented codec/migration path; incompatible custom mutation services receive explicit migration errors rather than silently using the old engine.
 
 Portable checkpoints publish a checksummed envelope and an adjacent history sidecar through an owned intermediate generation. Recovery accepts that generation only when its identity and checksum explain an interrupted promotion. Successful publication removes its prior owned generation; unrelated user files and archived checkpoints are preserved.
@@ -74,6 +80,8 @@ Portable checkpoints publish a checksummed envelope and an adjacent history side
 ## GUI, operations and extensions
 
 React views and hooks remain functional. Controllers own requests, retries, generation checks, caches, subscriptions and cleanup; rendering objects own canvas/Plotly resources. Exact rational times remain authoritative while labels may be rounded for presentation.
+
+`ExecutionSession` releases its mutation lock after the authoritative receipt, independently of display/catalog refreshes. Unknown outcomes retain their original command identity for reconciliation. `ReplaySession` owns one in-flight playback read and one coalesced desired cursor; ordinary playback ticks do not abort useful reads. Explicit seeks/context changes invalidate obsolete requests, while pause lets the current read finish.
 
 Start/stop behavior is documented in [START_STOP_GUIDE.md](START_STOP_GUIDE.md). The [OOP refactor guide](OOP_REFACTOR.md) and [implementation report](IMPLEMENTATION.md) cover supported extension and compatibility boundaries. The earlier [approved proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) is retained as planning history; the diagrams here describe actual source ownership.
 

@@ -5,6 +5,7 @@ node [shape=box, style="rounded,filled", color="#a4b4c8", fontname="DejaVu Sans"
 edge [color="#64748b", fontcolor="#475569", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
 queue [label="ScheduledTask heap\nFraction time, phase, priority, serial", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-domain-model-activities-py", target="_top", tooltip="src/zombie_sim/domain_model/activities.py"];
 boundary [label="ScheduledBoundary\nretain prior runtime; stage heap + decision set", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-execution-scheduled-boundary-py", target="_top", tooltip="src/zombie_sim/execution/scheduled_boundary.py"];
+cancel [label="PreparationControl\nFIFO + guards; discard unpublished work", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-execution-preparation-control-py", target="_top", tooltip="src/zombie_sim/execution/preparation_control.py"];
 rules [label="GameRuleSet.plan\nimmutable WorldReadView + RuntimeSnapshot", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-game-rules-session-py", target="_top", tooltip="src/zombie_sim/game_rules/session.py"];
 draft [label="PlanningSession\nread set, changed entities, causal events", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-game-rules-session-py", target="_top", tooltip="src/zombie_sim/game_rules/session.py"];
 plan [label="TransitionPlan\nexpected revision + typed changes", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-game-rules-session-py", target="_top", tooltip="src/zombie_sim/game_rules/session.py"];
@@ -14,6 +15,7 @@ atomic [label="AtomicCommitPort.commit\nrevision + transaction identity", fillco
 resolve [label="resolve_transaction\nrecover uncertain commit outcome", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-persistence-contracts-py", target="_top", tooltip="src/zombie_sim/persistence/contracts.py"];
 publish [label="Publish immutable WorldAggregate\nadopt RuntimeState; notify ledger views", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-engine-py", target="_top", tooltip="src/zombie_sim/engine.py"];
 queue -> boundary [label="due work", style="solid"];
+cancel -> boundary [label="cancel: restore whole boundary", style="dashed"];
 boundary -> rules [label="reversible preparation", style="solid"];
 rules -> draft [label="", style="solid"];
 draft -> plan [label="", style="solid"];

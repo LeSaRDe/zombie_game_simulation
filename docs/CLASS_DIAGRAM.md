@@ -2,7 +2,7 @@
 
 Open the **[interactive class atlas](classes/index.html)**. The starting diagram shows the implemented separation of typed domain values, game rules, state ownership and persistence. Choose a subsystem, complete implementation, or the whole project from the Diagram menu. Each box links to full declared members and source evidence.
 
-The current AST inventory contains **438 class/interface definitions** across Python and TypeScript, with **218 declared inheritance/implementation edges** and **268 reviewed relationships**. Exact current counts, source hashes and coverage are recorded in [coverage.json](classes/coverage.json) and [class-model.json](classes/class-model.json). These describe the implementation, while the earlier [proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) remains historical planning evidence.
+The current AST inventory contains **459 class/interface definitions** across Python and TypeScript, with **231 declared inheritance/implementation edges** and **280 reviewed relationships**. Exact current counts, source hashes and coverage are recorded in [coverage.json](classes/coverage.json) and [class-model.json](classes/class-model.json). These describe the implementation, while the earlier [proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) remains historical planning evidence.
 
 ## How to use it
 

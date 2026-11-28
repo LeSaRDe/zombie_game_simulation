@@ -122,6 +122,12 @@ class RunWorker:
         self.checkpoint = None
         self.last_runtime_time = None
         self.last_runtime_revision = None
+        self.execution_phase = "initializing"
+        self.termination_command_id = None
+        self._last_phase_publication = float("-inf")
+        self._published_execution_phase = None
+        self._phase_publication_failures = 0
+        self._latest_phase_publication_error = None
         self._closed = False
 
     def run(self):
@@ -181,6 +187,8 @@ class RunWorker:
                 self.simulation = self.simulation_factory(self.config, history_path=str(self.directory / "run.sqlite"),
                                         backend=self.config.get("storage", {}).get("backend", "memory"), workers=execution.get("workers", 1), run_id=self.run_id)
 
+
+            self.simulation._runtime_phase_changed = self.publish_phase
 
             # A semantic result and its command acknowledgement share the run ledger
             # transaction. Reconcile a lost manager/HTTP ACK before processing retries.
@@ -275,6 +283,11 @@ class RunWorker:
                         self.simulation._active_control_command = None
                         self.simulation.history.finish_command(response, {key: self.control[key] for key in ("status", "generation", "pacing")})
                     self.control["processed"][command["id"]] = response
+                    if operation == "terminate" and response["status"] == "applied":
+                        self.termination_command_id = command["id"]
+                        self.execution_phase = "termination_acknowledged"
+                    else:
+                        self.execution_phase = self.control["status"]
                     # The runtime and command journals already make this boundary
                     # restartable. Serializing the whole world on pause/continue
                     # needlessly keeps CPUs busy after the semantic stop and delays
@@ -289,9 +302,12 @@ class RunWorker:
                     old_time = self.simulation.time
                     horizon = exact_time(self.config.get("horizon", self.config.get("simulation", {}).get("horizon", 1800)))
                     target = min(horizon, old_time + 1)
-                    self.simulation.advance_until(target, max_events=250, return_snapshot=False, should_yield=self.controls_waiting)
-                    if not self.controls_waiting() and self.simulation.time < target and (not self.simulation.queue or self.simulation.queue[0][0] > target) and self.simulation.run_status != "COMPLETED":
-                        self.simulation.advance_until(target, return_snapshot=False, should_yield=self.controls_waiting)
+                    from .execution.preparation_control import PreparationControl
+                    preparation = PreparationControl(self.eligible_termination, phase_changed=self.publish_phase)
+                    with preparation.activate(self.simulation):
+                        self.simulation.advance_until(target, max_events=250, return_snapshot=False, should_yield=self.controls_waiting)
+                        if not self.controls_waiting() and self.simulation.time < target and (not self.simulation.queue or self.simulation.queue[0][0] > target) and self.simulation.run_status != "COMPLETED":
+                            self.simulation.advance_until(target, return_snapshot=False, should_yield=self.controls_waiting)
                     if self.simulation.run_status == "COMPLETED" or (self.simulation.time >= horizon and (not self.simulation.queue or self.simulation.queue[0][0] > horizon)):
                         self.control["status"] = "completed"
                     save = not self.controls_waiting() and (self.simulation.time - self.last_runtime_time >= exact_time(self.config.get("checkpoint_interval", 30))
@@ -352,14 +368,78 @@ class RunWorker:
                 "workers": self.simulation.workers, "worker_budget": getattr(self.simulation, "_runtime_worker_budget", {})}
 
 
+    def publish_phase(self, phase, request_id=None):
+        """Best-effort operational progress, never a semantic failure or ACK."""
+        try:
+            self._publish_phase(phase, request_id)
+        except Exception as error:
+            # Retain only a counter and the latest bounded message. No durable
+            # world/runtime field, new transaction, or control generation changes.
+            self._phase_publication_failures += 1
+            self._latest_phase_publication_error = {
+                "phase": phase, "error_type": type(error).__name__, "message": str(error)[:1000]}
+
+
+    def _publish_phase(self, phase, request_id=None):
+        previous = self.execution_phase
+        self.execution_phase = phase
+        if request_id is not None:
+            self.termination_command_id = request_id
+        now = time.monotonic()
+        # Publish before entering an indivisible call: otherwise a short throttle
+        # window could leave an old phase visible for a long custom model/write.
+        important = phase in {"waiting_for_model", "waiting_for_workers", "planning_boundary",
+                              "publishing_boundary", "publishing_checkpoint",
+                              "termination_acknowledged", "cleaning_up"}
+        if phase == self._published_execution_phase and now-self._last_phase_publication < 1:
+            return
+        if not important and now-self._last_phase_publication < 0.1:
+            return
+        if phase == previous and not important and now-self._last_phase_publication < 1:
+            return
+        self._last_phase_publication = now
+        self._published_execution_phase = phase
+        if self.simulation is None or self.journal is None:
+            return
+        world = self.simulation.state_coordinator.current_world
+        frontier = {**self.boundary(), "time": str(world.metadata_value("time", "0")),
+                    "revision": str(world.revision), "execution_phase": phase,
+                    "termination_command_id": self.termination_command_id}
+        with self.journal:
+            self.journal.update_run(self.run_id, frontier=frontier)
+            self.journal.heartbeat(self.run_id, os.getpid(), time.time())
+
+
     def publish(self, save=False):
         if save:
+            self.publish_phase("publishing_checkpoint")
             payload = {"schema": "zombie-sim/managed-checkpoint-v1", "engine": self.simulation.serialize(), "control": self.control}
             payload["checksum"] = hashlib.sha256(canonical(payload).encode()).hexdigest()
             _atomic_json(self.checkpoint, payload)
+            self.execution_phase = self.control["status"]
+        frontier = {**self.boundary(), "execution_phase": self.execution_phase,
+                    "termination_command_id": self.termination_command_id}
         with self.journal:
-            self.journal.update_run(self.run_id, status=self.control['status'], generation=self.control['generation'], frontier=self.boundary(), error=None)
+            self.journal.update_run(self.run_id, status=self.control['status'], generation=self.control['generation'], frontier=frontier, error=None)
             self.journal.heartbeat(self.run_id, os.getpid(), time.time())
+
+
+    def eligible_termination(self):
+        """Only the next FIFO, guard-valid terminal request can discard work."""
+        pending = self.journal.pending_commands(self.run_id, controls_only=True)
+        if not pending or pending[0]["operation"] != "terminate":
+            return None
+        command = pending[0]
+        request = json.loads(command["request"])
+        try:
+            if request.get("generation") is not None and int(request["generation"]) != self.control["generation"]:
+                return None
+            committed = self.simulation.state_coordinator.current_world.revision
+            if request.get("revision") is not None and int(request["revision"]) != committed:
+                return None
+        except (TypeError, ValueError, OverflowError):
+            return None  # Preserve the normal command validator/rejection path.
+        return command["id"]
 
 
     def controls_waiting(self):
@@ -369,22 +449,48 @@ class RunWorker:
     def close(self):
         if self._closed:
             return
-        if self.journal is None:
-            self._closed = True
-            return
-        with self.journal:
-            for pending in self.journal.pending_commands(self.run_id, controls_only=True):
-                response = {"command_id": pending["id"], "run_id": self.run_id, "status": "rejected",
-                            "error": "The run worker stopped before this command could be applied.",
-                            "time": str(self.simulation.time) if self.simulation else "0", "revision": str(self.simulation.revision) if self.simulation else "0"}
-                self.journal.update_command(pending['id'], status='rejected', response=response)
+        errors = []
+
+        def attempt(operation):
+            try:
+                operation()
+                return True
+            except BaseException as error:
+                # Finally-style cleanup also runs for interrupts, but preserves
+                # the first exception and re-raises it after all safe releases.
+                errors.append((error, error.__traceback__))
+                return False
+
+        def reject_pending():
+            with self.journal:
+                for pending in self.journal.pending_commands(self.run_id, controls_only=True):
+                    response = {"command_id": pending["id"], "run_id": self.run_id, "status": "rejected",
+                                "error": "The run worker stopped before this command could be applied.",
+                                "time": str(self.simulation.time) if self.simulation else "0", "revision": str(self.simulation.revision) if self.simulation else "0"}
+                    self.journal.update_command(pending['id'], status='rejected', response=response)
+
+        def release_lease():
+            with self.journal:
+                self.journal.remove_lease(self.run_id, os.getpid())
+
+        if self.journal is not None:
+            attempt(reject_pending)
+        simulation_closed = self.simulation is None
         if self.simulation is not None:
-            self.simulation.close()
-        with self.journal:
-            self.journal.remove_lease(self.run_id, os.getpid())
-        self.journal.close()
-        self.lease_file.close()
-        self._closed = True
+            attempt(lambda: self.publish_phase("cleaning_up"))
+            simulation_closed = attempt(self.simulation.close)
+        if self.journal is not None and simulation_closed:
+            # Lease removal certifies pool/persistence shutdown, not just that
+            # it was attempted. Retain the lease when shutdown is unconfirmed.
+            attempt(release_lease)
+        journal_closed = self.journal is None or attempt(self.journal.close)
+        lock_closed = self.lease_file is None or attempt(self.lease_file.close)
+        self._closed = simulation_closed and journal_closed and lock_closed
+        if errors:
+            first, traceback = errors[0]
+            for error, _ in errors[1:]:
+                first.add_note(f"Additional cleanup failure: {type(error).__name__}: {error}")
+            raise first.with_traceback(traceback)
 
 
 def _run_worker(root, run_id):
@@ -510,7 +616,8 @@ class WorkerSupervisor:
         with self.repository.lock:
             process = self.processes.get(run["id"])
             lease = self.repository.catalog.lease(run['id'])
-            requested = ((1,) if self.repository.catalog.controls_waiting(run['id'],controls_only=False, operation='terminate') else None) is not None
+            terminating = self.repository.catalog.pending_commands(run["id"], operation="terminate")
+            requested = bool(terminating)
         process_active = process is not None and process.is_alive()
         lock_active, lock_verified = ((False, False) if process_active
                                       else self.lock_status(run["directory"]))
@@ -523,7 +630,12 @@ class WorkerSupervisor:
             phase = "termination_requested"
         else:
             phase = run["status"]
-        return {"phase": phase, "cleanup_complete": cleanup_complete, "worker_active": worker_active}
+        frontier = run.get("frontier") or {}
+        if isinstance(frontier, str):
+            frontier = json.loads(frontier)
+        return {"phase": phase, "cleanup_complete": cleanup_complete, "worker_active": worker_active,
+                "execution_phase": "stopped" if cleanup_complete else frontier.get("execution_phase"),
+                "termination_command_id": terminating[0]["id"] if terminating else frontier.get("termination_command_id")}
 
 
     @staticmethod
@@ -746,12 +858,15 @@ class HistoryQueryService:
                         self._snapshot_hits += 1
                 if cached is None:
                     check = lambda: _check_view_cancelled(cancel_event)
-                    state = (history.state_at(selected_time, selected_revision) if cancel_event is None
-                             else history.state_at(selected_time, selected_revision, check_cancelled=check))
-                    check()
-                    # Decode, projection and copying are atomic stages. Check
-                    # between them instead of claiming arbitrary interruption.
-                    state = self.visualization.project_state(state, selected_time)
+                    scene_read = getattr(self.visualization, 'scene_state', None)
+                    if scene_read is not None:
+                        state = scene_read(history, selected_time, selected_revision,
+                                           check_cancelled=check if cancel_event is not None else None)
+                    else:
+                        state = (history.state_at(selected_time, selected_revision) if cancel_event is None
+                                 else history.state_at(selected_time, selected_revision, check_cancelled=check))
+                        check()
+                        state = self.visualization.project_state(state, selected_time)
                     check()
                     cached = self.visualization.view_bundle(state, run_id=run_id, mode=mode,
                                          sequence=frontier, frontier=frontier)

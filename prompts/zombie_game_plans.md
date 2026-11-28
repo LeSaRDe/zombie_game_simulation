@@ -51,9 +51,7 @@ This task has been done. The ontology specifications are stored in the folder "o
   - 5. Explicitly report to me the proposed plan and the justification
   - 6. Wait for my approval before continuing
 
-Your current step is to further refine the implementation with in-depth OOP:
-  - Many building blocks are still not designed or implemented in OOP, e.g., there is no explicit definitions or inheritance of different types of agents or roles, the events (i.e., activities of agents) may be designed and implemented in a unified definition, the logic of Zombie Game may be decoupled from the module managing system states (i.e., the states of agents and the enirvonment), and the system state management may need to be decoupled from and interfaced to difference choices of underlying storage solutions. These issues may create difficulties in evolving the framework in the near future. You must redesign and reimplement the framework so that it is robust, engineered, flexible, rigorous, and friendly enough to be understood and evolved. 
-  - You must add appropriate yet concise enough comments to the code so that human reviewers can understand the design and the implementation easily. 
-  - You must re-examine the ontologies to ensure that the refactoring will be consistent with the ontologies.
-  - You must re-examine the test suite and modify them so that the refactored implementation will be tested rigorously.
-  - After refactoring, you must carefully and rigorously justify that the implementation is actually consistent with ontologies, and you must test the refactored implementation against the updated test suite.
+Your current step is to fix the following issues and other potential issues:
+  - When using GUI, it happened again that after pressing "Terminate without save" the simulation keeps running without termination. 
+  - When using GUI and running a simulation with "World height=100", "World width=100", 100 humans, and 100 zombies, the updating of the world view is very slow, and much slower than the version before the refactoring. You must carefully check the implementation for this issue. 
+  - You must also try all your best to detect potential issues more carefully and rigorously. If you identify any other issues, you must report and fix them all.

@@ -83,6 +83,7 @@ class ReadProjection:
         self.continuous = ContinuousEvolution(self)
         self.observations = ObservationBuilder(self)
         self._position_cache = {}
+        self._agent_views = {}
         self._spatial_index = world.world.spatial_index
 
     def update(self, world, runtime, changed=()):
@@ -91,11 +92,33 @@ class ReadProjection:
         self._spatial_index = world.world.spatial_index
         self._runtime_spatial_dirty = set()
         self._position_cache = {}
+        self._agent_views = {}
 
     def _evaluate(self, agent, at): return self.continuous._evaluate(agent, at)
     def _path_position(self, occurrence, time): return self.continuous._path_position(occurrence, time)
     def _position_at(self, aid): return self.continuous._position_at(aid)
-    def _view_agent(self, aid): return self.observations._view_agent(aid)
+
+    def _agent_position_source(self, aid):
+        agent = self.state.agent(aid).current_state
+        return (float(agent.position.x),float(agent.position.y)), agent.active_action
+
+    def _agent_life(self, aid): return self.state.agent(aid).current_state.life
+    def _agent_record(self, aid): return self.state['agents'][str(aid)]
+
+    def _view_agent(self, aid):
+        # Only this immutable dated projection caches. PlanningSession must see
+        # preceding staged writes, and continues to evaluate its local drafts.
+        aid = str(aid)
+        if (getattr(self.observations._view_agent, '__func__', None) is not ObservationBuilder._view_agent
+                or getattr(self.continuous._evaluate, '__func__', None) is not ContinuousEvolution._evaluate
+                or getattr(self.continuous._path_position, '__func__', None) is not ContinuousEvolution._path_position
+                or getattr(self._evaluate, '__func__', None) is not ReadProjection._evaluate
+                or getattr(self._path_position, '__func__', None) is not ReadProjection._path_position
+                or getattr(self._agent_record, '__func__', None) is not ReadProjection._agent_record):
+            return self.observations._view_agent(aid)
+        if aid not in self._agent_views:
+            self._agent_views[aid] = self.observations._view_agent(aid)
+        return deepcopy(self._agent_views[aid])
     def _nearby(self, point, radius): return self.observations._nearby(point, radius)
     def _public(self, agent): return self.observations._public(agent)
     def observe(self, aid): return self.observations.observe(aid)

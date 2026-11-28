@@ -1,5 +1,7 @@
 # GUI and launcher issue review
 
+**Latest review:** [Post-refactor responsiveness issues I28–I31](POST_OOP_ISSUE_REVIEW.md) documents the newly reported termination and dense-world slowdown and two related GUI defects. All four proposals were approved on 2026-11-28. Implementation and verification are complete: all 12 release gates and 544 acceptance cases pass, including the full baseline. See the [implementation report](RESPONSIVENESS_FIXES.md). The I01–I27 review and audit history below are retained as originally recorded.
+
 **Current review: I27 — GUI times expose long exact fractions instead of readable seconds.**
 The updated task plan reports values such as
 `127500000000000017/2500000000000000` appearing frequently in the GUI.
@@ -59,6 +61,10 @@ below must pass before that issue can be called fixed.
 | I25 | Analysis detail clicks make historical time zero look like stopped/reset execution | Separate execution/view clocks, explicit history navigation, corrected time editor and truthful status; both browser workflows plus 12 acceptance cases passed | Individually approved; completed within the verification scope below |
 | I26 | Resizing the baseline world leaves dependent layout coordinates unchanged | Coherent resizing, actual 1,000-agent preview/launch, custom/import/save workflows and 499 acceptance cases passed | Individually approved; completed within the verification scope below |
 | I27 | GUI times expose long exact fractions instead of readable seconds | Shared formatting, exact controls and data preservation verified; 38 browser acceptance cases and both-browser regressions passed | Individually approved; completed within the verification scope below |
+| I28 | Termination waits behind expensive preparation; optional phase failures can prevent cleanup | Guarded cancellation, full-boundary rollback, receipt/cleanup separation and error-path cleanup regressions passed; [fresh managed evidence](../artifacts/issues28-31-fix/i28/managed-v4-verification.json) | Approved together on 2026-11-28; implementation and all release gates completed |
+| I29 | Dense simulation regresses in speed and scene reads copy discarded action history | Exact routing/observation/continuation comparisons, 44.1% lower paired median engine time, compact-reader oracles and live GUI checks passed | Approved together on 2026-11-28; implementation and all release gates completed |
+| I30 | Applied commands keep execution controls locked behind display/catalog reads | Independent receipt/display lifecycles, immutable uncertain-command retry and stale-client guards passed in Chromium and Firefox | Approved together on 2026-11-28; implementation and all release gates completed |
+| I31 | Playback cancels slow reads repeatedly and displays no progress | Single-flight/coalesced playback, exact cursors, explicit-seek precedence and unchanged replay ledgers passed in Chromium and Firefox | Approved together on 2026-11-28; implementation and all release gates completed |
 
 ## I01 Termination and what without save means
 

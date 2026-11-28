@@ -1,10 +1,11 @@
 """Executor owns detached worker orchestration and proposal validation."""
 from __future__ import annotations
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, as_completed, wait, FIRST_COMPLETED
 from copy import deepcopy
 import multiprocessing
 import random
 from ..parallel import conflict_components, materialize_agent, compute_effect, effect_task
+from ..execution.preparation_control import PreparationCancelled, check_preparation
 
 
 class ParallelExecutor:
@@ -17,20 +18,47 @@ class ParallelExecutor:
         Reversed/shuffled delivery exercises the coordinator's ordering guarantee
         without altering any model RNG stream or delaying work with artificial CPU.
         """
-        futures=[pool.submit(function,task) for task in tasks]
-        indices={future:index for index,future in enumerate(futures)}
-        if completion_order=="native":
-            delivery=as_completed(futures)
-        elif completion_order=="reverse":
-            delivery=reversed(futures)
-        elif completion_order in {"seeded_shuffle","shuffle"}:
-            delivery=list(futures);random.Random(seed).shuffle(delivery)
-        else:
+        if completion_order not in {"native", "reverse", "seeded_shuffle", "shuffle"}:
             raise ValueError("Unknown worker completion order")
-        results=[None]*len(futures)
-        for future in delivery:
-            results[indices[future]]=future.result()
-        return results
+        control = getattr(self.context, '_runtime_preparation_control', None)
+        futures = []
+        try:
+            for task in tasks:
+                check_preparation(self.context)
+                futures.append(pool.submit(function, task))
+            indices = {future:index for index,future in enumerate(futures)}
+            results = [None]*len(futures)
+            if completion_order == "native":
+                if control is None:
+                    delivery = as_completed(futures)
+                else:
+                    def completed():
+                        pending = set(futures)
+                        while pending:
+                            check_preparation(self.context)
+                            ready, pending = wait(pending, timeout=0.025, return_when=FIRST_COMPLETED)
+                            yield from ready
+                    delivery = completed()
+            elif completion_order == "reverse":
+                delivery = reversed(futures)
+            else:
+                delivery = list(futures)
+                random.Random(seed).shuffle(delivery)
+            for future in delivery:
+                if control is not None:
+                    while not future.done():
+                        check_preparation(self.context)
+                        wait((future,), timeout=0.025)
+                    check_preparation(self.context)
+                results[indices[future]] = future.result()
+            check_preparation(self.context, force=True)
+            return results
+        except PreparationCancelled:
+            for future in futures:
+                future.cancel()  # Running calls retain ownership until pool cleanup.
+            if self.context is not None:
+                self.context._runtime_abandoned_futures = tuple(futures)
+            raise
 
 
     def materialize_agents(self,tasks,workers=1,pool=None):
@@ -44,11 +72,16 @@ class ParallelExecutor:
             raise ValueError("workers must be a positive integer")
         tasks=list(tasks)
         if workers==1 or not tasks:
-            return [materialize_agent(task) for task in tasks]
+            results=[]
+            for task in tasks:
+                check_preparation(self.context)
+                results.append(materialize_agent(task))
+            check_preparation(self.context, force=True)
+            return results
         if pool is not None:
-            return list(pool.map(materialize_agent,tasks))
+            return self.ordered_results(pool, materialize_agent, tasks)
         with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context("spawn")) as executor:
-            return list(executor.map(materialize_agent,tasks))
+            return self.ordered_results(executor, materialize_agent, tasks)
 
 
     def prepare_effect_groups(self,entries,workers=1,pool=None):
@@ -57,6 +90,7 @@ class ParallelExecutor:
         Entries contain `access` and optionally a supported `task`. Worker failure
         yields serial fallback rather than partially published effects.
         """
+        check_preparation(self.context)
         groups=conflict_components([entry["access"] for entry in entries])
         eligible=[group[0] for group in groups if len(group)==1 and entries[group[0]].get("task") is not None]
         tasks=[entries[i]["task"] for i in eligible]
@@ -66,11 +100,18 @@ class ParallelExecutor:
                "worker_batches":int(workers>1 and len(tasks)>1)}
         try:
             if workers>1 and len(tasks)>1:
-                if pool is not None:prepared=list(pool.map(compute_effect,tasks))
+                if pool is not None:prepared=self.ordered_results(pool, compute_effect, tasks)
                 else:
                     with ProcessPoolExecutor(max_workers=workers,mp_context=multiprocessing.get_context("spawn")) as executor:
-                        prepared=list(executor.map(compute_effect,tasks))
-            else:prepared=[compute_effect(task) for task in tasks]
+                        prepared=self.ordered_results(executor, compute_effect, tasks)
+            else:
+                prepared=[]
+                for task in tasks:
+                    check_preparation(self.context)
+                    prepared.append(compute_effect(task))
+            check_preparation(self.context, force=True)
+        except PreparationCancelled:
+            raise
         except Exception:
             # No worker proposal has been published. Existing handlers remain the
             # authoritative fallback; do not retry a partially committed action.

@@ -26,11 +26,28 @@ export function runGroup(run: Run, terminationRequested = false): 'active' | 'sa
   return isInactiveRun(run) ? 'saved' : 'active';
 }
 
+export function terminationPhaseMessage(run?: Run): string {
+  const messages: Record<string,string> = {
+    preparing_boundary: 'Checking the current event boundary.',
+    preparing_decisions: 'Preparing decisions; waiting for a safe cancellation point.',
+    preparing_observation_tasks: 'Preparing observations; waiting for a safe cancellation point.',
+    waiting_for_model: 'Waiting for the current model call to return safely.',
+    waiting_for_workers: 'Waiting for detached model workers to yield safely.',
+    preparing_completions: 'Preparing action outcomes; waiting for a safe cancellation point.',
+    planning_boundary: 'Finishing the current isolated plan before cancellation.',
+    publishing_boundary: 'Finishing the current atomic history publication.',
+    publishing_checkpoint: 'Finishing an already-started checkpoint safely.',
+    termination_acknowledged: 'Termination is acknowledged; worker cleanup is still being checked.',
+    cleaning_up: 'Releasing model workers and run resources.'
+  };
+  return messages[run?.resource_status?.execution_phase] || '';
+}
+
 export function terminationNotice(run?: Run, terminationRequested = false): string {
   const label = lifecycleLabel(run, terminationRequested);
-  if (label === 'Termination requested') return 'Termination requested. Waiting for the next committed boundary; an already-running checkpoint may finish before termination takes effect.';
+  if (label === 'Termination requested') return `Termination requested. ${terminationPhaseMessage(run) || 'Waiting for the next committed boundary; an already-running checkpoint may finish before termination takes effect.'}`;
   if (run?.status !== 'terminated') return '';
   if (cleanupConfirmed(run)) return 'Worker cleanup complete. Terminated without a new checkpoint. Existing checkpoints and committed audit history are retained for replay and inspection.';
-  if (label === 'Stopping / cleanup') return 'Simulation stopped at a committed boundary. Worker cleanup is still pending. Existing audit history is retained.';
+  if (label === 'Stopping / cleanup') return 'Simulation stopped at a committed boundary. Worker cleanup is still pending; a running custom model may need to return first. Existing audit history is retained.';
   return 'Termination acknowledged. Cleanup is not yet confirmed. Existing audit history is retained.';
 }

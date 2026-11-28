@@ -72,11 +72,11 @@ class VisualizationService:
         """Evaluate the engine's recorded anchors without decisions or random draws."""
         if self.projector is not None:
             return self.projector(state, time)
-        state = copy.deepcopy(state)
         time = state.get("time", 0) if time is None else time
         try:
             from .runtime import materialize_snapshot
         except ImportError:
+            state = copy.deepcopy(state)
             from .domain import profile, status, action_status
             for agent in entities(state, "agents"):
                 agent.update(profile(agent, str(time)))
@@ -86,6 +86,29 @@ class VisualizationService:
         else:
             state = materialize_snapshot(state, time)
         return state
+
+
+    def scene_state(self, history, time=None, revision=None, *, check_cancelled=None):
+        """Read and project an exact scene through an optional history capability.
+
+        Custom projectors retain their complete input contract. Returned scene
+        records are private to this request, never shared with the ledger/cache.
+        """
+        check = check_cancelled or (lambda: None)
+        check()
+        custom = self.projector is not None or any(
+            getattr(getattr(self, name), '__func__', None) is not getattr(VisualizationService, name)
+            for name in ('project_state', 'view_bundle', 'populations', 'resources'))
+        read = history.state_at if custom else getattr(history, 'scene_at', history.state_at)
+        state = read(time, revision, check_cancelled=check) if check_cancelled is not None else read(time, revision)
+        check()
+        if custom:
+            return self.project_state(state, time)
+        from .persistence.scene import SceneHistoryProjection
+        from .runtime import _materialize_owned_snapshot
+        result = _materialize_owned_snapshot(SceneHistoryProjection.select(state), time)
+        check()
+        return result
 
 
     def view_bundle(self, state, *, run_id=None, mode="live", sequence=0, frontier=None, generation=0):

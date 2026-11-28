@@ -11,6 +11,7 @@ catalog [label="RunCatalog\nmonotonic summaries + polling", fillcolor="#e8f2fc",
 editor [label="ConfigurationEditor\natomic draft + validation + preview + launch", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-configurationeditor-ts", target="_top", tooltip="gui/src/core/ConfigurationEditor.ts"];
 command [label="CommandSession + ExecutionSession\nretained requests + receipt reconciliation", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-commandsession-ts", target="_top", tooltip="gui/src/core/CommandSession.ts"];
 view [label="ViewSession\nseek generations + WS follow lifecycle", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-viewsession-ts", target="_top", tooltip="gui/src/core/ViewSession.ts"];
+replay [label="ReplaySession\none read + coalesced desired cursor", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-replaysession-ts", target="_top", tooltip="gui/src/core/ReplaySession.ts"];
 query [label="QueryReader\nsingle in-flight request + cancellation", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-queryreader-ts", target="_top", tooltip="gui/src/core/QueryReader.ts"];
 readers [label="StatisticsReader / CohortReader\nEventsReader / ComparisonReader", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-analysisreaders-ts", target="_top", tooltip="gui/src/core/AnalysisReaders.ts"];
 export [label="ExportSession\nexport job polling + cancellation", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-exportsession-ts", target="_top", tooltip="gui/src/core/ExportSession.ts"];
@@ -27,6 +28,8 @@ editor -> observable [label="extends", style="dashed"];
 command -> observable [label="extends", style="dashed"];
 export -> observable [label="extends", style="dashed"];
 views -> view [label="", style="solid"];
+views -> replay [label="", style="solid"];
+replay -> view [label="single-flight playback", style="solid"];
 views -> readers [label="thin hooks", style="solid"];
 readers -> query [label="inherits", style="solid"];
 catalog -> api [label="", style="solid"];

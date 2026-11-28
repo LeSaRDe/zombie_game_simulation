@@ -11,6 +11,7 @@ repo [label="RunRepository\nmanager journal + registered runs", fillcolor="#e5f5
 supervisor [label="WorkerSupervisor\nprocess start · status · cleanup", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
 worker [label="RunWorker\nwriter lease + engine + control loop", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
 queries [label="HistoryQueryService\nWAL readers + bounded snapshot cache", fillcolor="#e5f5eb", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
+scene [label="SceneHistoryProjection\nverified compact request-owned scene", fillcolor="#e5f5eb", URL="code-index.html#src-zombie-sim-persistence-scene-py", target="_top", tooltip="src/zombie_sim/persistence/scene.py"];
 reads [label="ReadPool class\nordinary pool + separate export pool\ncancellable reader processes", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-read-tasks-py", target="_top", tooltip="src/zombie_sim/read_tasks.py"];
 child [label="Read-only RunManager per reader child\nseparate repository, caches and registry", fillcolor="#e5f5eb", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
 child_queries [label="Child HistoryQueryService\nchild-owned WAL readers / caches", fillcolor="#e5f5eb", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
@@ -33,6 +34,7 @@ manager -> repo [label="", style="solid"];
 manager -> supervisor [label="", style="solid"];
 manager -> queries [label="", style="solid"];
 manager -> analysis [label="", style="solid"];
+queries -> scene [label="optional SceneHistoryPort", style="solid"];
 supervisor -> worker [label="one process / run", style="solid"];
 worker -> journal [label="own journal connection", style="solid"];
 repo -> journal [label="", style="solid"];

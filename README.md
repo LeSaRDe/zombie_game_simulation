@@ -28,10 +28,16 @@ agent states and roles, all 29 action handlers, isolated rule planning, and atom
 state/runtime/history commits through storage ports. The class atlas describes the
 actual implementation. Read the [extension migration guide](docs/DEEP_OOP_EXTENSION_MIGRATION.md)
 and [ontology-to-code map](docs/ONTOLOGY_IMPLEMENTATION_MAP.md) when evolving the framework.
-The [completed qualification](artifacts/deep-oop-refactor/verification.json) records
+The [earlier P1–P7 qualification](artifacts/deep-oop-refactor/verification.json) records
 544 passing acceptance cases, including the full 1,000-agent/1,800-second baseline,
 plus architecture, continuation and ontology checks. The implementation guide
 documents measured runtime and memory costs, including expensive full-run exports.
+
+The subsequent [I28–I31 responsiveness report](docs/RESPONSIVENESS_FIXES.md)
+documents safe cancellation of unpublished work, faster dense-world execution,
+independent command/display loading, and replay under slow reads. It includes
+fresh verification evidence and the remaining custom-model/checkpoint limits;
+the earlier qualification remains preserved separately.
 
 ## Start a simulation
 

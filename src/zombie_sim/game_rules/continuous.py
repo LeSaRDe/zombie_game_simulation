@@ -66,6 +66,12 @@ class ContinuousEvolution:
     def _position_at(self,aid):
         context = self.context
         if aid not in context._position_cache:
-            agent=context.state["agents"][aid];occurrence=context.occurrences.get(agent.get("active_action"))
-            context._position_cache[aid]=context._path_position(occurrence,context.time)[0] if occurrence and occurrence["action"] in {"move","dash"} else point(agent)
+            source = getattr(context, '_agent_position_source', None)
+            if source:
+                location, active_action = source(aid)
+            else:
+                agent=context.state["agents"][aid]
+                location, active_action = point(agent), agent.get("active_action")
+            occurrence=context.occurrences.get(active_action)
+            context._position_cache[aid]=context._path_position(occurrence,context.time)[0] if occurrence and occurrence["action"] in {"move","dash"} else location
         return context._position_cache[aid]

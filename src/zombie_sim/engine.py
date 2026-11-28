@@ -26,6 +26,8 @@ from .persistence import PersistenceBundleFactory
 from .state_management import RuntimeState, RuntimeSnapshot, WorldAggregate, StateCoordinator, install_runtime_fields
 from .game_rules import GameRuleSet, RuleRequest, ReadProjection
 from .runtime import materialize_snapshot
+from .execution.preparation_control import (PreparationCancelled, check_preparation,
+    check_worker_preparation, report_phase)
 from .interrupts import BoundaryProcessPool as ProcessPoolExecutor, ignore_worker_sigint
 
 
@@ -137,15 +139,19 @@ RULES = {
 
 def _policy_call(task):
     from .policies import choose
+    from .geometry import RoutingScope
     observation, memory, seed, model, parameters = task
     try:
-        result=choose(observation, memory, random.Random(seed), model, parameters)
+        with RoutingScope():
+            result=choose(observation, memory, random.Random(seed), model, parameters)
         if (not isinstance(result,(list,tuple)) or len(result)!=3 or not isinstance(result[0],dict)
                 or result[0].get("action") not in RULES or not isinstance(result[0].get("parameters",{}),dict)
                 or not isinstance(result[2],dict)):
             return ({"actor":observation["self_state"]["id"],"action":"wait","parameters":{"duration":"1"}},
                     memory,{"fallback_reason":"INVALID_MODEL_OUTPUT","message":"Model violated the typed decision contract"})
         return result
+    except PreparationCancelled:
+        raise
     except Exception as exc:
         return ({"actor": observation["self_state"]["id"], "action": "wait", "parameters": {"duration": "1"}},
                 memory, {"fallback": type(exc).__name__, "fallback_reason":"MODEL_UNAVAILABLE" if isinstance(exc,FileNotFoundError) else "MODEL_EXCEPTION", "message": str(exc)})
@@ -153,15 +159,21 @@ def _policy_call(task):
 
 def _observe_policy_chunk(task):
     """Evaluate detached local neighborhoods, including LOS, in a real worker."""
+    check_worker_preparation()
     started=wall_clock.process_time()
     from types import SimpleNamespace
     state = dict(task['state']); state.setdefault('run_id', 'detached-worker')
     view = ReadProjection(WorldAggregate.from_record(state).read_view(),
                           SimpleNamespace(time=task['time'], horizon=task['horizon'], revision=task['revision']))
+    view._preparation_check = check_worker_preparation
     rows=[]
     for aid,memory,seed,model,parameters in task["controllers"]:
+        check_worker_preparation()
         observation=view.observe(aid)
-        rows.append((observation,_policy_call((observation,memory,seed,model,parameters))))
+        check_worker_preparation()
+        result = _policy_call((observation,memory,seed,model,parameters))
+        check_worker_preparation()
+        rows.append((observation,result))
     return {"rows":rows,"pid":os.getpid(),"cpu_seconds":wall_clock.process_time()-started}
 
 
@@ -294,6 +306,11 @@ class Simulation:
         elif projection.revision != self.revision or projection.time != self.time:
             projection.update(self.world_view, self._runtime_state, getattr(self, '_runtime_projection_dirty', ()))
             self._runtime_projection_dirty = set()
+        control = getattr(self, "_runtime_preparation_control", None)
+        if control is not None:
+            projection._preparation_check = control.check
+        else:
+            projection.__dict__.pop("_preparation_check", None)
         return projection
 
     @classmethod
@@ -343,10 +360,14 @@ class Simulation:
                 aid = intent.get('actor', intent.get('agent_id'))
                 for observation in self.decisions.observations_at(aid, str(report['observed_at'])):
                     evidence.append({'actor':aid, 'observation':observation})
+        check_preparation(self, "planning_boundary", force=True)
         plan = self._runtime_rules.plan(RuleRequest(kind, payload), self.world_view,
                 self._runtime_state.snapshot(), evidence=evidence,
                 prepared_agents=getattr(self, '_runtime_prepared_agents', {}),
                 queue_delta=getattr(self, '_runtime_queue_delta', []))
+        check_preparation(self, force=True)
+        # Publication is indivisible: complete or reconcile its durable receipt.
+        report_phase(self, "publishing_boundary")
         transaction = self.state_coordinator.begin(plan)
         staged = CommitContext(self, plan, transaction.next_world)
         records = [event.to_record() for event in plan.events]
@@ -612,7 +633,12 @@ class Simulation:
 
     def checkpoint(self,path=None):
         from .runtime import checkpoint
-        return checkpoint(self,path)
+        report_phase(self, "publishing_checkpoint")
+        try:
+            # Once started, fsync/envelope/generation promotion finish safely.
+            return checkpoint(self,path)
+        finally:
+            report_phase(self, "ready_at_boundary")
 
     @classmethod
     def restore(cls,path,**options):

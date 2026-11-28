@@ -263,7 +263,7 @@
 <polygon fill="#e7eefc" stroke="none" points="916.12,-1619.25 916.12,-1661.25 1322.62,-1661.25 1322.62,-1619.25 916.12,-1619.25"/>
 <text xml:space="preserve" text-anchor="start" x="1101" y="-1646.75" font-family="DejaVu Sans" font-size="10.00">«class»</text>
 <text xml:space="preserve" text-anchor="start" x="1086.38" y="-1635.8" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Simulation</text>
-<text xml:space="preserve" text-anchor="start" x="1086.75" y="-1626.7" font-family="DejaVu Sans" font-size="9.00">engine.py:169</text>
+<text xml:space="preserve" text-anchor="start" x="1086.75" y="-1626.7" font-family="DejaVu Sans" font-size="9.00">engine.py:181</text>
 <text xml:space="preserve" text-anchor="start" x="922.12" y="-1602.8" font-family="DejaVu Sans" font-size="11.00"># _runtime_state</text>
 <text xml:space="preserve" text-anchor="start" x="922.12" y="-1589.3" font-family="DejaVu Sans" font-size="11.00"># _runtime_persistence_factory</text>
 <text xml:space="preserve" text-anchor="start" x="949.88" y="-1575.8" font-family="DejaVu Sans" font-size="11.00">… 58 more attributes</text>
@@ -284,7 +284,7 @@
 <polygon fill="#fff3df" stroke="none" points="314.62,-1371.25 314.62,-1413.25 706.12,-1413.25 706.12,-1371.25 314.62,-1371.25"/>
 <text xml:space="preserve" text-anchor="start" x="492" y="-1398.75" font-family="DejaVu Sans" font-size="10.00">«class»</text>
 <text xml:space="preserve" text-anchor="start" x="468.75" y="-1387.8" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">GameRuleSet</text>
-<text xml:space="preserve" text-anchor="start" x="477" y="-1378.7" font-family="DejaVu Sans" font-size="9.00">session.py:394</text>
+<text xml:space="preserve" text-anchor="start" x="477" y="-1378.7" font-family="DejaVu Sans" font-size="9.00">session.py:417</text>
 <text xml:space="preserve" text-anchor="start" x="320.62" y="-1354.8" font-family="DejaVu Sans" font-size="11.00">+ handlers</text>
 <text xml:space="preserve" text-anchor="start" x="320.62" y="-1329.3" font-family="DejaVu Sans" font-size="11.00">+ __init__(handlers=None)</text>
 <text xml:space="preserve" text-anchor="start" x="320.62" y="-1315.8" font-family="DejaVu Sans" font-size="11.00">+ __setattr__(name, value)</text>
@@ -298,7 +298,7 @@
 <!-- c0727016f6a1dca&#45;&gt;cbda25b9435ce47 -->
 <g id="edge5" class="edge">
 <title>c0727016f6a1dca&#45;&gt;cbda25b9435ce47</title>
-<g id="a_edge5"><a xlink:title="injected/default game rules | src/zombie_sim/engine.py:169">
+<g id="a_edge5"><a xlink:title="injected/default game rules | src/zombie_sim/engine.py:181">
 <path fill="none" stroke="#536c85" d="M905.53,-1500.73C828.85,-1472.31 743.74,-1440.76 672.21,-1414.24"/>
 <polygon fill="none" stroke="#536c85" points="905.47,-1500.71 911.08,-1499.38 914.47,-1504.04 908.86,-1505.38 905.47,-1500.71"/>
 </a>
@@ -327,7 +327,7 @@
 <!-- c0727016f6a1dca&#45;&gt;c01e69e4960b1e1 -->
 <g id="edge6" class="edge">
 <title>c0727016f6a1dca&#45;&gt;c01e69e4960b1e1</title>
-<g id="a_edge6"><a xlink:title="compatible persistence components | src/zombie_sim/engine.py:169">
+<g id="a_edge6"><a xlink:title="compatible persistence components | src/zombie_sim/engine.py:181">
 <path fill="none" stroke="#536c85" d="M1157.94,-1490.08C1159.91,-1484.26 1161.75,-1478.45 1163.38,-1472.75 1188.2,-1385.75 1169.92,-1358.29 1197.12,-1272 1206.34,-1242.78 1220.34,-1211.94 1233.34,-1186.21"/>
 <polygon fill="#536c85" stroke="#536c85" points="1157.98,-1489.96 1159.41,-1495.55 1154.79,-1499.02 1153.37,-1493.43 1157.98,-1489.96"/>
 </a>
@@ -358,7 +358,7 @@
 <!-- c0727016f6a1dca&#45;&gt;c49077221bdade0 -->
 <g id="edge4" class="edge">
 <title>c0727016f6a1dca&#45;&gt;c49077221bdade0</title>
-<g id="a_edge4"><a xlink:title="committed state owner | src/zombie_sim/engine.py:169">
+<g id="a_edge4"><a xlink:title="committed state owner | src/zombie_sim/engine.py:181">
 <path fill="none" stroke="#536c85" d="M1065.29,-1490.93C1061.66,-1484.79 1058.08,-1478.69 1054.62,-1472.75 1046.16,-1458.18 1037.25,-1442.5 1028.81,-1427.48"/>
 <polygon fill="#536c85" stroke="#536c85" points="1065.28,-1490.91 1070.48,-1493.4 1070.18,-1499.17 1064.98,-1496.67 1065.28,-1490.91"/>
 </a>
@@ -390,7 +390,7 @@
 <!-- c0727016f6a1dca&#45;&gt;c25f62c4613646c -->
 <g id="edge3" class="edge">
 <title>c0727016f6a1dca&#45;&gt;c25f62c4613646c</title>
-<g id="a_edge3"><a xlink:title="declared continuation fields | src/zombie_sim/engine.py:169">
+<g id="a_edge3"><a xlink:title="declared continuation fields | src/zombie_sim/engine.py:181">
 <path fill="none" stroke="#536c85" d="M1266.68,-1494.51C1302.54,-1473.71 1340.67,-1451.58 1375.8,-1431.19"/>
 <polygon fill="#536c85" stroke="#536c85" points="1266.7,-1494.5 1264.15,-1499.68 1258.4,-1499.32 1260.94,-1494.14 1266.7,-1494.5"/>
 </a>
@@ -471,7 +471,7 @@
 <!-- cbda25b9435ce47&#45;&gt;c67459e32e152d3 -->
 <g id="edge7" class="edge">
 <title>cbda25b9435ce47&#45;&gt;c67459e32e152d3</title>
-<g id="a_edge7"><a xlink:title="reviewed handler definitions | src/zombie_sim/game_rules/session.py:394">
+<g id="a_edge7"><a xlink:title="reviewed handler definitions | src/zombie_sim/game_rules/session.py:417">
 <path fill="none" stroke="#536c85" d="M403.89,-1285.98C388.14,-1273.51 372.93,-1259.73 360.12,-1245 346.81,-1229.68 335.38,-1210.99 326.11,-1193.02"/>
 <polygon fill="none" stroke="#536c85" points="403.86,-1285.95 409.61,-1286.35 411.45,-1291.82 405.7,-1291.42 403.86,-1285.95"/>
 </a>
@@ -500,7 +500,7 @@
 <!-- cbda25b9435ce47&#45;&gt;c88b73da0994504 -->
 <g id="edge8" class="edge">
 <title>cbda25b9435ce47&#45;&gt;c88b73da0994504</title>
-<g id="a_edge8"><a xlink:title="return immutable plan | src/zombie_sim/game_rules/session.py:394">
+<g id="a_edge8"><a xlink:title="return immutable plan | src/zombie_sim/game_rules/session.py:417">
 <path fill="none" stroke="#536c85" stroke-dasharray="5,2" d="M506.18,-1292.47C503.37,-1229.66 503.42,-1128.47 524.62,-1044.25 531.29,-1017.77 542.99,-990.36 554.93,-966.57"/>
 <polygon fill="#536c85" stroke="#536c85" points="558.43,-959.73 557.99,-968.49 557.16,-962.2 554.79,-966.85 554.79,-966.85 554.79,-966.85 557.16,-962.2 551.58,-965.21 558.43,-959.73"/>
 </a>
@@ -553,7 +553,7 @@
 <polygon fill="#e5f3f0" stroke="none" points="1164.75,-922.5 1164.75,-964.5 1368,-964.5 1368,-922.5 1164.75,-922.5"/>
 <text xml:space="preserve" text-anchor="start" x="1240.5" y="-950" font-family="DejaVu Sans" font-size="10.00">«protocol»</text>
 <text xml:space="preserve" text-anchor="start" x="1212.38" y="-939.05" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">HistoryQueryPort</text>
-<text xml:space="preserve" text-anchor="start" x="1230.75" y="-929.95" font-family="DejaVu Sans" font-size="9.00">contracts.py:38</text>
+<text xml:space="preserve" text-anchor="start" x="1230.75" y="-929.95" font-family="DejaVu Sans" font-size="9.00">contracts.py:43</text>
 <text xml:space="preserve" text-anchor="start" x="1170.75" y="-906.05" font-family="DejaVu Sans" font-size="11.00">+ revision: int {readOnly}</text>
 <text xml:space="preserve" text-anchor="start" x="1170.75" y="-880.55" font-family="DejaVu Sans" font-size="11.00">+ head(revision: int | None=None)</text>
 <text xml:space="preserve" text-anchor="start" x="1170.75" y="-867.05" font-family="DejaVu Sans" font-size="11.00">+ origin()</text>

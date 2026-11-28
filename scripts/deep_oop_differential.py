@@ -22,8 +22,27 @@ RUNTIME_CAPTURE = "all_attributes_except_documented_physical_fields-v1"
 # execution placement. Every other present serialized field is compared,
 # including counters, prepared work, config and optional extension bindings.
 RUNTIME_EXCLUDED = frozenset({"state", "history_path", "backend", "workers", "worker_request"})
-PROVENANCE_ONLY_PATHS = ("/world/source_provenance/plan_source_matches_manifest",
-                         "/world/source_provenance/source_hashes/manifest.json")
+PROVENANCE_ONLY_PATHS = tuple(
+    f"{location}/{field}"
+    for location in ("/world/source_provenance", "/runtime/config/provenance")
+    for field in ("plan_source_matches_manifest", "source_hashes/manifest.json", "source_hashes/requirements")
+)
+# The exact reviewed manifest chain and actual plan bytes are evidence, not a
+# wildcard for any later edit. A future requirements refresh needs its own review.
+TRUSTED_MANIFESTS = (
+    ("artifacts/deep-oop-refactor/before/ontology/formal_v0.1/manifest.json",
+     "53410a26478422445e94b26e9526689f0b8adf30d0a74facb4c37288dc2c1a70"),
+    ("ontology/formal_v0.1/provenance/before-task2-368333ab5f84/manifest.json",
+     "8549dcafa73982cc231b5b0596d8a94b78c5c8df01163d2585aef9c809ca5dd1"),
+    ("ontology/formal_v0.1/manifest.json",
+     "0bb9317746509d7df4cf4e5c85c1571de0994bad01b2515a34718ec6cadb8d57"),
+)
+TRUSTED_PLANS = (
+    ("artifacts/issues28-31-fix/qualification-v4/differential-provenance/prior-plan.md",
+     "368333ab5f8458e2cb96f262e8566c4a5bf1f66b73f7cb7621d39331365ac115"),
+    ("prompts/zombie_game_plans.md",
+     "d6db68d504f8829ba5514a2d99eb0a099c63bc13f1882191526fbadca480ebca"),
+)
 
 
 def digest(path):
@@ -37,28 +56,56 @@ def save(path, value):
     path.write_text(json.dumps(value, sort_keys=True, indent=2) + "\n")
 
 
-def compatibility_projection(captures):
-    """Validate the approved plan-pin refresh separately from game equality.
-
-    Only two exact provenance fields differ after the approved nonsemantic
-    manifest refresh. Raw captures retain both; all ontology/source bytes and
-    every gameplay/runtime field remain part of the ordinary comparison.
-    """
+def trusted_plan_provenance():
+    """Check immutable evidence and prove only the manifest's plan pin changed."""
     manifests = {}
-    for path in (ROOT / "artifacts/deep-oop-refactor/before/ontology/formal_v0.1/manifest.json",
-                 ROOT / "ontology/formal_v0.1/manifest.json"):
-        manifests[digest(path)] = json.loads(path.read_text())
+    semantics = None
+    for relative, fingerprint in TRUSTED_MANIFESTS:
+        path = ROOT / relative
+        if digest(path) != fingerprint:
+            raise AssertionError(f"Reviewed ontology manifest bytes changed: {relative}")
+        manifest = json.loads(path.read_text())
+        content = {key: value for key, value in manifest.items() if key != "source_plan_sha256"}
+        if semantics is not None and content != semantics:
+            raise AssertionError("Reviewed ontology manifests differ beyond source_plan_sha256")
+        semantics = content
+        manifests[fingerprint] = manifest
+    requirements = set()
+    for relative, fingerprint in TRUSTED_PLANS:
+        if digest(ROOT / relative) != fingerprint:
+            raise AssertionError(f"Reviewed requirements bytes changed: {relative}")
+        requirements.add(fingerprint)
+    return manifests, requirements
+
+
+def compatibility_projection(captures):
+    """Independently validate six exact plan-provenance paths before comparison.
+
+    World and runtime configuration each retain the actual plan hash, manifest
+    hash and truthful match flag in raw evidence. These fields are checked
+    against pinned, semantically identical manifests and the retained/current
+    plan bytes. All other provenance, gameplay and runtime fields are compared.
+    """
+    manifests, requirements = trusted_plan_provenance()
     projected = deepcopy(captures)
     for capture in projected:
-        provenance = capture["world"]["source_provenance"]
-        fingerprint = provenance["source_hashes"]["manifest.json"]
-        if fingerprint not in manifests:
-            raise AssertionError("Capture's ontology manifest is neither the preserved original nor the reviewed current file")
-        expected = provenance["source_hashes"].get("requirements") == manifests[fingerprint]["source_plan_sha256"]
-        if provenance["plan_source_matches_manifest"] != expected:
-            raise AssertionError("Capture misreports its actual plan provenance")
-        del provenance["plan_source_matches_manifest"]
-        del provenance["source_hashes"]["manifest.json"]
+        identities = []
+        for provenance in (capture["world"]["source_provenance"], capture["runtime"]["config"]["provenance"]):
+            fingerprint = provenance["source_hashes"]["manifest.json"]
+            requirement = provenance["source_hashes"]["requirements"]
+            if fingerprint not in manifests:
+                raise AssertionError("Capture's ontology manifest is outside the exact reviewed chain")
+            if requirement not in requirements:
+                raise AssertionError("Capture's requirements hash has no reviewed plan bytes")
+            expected = requirement == manifests[fingerprint]["source_plan_sha256"]
+            if provenance["plan_source_matches_manifest"] is not expected:
+                raise AssertionError("Capture misreports its actual plan provenance")
+            identities.append((fingerprint, requirement, expected))
+            del provenance["plan_source_matches_manifest"]
+            del provenance["source_hashes"]["manifest.json"]
+            del provenance["source_hashes"]["requirements"]
+        if identities[0] != identities[1]:
+            raise AssertionError("World and runtime configuration disagree about plan provenance")
     return projected
 
 

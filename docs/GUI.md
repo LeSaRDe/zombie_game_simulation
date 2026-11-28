@@ -1,7 +1,7 @@
 # Local research workspace
 
 For implementation work, see the [GUI object diagram](architecture/gui.svg) and
-[controller guide](ARCHITECTURE.md#gui-composition). React views remain functional;
+[controller guide](ARCHITECTURE.md#gui-operations-and-extensions). React views remain functional;
 composed controller objects own asynchronous behavior and resource cleanup.
 
 New to the simulator? Start with the [friendly user guide](USER_GUIDE.md), which
@@ -485,7 +485,11 @@ Execution controls operate on the managed run, while the bottom viewer controls 
 | Replay play / speed | Advance only the viewer's recorded-time cursor. |
 | Return to live | Resynchronize all scene data to the newest committed revision. |
 
-Pause and Terminate acknowledge only after the current atomic work settles. An already-running synchronous checkpoint must finish before either command can acknowledge; the interface remains pending during that wait. After Pause acknowledges, simulation time and revisions do not advance on their own.
+Pause acknowledges at the next engine boundary. Terminate can also cancel unpublished preparation and retain the last complete boundary. An atomic publication or already-started checkpoint must finish safely before termination acknowledges. A custom model already executing inline code may need to return first; the termination notice reports the current phase. After Pause acknowledges, simulation time and revisions do not advance on their own.
+
+Once a command is acknowledged, execution controls become available even if the map or run list is still refreshing. If the response is lost, use **Check original command** to reconcile the retained command reference; an unknown response is not evidence that the operation failed. A stale-generation rejection still requires **Refresh controls**.
+
+Replay keeps one history read in flight and requests the latest desired cursor next. A slow read can therefore display a useful frame instead of being cancelled by every playback tick. The displayed time always identifies the frame actually received. Pausing playback allows its current read to finish; an explicit seek, perspective change, run change or return to live invalidates the old read.
 
 Termination has separate progress states: **Termination requested** while the
 command awaits a boundary, **Stopping / cleanup** after the durable

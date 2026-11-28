@@ -63,7 +63,7 @@
   },
   {
     "path": "src/zombie_sim/application.py",
-    "lines": 1343,
+    "lines": 1458,
     "description": "Shared CLI/HTTP application services and separately managed run processes.",
     "symbols": [
       {
@@ -155,32 +155,47 @@
           },
           {
             "name": "run",
-            "line": 127,
+            "line": 133,
             "signature": "run(self)"
           },
           {
             "name": "apply_semantic",
-            "line": 322,
+            "line": 338,
             "signature": "apply_semantic(self, active)"
           },
           {
             "name": "boundary",
-            "line": 349,
+            "line": 365,
             "signature": "boundary(self)"
           },
           {
+            "name": "publish_phase",
+            "line": 371,
+            "signature": "publish_phase(self, phase, request_id=None)"
+          },
+          {
+            "name": "_publish_phase",
+            "line": 383,
+            "signature": "_publish_phase(self, phase, request_id=None)"
+          },
+          {
             "name": "publish",
-            "line": 355,
+            "line": 413,
             "signature": "publish(self, save=False)"
           },
           {
+            "name": "eligible_termination",
+            "line": 427,
+            "signature": "eligible_termination(self)"
+          },
+          {
             "name": "controls_waiting",
-            "line": 365,
+            "line": 445,
             "signature": "controls_waiting(self)"
           },
           {
             "name": "close",
-            "line": 369,
+            "line": 449,
             "signature": "close(self)"
           }
         ]
@@ -188,69 +203,69 @@
       {
         "kind": "function",
         "name": "_run_worker",
-        "line": 390,
+        "line": 496,
         "signature": "_run_worker(root, run_id)",
         "methods": []
       },
       {
         "kind": "class",
         "name": "RunRepository",
-        "line": 395,
+        "line": 501,
         "signature": "RunRepository()",
         "methods": [
           {
             "name": "__init__",
-            "line": 397,
+            "line": 503,
             "signature": "__init__(self, root='experiments', *, read_only=False, history_factory=History, catalog=None)"
           },
           {
             "name": "require_writable",
-            "line": 407,
+            "line": 513,
             "signature": "require_writable(self)"
           },
           {
             "name": "close",
-            "line": 411,
+            "line": 517,
             "signature": "close(self)"
           },
           {
             "name": "run_rows",
-            "line": 414,
+            "line": 520,
             "signature": "run_rows(self)"
           },
           {
             "name": "pending_commands",
-            "line": 418,
+            "line": 524,
             "signature": "pending_commands(self)"
           },
           {
             "name": "unfinished_creations",
-            "line": 422,
+            "line": 528,
             "signature": "unfinished_creations(self)"
           },
           {
             "name": "command_exists",
-            "line": 426,
+            "line": 532,
             "signature": "command_exists(self, command_id)"
           },
           {
             "name": "lease_count",
-            "line": 430,
+            "line": 536,
             "signature": "lease_count(self)"
           },
           {
             "name": "row",
-            "line": 434,
+            "line": 540,
             "signature": "row(self, run_id)"
           },
           {
             "name": "_ledger_head",
-            "line": 445,
+            "line": 551,
             "signature": "_ledger_head(history)"
           },
           {
             "name": "register_existing",
-            "line": 452,
+            "line": 558,
             "signature": "register_existing(self)"
           }
         ]
@@ -258,32 +273,32 @@
       {
         "kind": "class",
         "name": "WorkerSupervisor",
-        "line": 487,
+        "line": 593,
         "signature": "WorkerSupervisor()",
         "methods": [
           {
             "name": "__init__",
-            "line": 489,
+            "line": 595,
             "signature": "__init__(self, repository, *, process_factory=None)"
           },
           {
             "name": "close",
-            "line": 494,
+            "line": 600,
             "signature": "close(self, stop)"
           },
           {
             "name": "resource_status",
-            "line": 501,
+            "line": 607,
             "signature": "resource_status(self, run)"
           },
           {
             "name": "lock_status",
-            "line": 530,
+            "line": 642,
             "signature": "lock_status(directory)"
           },
           {
             "name": "launch",
-            "line": 560,
+            "line": 672,
             "signature": "launch(self, run_id)"
           }
         ]
@@ -291,62 +306,62 @@
       {
         "kind": "class",
         "name": "HistoryQueryService",
-        "line": 585,
+        "line": 697,
         "signature": "HistoryQueryService()",
         "methods": [
           {
             "name": "__init__",
-            "line": 587,
+            "line": 699,
             "signature": "__init__(self, repository, history_provider, worker_status, visualization)"
           },
           {
             "name": "_close_head_reader",
-            "line": 614,
+            "line": 726,
             "signature": "_close_head_reader(self, reader)"
           },
           {
             "name": "_head_reader",
-            "line": 626,
+            "line": 738,
             "signature": "_head_reader(self, run_id)"
           },
           {
             "name": "_open_head_reader",
-            "line": 660,
+            "line": 772,
             "signature": "_open_head_reader(self, run_id, reader)"
           },
           {
             "name": "head_diagnostics",
-            "line": 672,
+            "line": 784,
             "signature": "head_diagnostics(self)"
           },
           {
             "name": "_read_control",
-            "line": 679,
+            "line": 791,
             "signature": "_read_control(self, run_id, history)"
           },
           {
             "name": "read_head",
-            "line": 693,
+            "line": 805,
             "signature": "read_head(self, run_id)"
           },
           {
             "name": "snapshot_diagnostics",
-            "line": 704,
+            "line": 816,
             "signature": "snapshot_diagnostics(self)"
           },
           {
             "name": "snapshot",
-            "line": 711,
+            "line": 823,
             "signature": "snapshot(self, run_id, time=None, revision=None, generation=0, *, cancel_event=None)"
           },
           {
             "name": "_snapshot",
-            "line": 723,
+            "line": 835,
             "signature": "_snapshot(self, run_id, time=None, revision=None, generation=0, *, cancel_event=None)"
           },
           {
             "name": "close",
-            "line": 780,
+            "line": 895,
             "signature": "close(self)"
           }
         ]
@@ -354,152 +369,152 @@
       {
         "kind": "class",
         "name": "RunManager",
-        "line": 791,
+        "line": 906,
         "signature": "RunManager()",
         "methods": [
           {
             "name": "__init__",
-            "line": 792,
+            "line": 907,
             "signature": "__init__(self, root='experiments', *, read_only=False, repository=None, workers=None, configuration=None, metrics=None, comparison=None, timeline=None, visualization=None)"
           },
           {
             "name": "list_runs",
-            "line": 819,
+            "line": 934,
             "signature": "list_runs(self)"
           },
           {
             "name": "_resource_status",
-            "line": 836,
+            "line": 951,
             "signature": "_resource_status(self, run)"
           },
           {
             "name": "_worker_lock_status",
-            "line": 840,
+            "line": 955,
             "signature": "_worker_lock_status(directory)"
           },
           {
             "name": "_row",
-            "line": 843,
+            "line": 958,
             "signature": "_row(self, run_id)"
           },
           {
             "name": "launch_worker",
-            "line": 846,
+            "line": 961,
             "signature": "launch_worker(self, run_id)"
           },
           {
             "name": "create",
-            "line": 849,
+            "line": 964,
             "signature": "create(self, config, command_id=None, *, start=False, parent=None)"
           },
           {
             "name": "command",
-            "line": 892,
+            "line": 1007,
             "signature": "command(self, run_id, operation, request=None, *, wait=True)"
           },
           {
             "name": "command_result",
-            "line": 927,
+            "line": 1042,
             "signature": "command_result(self, command_id)"
           },
           {
             "name": "history",
-            "line": 966,
+            "line": 1081,
             "signature": "history(self, run_id)"
           },
           {
             "name": "_ledger_head",
-            "line": 986,
+            "line": 1101,
             "signature": "_ledger_head(history)"
           },
           {
             "name": "_close_head_reader",
-            "line": 989,
+            "line": 1104,
             "signature": "_close_head_reader(self, reader)"
           },
           {
             "name": "_head_reader",
-            "line": 993,
+            "line": 1108,
             "signature": "_head_reader(self, run_id)"
           },
           {
             "name": "_open_head_reader",
-            "line": 997,
+            "line": 1112,
             "signature": "_open_head_reader(self, run_id, reader)"
           },
           {
             "name": "head_diagnostics",
-            "line": 1001,
+            "line": 1116,
             "signature": "head_diagnostics(self)"
           },
           {
             "name": "_read_control",
-            "line": 1005,
+            "line": 1120,
             "signature": "_read_control(self, run_id, history)"
           },
           {
             "name": "read_head",
-            "line": 1009,
+            "line": 1124,
             "signature": "read_head(self, run_id)"
           },
           {
             "name": "snapshot_diagnostics",
-            "line": 1013,
+            "line": 1128,
             "signature": "snapshot_diagnostics(self)"
           },
           {
             "name": "snapshot",
-            "line": 1017,
+            "line": 1132,
             "signature": "snapshot(self, run_id, time=None, revision=None, generation=0, *, cancel_event=None)"
           },
           {
             "name": "_snapshot",
-            "line": 1021,
+            "line": 1136,
             "signature": "_snapshot(self, run_id, time=None, revision=None, generation=0, *, cancel_event=None)"
           },
           {
             "name": "save_cohort",
-            "line": 1025,
+            "line": 1140,
             "signature": "save_cohort(self, run_id, definition)"
           },
           {
             "name": "branch",
-            "line": 1092,
+            "line": 1207,
             "signature": "branch(self, run_id, request)"
           },
           {
             "name": "cohort_view",
-            "line": 1190,
+            "line": 1305,
             "signature": "cohort_view(self, run_id, time=None, revision=None, *, cancel_event=None)"
           },
           {
             "name": "cohorts",
-            "line": 1199,
+            "line": 1314,
             "signature": "cohorts(self, run_id, state=None, *, cancel_event=None)"
           },
           {
             "name": "restart_checkpoint",
-            "line": 1267,
+            "line": 1382,
             "signature": "restart_checkpoint(self, run_id, name)"
           },
           {
             "name": "comparison",
-            "line": 1296,
+            "line": 1411,
             "signature": "comparison(self, sources, *, cancel_event=None)"
           },
           {
             "name": "timeline",
-            "line": 1315,
+            "line": 1430,
             "signature": "timeline(self, run_id, revision=None, agent=None, *, time=None, limit=500, before_sequence=None, after_sequence=None, cancel_event=None)"
           },
           {
             "name": "_require_writable",
-            "line": 1334,
+            "line": 1449,
             "signature": "_require_writable(self)"
           },
           {
             "name": "close",
-            "line": 1337,
+            "line": 1452,
             "signature": "close(self)"
           }
         ]
@@ -1229,53 +1244,58 @@
   },
   {
     "path": "src/zombie_sim/core/decisions.py",
-    "lines": 155,
+    "lines": 188,
     "description": "DecisionService owns decisions behavior behind an explicit context port.",
     "symbols": [
       {
         "kind": "class",
         "name": "DecisionService",
-        "line": 13,
+        "line": 14,
         "signature": "DecisionService()",
         "methods": [
           {
             "name": "__init__",
-            "line": 14,
+            "line": 15,
             "signature": "__init__(self, context: DecisionContext)"
           },
           {
+            "name": "_ensure_pool",
+            "line": 18,
+            "signature": "_ensure_pool(self, workers)"
+          },
+          {
             "name": "_decide",
-            "line": 17,
+            "line": 33,
             "signature": "_decide(self, aids)"
           },
           {
             "name": "_infer",
-            "line": 22,
+            "line": 39,
             "signature": "_infer(self, aids)"
           },
           {
             "name": "_decide_inner",
-            "line": 61,
+            "line": 85,
             "signature": "_decide_inner(self, aids)"
           },
           {
             "name": "_observation_tasks",
-            "line": 64,
+            "line": 88,
             "signature": "_observation_tasks(self, controllers)"
           },
           {
             "name": "next_decision_batch",
-            "line": 89,
+            "line": 116,
             "signature": "next_decision_batch(self)"
           },
           {
             "name": "execution_diagnostics",
-            "line": 93,
+            "line": 120,
             "signature": "execution_diagnostics(self)"
           },
           {
             "name": "_prepare_completions",
-            "line": 101,
+            "line": 128,
             "signature": "_prepare_completions(self, current)"
           }
         ]
@@ -1367,38 +1387,38 @@
   },
   {
     "path": "src/zombie_sim/core/parallel_service.py",
-    "lines": 99,
+    "lines": 140,
     "description": "Executor owns detached worker orchestration and proposal validation.",
     "symbols": [
       {
         "kind": "class",
         "name": "ParallelExecutor",
-        "line": 10,
+        "line": 11,
         "signature": "ParallelExecutor()",
         "methods": [
           {
             "name": "__init__",
-            "line": 11,
+            "line": 12,
             "signature": "__init__(self, context=None)"
           },
           {
             "name": "ordered_results",
-            "line": 14,
+            "line": 15,
             "signature": "ordered_results(self, pool, function, tasks, *, completion_order='native', seed=0)"
           },
           {
             "name": "materialize_agents",
-            "line": 36,
+            "line": 64,
             "signature": "materialize_agents(self, tasks, workers=1, pool=None)"
           },
           {
             "name": "prepare_effect_groups",
-            "line": 54,
+            "line": 87,
             "signature": "prepare_effect_groups(self, entries, workers=1, pool=None)"
           },
           {
             "name": "consume_prepared_effect",
-            "line": 82,
+            "line": 123,
             "signature": "consume_prepared_effect(self, simulation, occurrence, actor, actor_profile)"
           }
         ]
@@ -1663,58 +1683,58 @@
   },
   {
     "path": "src/zombie_sim/core/scheduler.py",
-    "lines": 128,
+    "lines": 139,
     "description": "SchedulerService owns scheduler behavior behind an explicit context port.",
     "symbols": [
       {
         "kind": "class",
         "name": "SchedulerService",
-        "line": 12,
+        "line": 13,
         "signature": "SchedulerService()",
         "methods": [
           {
             "name": "__init__",
-            "line": 13,
+            "line": 14,
             "signature": "__init__(self, context: SchedulerContext)"
           },
           {
             "name": "_schedule",
-            "line": 16,
+            "line": 17,
             "signature": "_schedule(self, time, phase, kind, agent=None, **fields)"
           },
           {
             "name": "_schedule_decision",
-            "line": 29,
+            "line": 30,
             "signature": "_schedule_decision(self, aid, when)"
           },
           {
             "name": "_schedule_starvation",
-            "line": 36,
+            "line": 37,
             "signature": "_schedule_starvation(self, a)"
           },
           {
             "name": "next_event_time",
-            "line": 50,
+            "line": 51,
             "signature": "next_event_time(self)"
           },
           {
             "name": "advance_until",
-            "line": 54,
+            "line": 55,
             "signature": "advance_until(self, until, max_events=None, return_snapshot=True, should_yield=None)"
           },
           {
             "name": "_checkpoint_if_due",
-            "line": 113,
+            "line": 124,
             "signature": "_checkpoint_if_due(self)"
           },
           {
             "name": "step",
-            "line": 121,
+            "line": 132,
             "signature": "step(self, timestamp=False, return_snapshot=True, should_yield=None)"
           },
           {
             "name": "_dispatch",
-            "line": 127,
+            "line": 138,
             "signature": "_dispatch(self, event)"
           }
         ]
@@ -3071,454 +3091,454 @@
   },
   {
     "path": "src/zombie_sim/engine.py",
-    "lines": 640,
+    "lines": 666,
     "description": "Exact event clock, action transactions, lifecycle and local observations.\n\nRules originate in ontology/zombie_game_ontology_v0.1.md \u00a7\u00a73\u201316. No\nacceptance-suite code or fixtures are imported by this implementation.",
     "symbols": [
       {
         "kind": "function",
         "name": "clock",
-        "line": 32,
+        "line": 34,
         "signature": "clock(value)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "stamp",
-        "line": 41,
+        "line": 43,
         "signature": "stamp(value)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "point",
-        "line": 46,
+        "line": 48,
         "signature": "point(obj)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "half_up",
-        "line": 50,
+        "line": 52,
         "signature": "half_up(value)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "_segment_contact",
-        "line": 54,
+        "line": 56,
         "signature": "_segment_contact(a, b, rectangle)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "_visible_surface",
-        "line": 69,
+        "line": 71,
         "signature": "_visible_surface(here, radius, barrier, barriers)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "_policy_call",
-        "line": 138,
+        "line": 140,
         "signature": "_policy_call(task)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "_observe_policy_chunk",
-        "line": 154,
+        "line": 160,
         "signature": "_observe_policy_chunk(task)",
         "methods": []
       },
       {
         "kind": "class",
         "name": "Simulation",
-        "line": 169,
+        "line": 181,
         "signature": "Simulation()",
         "methods": [
           {
             "name": "__init__",
-            "line": 172,
+            "line": 184,
             "signature": "__init__(self, config=None, *, history_path=None, backend=None, workers=None, decision_mode=None, run_id=None, service_factory=None, persistence_factory=None, rule_set=None, _restored=None)"
           },
           {
             "name": "state_coordinator",
-            "line": 267,
+            "line": 279,
             "signature": "state_coordinator(self)"
           },
           {
             "name": "world_view",
-            "line": 271,
+            "line": 283,
             "signature": "world_view(self)"
           },
           {
             "name": "state",
-            "line": 275,
+            "line": 287,
             "signature": "state(self)"
           },
           {
             "name": "state",
-            "line": 281,
+            "line": 293,
             "signature": "state(self, value)"
           },
           {
             "name": "_projection",
-            "line": 287,
+            "line": 299,
             "signature": "_projection(self)"
           },
           {
             "name": "_from_runtime_attributes",
-            "line": 300,
+            "line": 317,
             "signature": "_from_runtime_attributes(cls, attributes, *, history_path, backend=None, workers=None, service_factory=None, persistence_factory=None, rule_set=None)"
           },
           {
             "name": "_initialize_restored",
-            "line": 306,
+            "line": 323,
             "signature": "_initialize_restored(self, attributes, history_path, backend, workers)"
           },
           {
             "name": "_run_rule",
-            "line": 327,
+            "line": 344,
             "signature": "_run_rule(self, kind, payload=None)"
           },
           {
             "name": "_scheduled_boundary",
-            "line": 376,
+            "line": 397,
             "signature": "_scheduled_boundary(self)"
           },
           {
             "name": "_commit_metadata",
-            "line": 380,
+            "line": 401,
             "signature": "_commit_metadata(self, metadata, event, *, config=None, seed=None)"
           },
           {
             "name": "services",
-            "line": 387,
+            "line": 408,
             "signature": "services(self)"
           },
           {
             "name": "_finalize_action_evidence",
-            "line": 396,
+            "line": 417,
             "signature": "_finalize_action_evidence(self)"
           },
           {
             "name": "_capture_action_agent",
-            "line": 401,
+            "line": 422,
             "signature": "_capture_action_agent(self, identifier, after=False, admission=False)"
           },
           {
             "name": "_perceived",
-            "line": 405,
+            "line": 426,
             "signature": "_perceived(self, actor, target, barrier=False)"
           },
           {
             "name": "_target",
-            "line": 409,
+            "line": 430,
             "signature": "_target(self, actor, action, identifier, reach)"
           },
           {
             "name": "_path_parameters",
-            "line": 413,
+            "line": 434,
             "signature": "_path_parameters(self, actor, action, parameters, duration, p)"
           },
           {
             "name": "_gate_clear",
-            "line": 417,
+            "line": 438,
             "signature": "_gate_clear(self, gate)"
           },
           {
             "name": "_construction_footprint",
-            "line": 421,
+            "line": 442,
             "signature": "_construction_footprint(self, actor, parameters)"
           },
           {
             "name": "_knowledge_payload",
-            "line": 425,
+            "line": 446,
             "signature": "_knowledge_payload(self, actor, action, parameters)"
           },
           {
             "name": "_action_plan",
-            "line": 429,
+            "line": 450,
             "signature": "_action_plan(self, actor, action, target_id, parameters, completion=False, occurrence=None)"
           },
           {
             "name": "_action_plan_checked",
-            "line": 433,
+            "line": 454,
             "signature": "_action_plan_checked(self, actor, action, target_id, parameters, completion=False, occurrence=None)"
           },
           {
             "name": "submit_intents",
-            "line": 437,
+            "line": 458,
             "signature": "submit_intents(self, intents)"
           },
           {
             "name": "_submit_intents_inner",
-            "line": 441,
+            "line": 462,
             "signature": "_submit_intents_inner(self, intents)"
           },
           {
             "name": "_release",
-            "line": 445,
+            "line": 466,
             "signature": "_release(self, occurrence, consume=False)"
           },
           {
             "name": "_resolve",
-            "line": 449,
+            "line": 470,
             "signature": "_resolve(self, occurrence_id)"
           },
           {
             "name": "initialize",
-            "line": 454,
+            "line": 475,
             "signature": "initialize(cls, config=None, **options)"
           },
           {
             "name": "_id",
-            "line": 457,
+            "line": 478,
             "signature": "_id(self, prefix)"
           },
           {
             "name": "_random",
-            "line": 461,
+            "line": 482,
             "signature": "_random(self, domain, key)"
           },
           {
             "name": "inject_random_values",
-            "line": 464,
+            "line": 485,
             "signature": "inject_random_values(self, draws)"
           },
           {
             "name": "_schedule",
-            "line": 468,
+            "line": 489,
             "signature": "_schedule(self, time, phase, kind, agent=None, **fields)"
           },
           {
             "name": "_schedule_decision",
-            "line": 471,
+            "line": 492,
             "signature": "_schedule_decision(self, aid, when)"
           },
           {
             "name": "_mark",
-            "line": 474,
+            "line": 495,
             "signature": "_mark(self, collection, key)"
           },
           {
             "name": "_evaluate",
-            "line": 478,
+            "line": 499,
             "signature": "_evaluate(self, a, at)"
           },
           {
             "name": "_touch",
-            "line": 481,
+            "line": 502,
             "signature": "_touch(self, aid)"
           },
           {
             "name": "_view_agent",
-            "line": 485,
+            "line": 506,
             "signature": "_view_agent(self, aid)"
           },
           {
             "name": "snapshot",
-            "line": 488,
+            "line": 509,
             "signature": "snapshot(self)"
           },
           {
             "name": "_commit",
-            "line": 491,
+            "line": 512,
             "signature": "_commit(self, kind, **details)"
           },
           {
             "name": "_path_position",
-            "line": 494,
+            "line": 515,
             "signature": "_path_position(self, occurrence, time)"
           },
           {
             "name": "observe",
-            "line": 497,
+            "line": 518,
             "signature": "observe(self, aid)"
           },
           {
             "name": "_public",
-            "line": 501,
+            "line": 522,
             "signature": "_public(a)"
           },
           {
             "name": "_nearby",
-            "line": 505,
+            "line": 526,
             "signature": "_nearby(self, position, radius)"
           },
           {
             "name": "_position_at",
-            "line": 509,
+            "line": 530,
             "signature": "_position_at(self, aid)"
           },
           {
             "name": "_schedule_starvation",
-            "line": 512,
+            "line": 533,
             "signature": "_schedule_starvation(self, a)"
           },
           {
             "name": "next_decision_batch",
-            "line": 515,
+            "line": 536,
             "signature": "next_decision_batch(self)"
           },
           {
             "name": "next_event_time",
-            "line": 518,
+            "line": 539,
             "signature": "next_event_time(self)"
           },
           {
             "name": "_decide",
-            "line": 521,
+            "line": 542,
             "signature": "_decide(self, aids)"
           },
           {
             "name": "_decide_inner",
-            "line": 524,
+            "line": 545,
             "signature": "_decide_inner(self, aids)"
           },
           {
             "name": "_observation_tasks",
-            "line": 527,
+            "line": 548,
             "signature": "_observation_tasks(self, controllers)"
           },
           {
             "name": "execution_diagnostics",
-            "line": 531,
+            "line": 552,
             "signature": "execution_diagnostics(self)"
           },
           {
             "name": "_prepare_completions",
-            "line": 535,
+            "line": 556,
             "signature": "_prepare_completions(self, current)"
           },
           {
             "name": "advance_until",
-            "line": 539,
+            "line": 560,
             "signature": "advance_until(self, until, max_events=None, return_snapshot=True, should_yield=None)"
           },
           {
             "name": "_checkpoint_if_due",
-            "line": 542,
+            "line": 563,
             "signature": "_checkpoint_if_due(self)"
           },
           {
             "name": "step",
-            "line": 546,
+            "line": 567,
             "signature": "step(self, timestamp=False, return_snapshot=True, should_yield=None)"
           },
           {
             "name": "_dispatch",
-            "line": 549,
+            "line": 570,
             "signature": "_dispatch(self, event)"
           },
           {
             "name": "_bernoulli",
-            "line": 552,
+            "line": 573,
             "signature": "_bernoulli(self, occurrence, channel, probability)"
           },
           {
             "name": "_damage",
-            "line": 556,
+            "line": 577,
             "signature": "_damage(self, targetid, raw, source, bypass=False)"
           },
           {
             "name": "_drop",
-            "line": 560,
+            "line": 581,
             "signature": "_drop(self, a, quantities)"
           },
           {
             "name": "_close_episode",
-            "line": 564,
+            "line": 585,
             "signature": "_close_episode(self, a, outcome)"
           },
           {
             "name": "_die",
-            "line": 568,
+            "line": 589,
             "signature": "_die(self, a, source, before_state=None)"
           },
           {
             "name": "_convert",
-            "line": 572,
+            "line": 593,
             "signature": "_convert(self, a)"
           },
           {
             "name": "_expose",
-            "line": 576,
+            "line": 597,
             "signature": "_expose(self, targetid, potency, occurrence)"
           },
           {
             "name": "_effect",
-            "line": 580,
+            "line": 601,
             "signature": "_effect(self, agentid, kind, value, duration, source)"
           },
           {
             "name": "_broadcast",
-            "line": 584,
+            "line": 605,
             "signature": "_broadcast(self, actorid, kind, payload, radius, ttl, source)"
           },
           {
             "name": "_finish",
-            "line": 588,
+            "line": 609,
             "signature": "_finish(self, occurrence, result)"
           },
           {
             "name": "_geometry_changed",
-            "line": 592,
+            "line": 613,
             "signature": "_geometry_changed(self)"
           },
           {
             "name": "intervene",
-            "line": 597,
+            "line": 618,
             "signature": "intervene(self, change, at=None, id=None)"
           },
           {
             "name": "_apply_intervention",
-            "line": 600,
+            "line": 621,
             "signature": "_apply_intervention(self, iid)"
           },
           {
             "name": "serialize",
-            "line": 604,
+            "line": 625,
             "signature": "serialize(self)"
           },
           {
             "name": "from_serialized",
-            "line": 609,
+            "line": 630,
             "signature": "from_serialized(cls, payload, history_path=None, backend=None, workers=None, service_factory=None, persistence_factory=None, rule_set=None)"
           },
           {
             "name": "checkpoint",
-            "line": 613,
+            "line": 634,
             "signature": "checkpoint(self, path=None)"
           },
           {
             "name": "restore",
-            "line": 618,
+            "line": 644,
             "signature": "restore(cls, path, **options)"
           },
           {
             "name": "restore_revision",
-            "line": 623,
+            "line": 649,
             "signature": "restore_revision(cls, history_path, revision=None, **options)"
           },
           {
             "name": "branch",
-            "line": 628,
+            "line": 654,
             "signature": "branch(self, output, seed=None)"
           },
           {
             "name": "close",
-            "line": 632,
+            "line": 658,
             "signature": "close(self)"
           },
           {
             "name": "__enter__",
-            "line": 636,
+            "line": 662,
             "signature": "__enter__(self)"
           },
           {
             "name": "__exit__",
-            "line": 639,
+            "line": 665,
             "signature": "__exit__(self, *exc)"
           }
         ]
@@ -3807,6 +3827,81 @@
             "signature": "state(self)"
           }
         ]
+      }
+    ]
+  },
+  {
+    "path": "src/zombie_sim/execution/preparation_control.py",
+    "lines": 89,
+    "description": "Operational cancellation of unpublished work, outside simulation state.\n\nOnly the managed runner's eligible permanent termination request may latch this\nsignal. Policies and rule planners retain their existing, capability-free SDK.",
+    "symbols": [
+      {
+        "kind": "class",
+        "name": "PreparationCancelled",
+        "line": 10,
+        "signature": "PreparationCancelled(Exception)",
+        "methods": []
+      },
+      {
+        "kind": "class",
+        "name": "PreparationControl",
+        "line": 14,
+        "signature": "PreparationControl()",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 15,
+            "signature": "__init__(self, probe, *, phase_changed=None, poll_interval=0.025)"
+          },
+          {
+            "name": "attach_workers",
+            "line": 24,
+            "signature": "attach_workers(self, event)"
+          },
+          {
+            "name": "report_phase",
+            "line": 29,
+            "signature": "report_phase(self, phase)"
+          },
+          {
+            "name": "check",
+            "line": 34,
+            "signature": "check(self, phase=None, *, force=False)"
+          },
+          {
+            "name": "activate",
+            "line": 49,
+            "signature": "activate(self, simulation)"
+          }
+        ]
+      },
+      {
+        "kind": "function",
+        "name": "check_preparation",
+        "line": 64,
+        "signature": "check_preparation(context, phase=None, *, force=False)",
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "name": "report_phase",
+        "line": 70,
+        "signature": "report_phase(context, phase)",
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "name": "initialize_preparation_worker",
+        "line": 80,
+        "signature": "initialize_preparation_worker(cancel_event)",
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "name": "check_worker_preparation",
+        "line": 87,
+        "signature": "check_worker_preparation()",
+        "methods": []
       }
     ]
   },
@@ -4435,7 +4530,7 @@
   },
   {
     "path": "src/zombie_sim/game_rules/continuous.py",
-    "lines": 71,
+    "lines": 77,
     "description": "ContinuousEvolution: isolated semantic evaluation over a planning/read workspace.",
     "symbols": [
       {
@@ -5167,7 +5262,7 @@
   },
   {
     "path": "src/zombie_sim/game_rules/observations.py",
-    "lines": 122,
+    "lines": 136,
     "description": "ObservationBuilder: isolated semantic evaluation over a planning/read workspace.",
     "symbols": [
       {
@@ -5188,22 +5283,22 @@
           },
           {
             "name": "snapshot",
-            "line": 32,
+            "line": 33,
             "signature": "snapshot(self)"
           },
           {
             "name": "observe",
-            "line": 39,
+            "line": 40,
             "signature": "observe(self, aid)"
           },
           {
             "name": "_public",
-            "line": 88,
+            "line": 99,
             "signature": "_public(a)"
           },
           {
             "name": "_nearby",
-            "line": 91,
+            "line": 102,
             "signature": "_nearby(self, position, radius)"
           }
         ]
@@ -5336,7 +5431,7 @@
   },
   {
     "path": "src/zombie_sim/game_rules/session.py",
-    "lines": 429,
+    "lines": 452,
     "description": "Isolated planning workspace and immutable transition results.\n\nA GameRuleSet receives no Simulation, repository, database, or publisher. Its\nscratch drafts are discarded after typed changes and causal events are built.",
     "symbols": [
       {
@@ -5420,47 +5515,62 @@
           },
           {
             "name": "update",
-            "line": 88,
+            "line": 89,
             "signature": "update(self, world, runtime, changed=())"
           },
           {
             "name": "_evaluate",
-            "line": 95,
+            "line": 97,
             "signature": "_evaluate(self, agent, at)"
           },
           {
             "name": "_path_position",
-            "line": 96,
+            "line": 98,
             "signature": "_path_position(self, occurrence, time)"
           },
           {
             "name": "_position_at",
-            "line": 97,
+            "line": 99,
             "signature": "_position_at(self, aid)"
           },
           {
+            "name": "_agent_position_source",
+            "line": 101,
+            "signature": "_agent_position_source(self, aid)"
+          },
+          {
+            "name": "_agent_life",
+            "line": 105,
+            "signature": "_agent_life(self, aid)"
+          },
+          {
+            "name": "_agent_record",
+            "line": 106,
+            "signature": "_agent_record(self, aid)"
+          },
+          {
             "name": "_view_agent",
-            "line": 98,
+            "line": 108,
             "signature": "_view_agent(self, aid)"
           },
           {
             "name": "_nearby",
-            "line": 99,
+            "line": 122,
             "signature": "_nearby(self, point, radius)"
           },
           {
             "name": "_public",
-            "line": 100,
+            "line": 123,
             "signature": "_public(self, agent)"
           },
           {
             "name": "observe",
-            "line": 101,
+            "line": 124,
             "signature": "observe(self, aid)"
           },
           {
             "name": "snapshot",
-            "line": 102,
+            "line": 125,
             "signature": "snapshot(self)"
           }
         ]
@@ -5468,247 +5578,247 @@
       {
         "kind": "class",
         "name": "PlanningSession",
-        "line": 106,
+        "line": 129,
         "signature": "PlanningSession()",
         "methods": [
           {
             "name": "__init__",
-            "line": 108,
+            "line": 131,
             "signature": "__init__(self, world, runtime, handlers, *, evidence=(), prepared_agents=None, queue_delta=())"
           },
           {
             "name": "_id",
-            "line": 138,
+            "line": 161,
             "signature": "_id(self, prefix)"
           },
           {
             "name": "_mark",
-            "line": 143,
+            "line": 166,
             "signature": "_mark(self, collection, key)"
           },
           {
             "name": "_commit",
-            "line": 149,
+            "line": 172,
             "signature": "_commit(self, kind, **details)"
           },
           {
             "name": "consume_prepared_effect",
-            "line": 174,
+            "line": 197,
             "signature": "consume_prepared_effect(self, occurrence, actor, properties)"
           },
           {
             "name": "apply_decisions",
-            "line": 187,
+            "line": 210,
             "signature": "apply_decisions(self, rows)"
           },
           {
             "name": "finish_plan",
-            "line": 215,
+            "line": 238,
             "signature": "finish_plan(self, result=None, metadata=None)"
           },
           {
             "name": "submit_intents",
-            "line": 227,
+            "line": 250,
             "signature": "submit_intents(self, intents)"
           },
           {
             "name": "_submit_intents_inner",
-            "line": 232,
+            "line": 255,
             "signature": "_submit_intents_inner(self, intents)"
           },
           {
             "name": "_finalize_action_evidence",
-            "line": 236,
+            "line": 259,
             "signature": "_finalize_action_evidence(self)"
           },
           {
             "name": "_capture_action_agent",
-            "line": 241,
+            "line": 264,
             "signature": "_capture_action_agent(self, identifier, after=False, admission=False)"
           },
           {
             "name": "_perceived",
-            "line": 245,
+            "line": 268,
             "signature": "_perceived(self, actor, target, barrier=False)"
           },
           {
             "name": "_target",
-            "line": 249,
+            "line": 272,
             "signature": "_target(self, actor, action, identifier, reach)"
           },
           {
             "name": "_path_parameters",
-            "line": 253,
+            "line": 276,
             "signature": "_path_parameters(self, actor, action, parameters, duration, p)"
           },
           {
             "name": "_gate_clear",
-            "line": 257,
+            "line": 280,
             "signature": "_gate_clear(self, gate)"
           },
           {
             "name": "_construction_footprint",
-            "line": 261,
+            "line": 284,
             "signature": "_construction_footprint(self, actor, parameters)"
           },
           {
             "name": "_knowledge_payload",
-            "line": 265,
+            "line": 288,
             "signature": "_knowledge_payload(self, actor, action, parameters)"
           },
           {
             "name": "_action_plan",
-            "line": 269,
+            "line": 292,
             "signature": "_action_plan(self, actor, action, target_id, parameters, completion=False, occurrence=None)"
           },
           {
             "name": "_action_plan_checked",
-            "line": 273,
+            "line": 296,
             "signature": "_action_plan_checked(self, actor, action, target_id, parameters, completion=False, occurrence=None)"
           },
           {
             "name": "_release",
-            "line": 277,
+            "line": 300,
             "signature": "_release(self, occurrence, consume=False)"
           },
           {
             "name": "_resolve",
-            "line": 281,
+            "line": 304,
             "signature": "_resolve(self, occurrence_id)"
           },
           {
             "name": "_evaluate",
-            "line": 285,
+            "line": 308,
             "signature": "_evaluate(self, a, at)"
           },
           {
             "name": "_touch",
-            "line": 289,
+            "line": 312,
             "signature": "_touch(self, aid)"
           },
           {
             "name": "_path_position",
-            "line": 293,
+            "line": 316,
             "signature": "_path_position(self, occurrence, time)"
           },
           {
             "name": "_position_at",
-            "line": 297,
+            "line": 320,
             "signature": "_position_at(self, aid)"
           },
           {
             "name": "_view_agent",
-            "line": 301,
+            "line": 324,
             "signature": "_view_agent(self, aid)"
           },
           {
             "name": "observe",
-            "line": 305,
+            "line": 328,
             "signature": "observe(self, aid)"
           },
           {
             "name": "snapshot",
-            "line": 309,
+            "line": 332,
             "signature": "snapshot(self)"
           },
           {
             "name": "_nearby",
-            "line": 313,
+            "line": 336,
             "signature": "_nearby(self, position, radius)"
           },
           {
             "name": "_random",
-            "line": 318,
+            "line": 341,
             "signature": "_random(self, domain, key)"
           },
           {
             "name": "_bernoulli",
-            "line": 322,
+            "line": 345,
             "signature": "_bernoulli(self, occurrence, channel, probability)"
           },
           {
             "name": "_schedule",
-            "line": 326,
+            "line": 349,
             "signature": "_schedule(self, time, phase, kind, agent=None, **fields)"
           },
           {
             "name": "_schedule_decision",
-            "line": 330,
+            "line": 353,
             "signature": "_schedule_decision(self, aid, when)"
           },
           {
             "name": "_schedule_starvation",
-            "line": 334,
+            "line": 357,
             "signature": "_schedule_starvation(self, a)"
           },
           {
             "name": "_dispatch",
-            "line": 338,
+            "line": 361,
             "signature": "_dispatch(self, event)"
           },
           {
             "name": "intervene",
-            "line": 342,
+            "line": 365,
             "signature": "intervene(self, change, at=None, id=None)"
           },
           {
             "name": "_apply_intervention",
-            "line": 346,
+            "line": 369,
             "signature": "_apply_intervention(self, iid)"
           },
           {
             "name": "_damage",
-            "line": 350,
+            "line": 373,
             "signature": "_damage(self, targetid, raw, source, bypass=False)"
           },
           {
             "name": "_drop",
-            "line": 354,
+            "line": 377,
             "signature": "_drop(self, a, quantities)"
           },
           {
             "name": "_close_episode",
-            "line": 358,
+            "line": 381,
             "signature": "_close_episode(self, a, outcome)"
           },
           {
             "name": "_expose",
-            "line": 362,
+            "line": 385,
             "signature": "_expose(self, targetid, potency, occurrence)"
           },
           {
             "name": "_die",
-            "line": 366,
+            "line": 389,
             "signature": "_die(self, a, source, before_state=None)"
           },
           {
             "name": "_convert",
-            "line": 370,
+            "line": 393,
             "signature": "_convert(self, a)"
           },
           {
             "name": "_effect",
-            "line": 374,
+            "line": 397,
             "signature": "_effect(self, agentid, kind, value, duration, source)"
           },
           {
             "name": "_broadcast",
-            "line": 378,
+            "line": 401,
             "signature": "_broadcast(self, actorid, kind, payload, radius, ttl, source)"
           },
           {
             "name": "_finish",
-            "line": 382,
+            "line": 405,
             "signature": "_finish(self, occurrence, result)"
           },
           {
             "name": "_geometry_changed",
-            "line": 386,
+            "line": 409,
             "signature": "_geometry_changed(self)"
           },
           {
             "name": "_public",
-            "line": 391,
+            "line": 414,
             "signature": "_public(self, agent)"
           }
         ]
@@ -5716,22 +5826,22 @@
       {
         "kind": "class",
         "name": "GameRuleSet",
-        "line": 394,
+        "line": 417,
         "signature": "GameRuleSet()",
         "methods": [
           {
             "name": "__init__",
-            "line": 395,
+            "line": 418,
             "signature": "__init__(self, handlers=None)"
           },
           {
             "name": "__setattr__",
-            "line": 398,
+            "line": 421,
             "signature": "__setattr__(self, name, value)"
           },
           {
             "name": "plan",
-            "line": 403,
+            "line": 426,
             "signature": "plan(self, request, world, runtime, *, config=None, evidence=(), prepared_agents=None, queue_delta=())"
           }
         ]
@@ -5740,90 +5850,168 @@
   },
   {
     "path": "src/zombie_sim/geometry.py",
-    "lines": 124,
+    "lines": 240,
     "description": "Closed-rectangle collision predicates and deterministic visibility routing.",
     "symbols": [
       {
         "kind": "function",
         "name": "point",
-        "line": 8,
+        "line": 9,
         "signature": "point(value)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "rect",
-        "line": 16,
+        "line": 19,
         "signature": "rect(value)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "blocking",
-        "line": 24,
+        "line": 29,
         "signature": "blocking(barrier)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "contains",
-        "line": 33,
+        "line": 38,
         "signature": "contains(footprint, p, *, strict=False)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "overlap",
-        "line": 38,
+        "line": 43,
         "signature": "overlap(a, b, *, strict=False)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "_values",
-        "line": 43,
+        "line": 48,
         "signature": "_values(barriers)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "point_blocked",
-        "line": 47,
+        "line": 56,
         "signature": "point_blocked(p, barriers)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "segment_intersects",
-        "line": 51,
+        "line": 60,
         "signature": "segment_intersects(a, b, footprint)",
         "methods": []
       },
       {
         "kind": "function",
+        "name": "_segment_intersects",
+        "line": 65,
+        "signature": "_segment_intersects(a, b, footprint)",
+        "methods": []
+      },
+      {
+        "kind": "function",
         "name": "segment_clear",
-        "line": 67,
+        "line": 81,
         "signature": "segment_clear(a, b, barriers, ignore_id=None)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "nearest_point",
-        "line": 71,
+        "line": 85,
         "signature": "nearest_point(p, target)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "distance_to",
-        "line": 78,
+        "line": 92,
         "signature": "distance_to(p, target)",
         "methods": []
       },
       {
+        "kind": "class",
+        "name": "RoutingWorkspace",
+        "line": 97,
+        "signature": "RoutingWorkspace()",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 105,
+            "signature": "__init__(self, barriers, bounds, *, max_cached_segments=16384)"
+          },
+          {
+            "name": "_initialize",
+            "line": 111,
+            "signature": "_initialize(self, rectangles, dimensions, max_cached_segments)"
+          },
+          {
+            "name": "_from_normalized",
+            "line": 119,
+            "signature": "_from_normalized(cls, rectangles, dimensions)"
+          },
+          {
+            "name": "_legal",
+            "line": 124,
+            "signature": "_legal(self, p)"
+          },
+          {
+            "name": "_clear",
+            "line": 130,
+            "signature": "_clear(self, a, b)"
+          },
+          {
+            "name": "_route_corners",
+            "line": 139,
+            "signature": "_route_corners(self)"
+          },
+          {
+            "name": "route",
+            "line": 150,
+            "signature": "route(self, start, goal)"
+          }
+        ]
+      },
+      {
+        "kind": "class",
+        "name": "RoutingScope",
+        "line": 184,
+        "signature": "RoutingScope()",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 191,
+            "signature": "__init__(self, *, max_workspaces=8)"
+          },
+          {
+            "name": "__enter__",
+            "line": 197,
+            "signature": "__enter__(self)"
+          },
+          {
+            "name": "__exit__",
+            "line": 204,
+            "signature": "__exit__(self, *exc)"
+          },
+          {
+            "name": "route",
+            "line": 210,
+            "signature": "route(self, start, goal, barriers, bounds)"
+          }
+        ]
+      },
+      {
         "kind": "function",
         "name": "route",
-        "line": 83,
+        "line": 230,
         "signature": "route(start, goal, barriers, bounds)",
         "methods": []
       }
@@ -7491,7 +7679,7 @@
   },
   {
     "path": "src/zombie_sim/persistence/contracts.py",
-    "lines": 102,
+    "lines": 107,
     "description": "Backend-neutral durability contracts; one bundle defines one causal commit.",
     "symbols": [
       {
@@ -7542,148 +7730,161 @@
       },
       {
         "kind": "class",
-        "name": "HistoryQueryPort",
+        "name": "SceneHistoryPort",
         "line": 38,
+        "signature": "SceneHistoryPort(Protocol)",
+        "methods": [
+          {
+            "name": "scene_at",
+            "line": 40,
+            "signature": "scene_at(self, time=None, revision=None, *, check_cancelled=None)"
+          }
+        ]
+      },
+      {
+        "kind": "class",
+        "name": "HistoryQueryPort",
+        "line": 43,
         "signature": "HistoryQueryPort(Protocol)",
         "methods": [
           {
             "name": "revision",
-            "line": 41,
+            "line": 46,
             "signature": "revision(self)"
           },
           {
             "name": "head",
-            "line": 42,
+            "line": 47,
             "signature": "head(self, revision: int | None=None)"
           },
           {
             "name": "origin",
-            "line": 43,
+            "line": 48,
             "signature": "origin(self)"
           },
           {
             "name": "boundary",
-            "line": 44,
+            "line": 49,
             "signature": "boundary(self, revision)"
           },
           {
             "name": "cursor_candidates",
-            "line": 45,
+            "line": 50,
             "signature": "cursor_candidates(self, time, revision_cap=None)"
           },
           {
             "name": "cursor_at",
-            "line": 46,
+            "line": 51,
             "signature": "cursor_at(self, time, revision_cap=None, *, check_cancelled=None)"
           },
           {
             "name": "state_at",
-            "line": 47,
+            "line": 52,
             "signature": "state_at(self, time=None, revision=None, *, check_cancelled=None)"
           },
           {
             "name": "runtime_at",
-            "line": 48,
+            "line": 53,
             "signature": "runtime_at(self, revision=None)"
           },
           {
             "name": "source_identity",
-            "line": 49,
+            "line": 54,
             "signature": "source_identity(self)"
           },
           {
             "name": "commit_patch",
-            "line": 50,
+            "line": 55,
             "signature": "commit_patch(self, revision)"
           },
           {
             "name": "commit_checksum",
-            "line": 51,
+            "line": 56,
             "signature": "commit_checksum(self, revision)"
           },
           {
             "name": "iter_commits",
-            "line": 52,
+            "line": 57,
             "signature": "iter_commits(self, after=-1, through=None)"
           },
           {
             "name": "verified_anchor",
-            "line": 53,
+            "line": 58,
             "signature": "verified_anchor(self, revision)"
           },
           {
             "name": "events",
-            "line": 54,
+            "line": 59,
             "signature": "events(self, start=0, end=None, kind=None, agent_id=None, limit=None, latest=False)"
           },
           {
             "name": "event_positions",
-            "line": 55,
+            "line": 60,
             "signature": "event_positions(self, kind=None)"
           },
           {
             "name": "event_range",
-            "line": 56,
+            "line": 61,
             "signature": "event_range(self, first, last, kind=None)"
           },
           {
             "name": "last_event_sequence",
-            "line": 57,
+            "line": 62,
             "signature": "last_event_sequence(self)"
           },
           {
             "name": "event_counts",
-            "line": 58,
+            "line": 63,
             "signature": "event_counts(self, after=-1, through=None)"
           },
           {
             "name": "event_count",
-            "line": 59,
+            "line": 64,
             "signature": "event_count(self)"
           },
           {
             "name": "timeline_records",
-            "line": 60,
+            "line": 65,
             "signature": "timeline_records(self, revision, *, agent=None, before=None, after=None, descending=True, limit=None)"
           },
           {
             "name": "decision_records_at",
-            "line": 61,
+            "line": 66,
             "signature": "decision_records_at(self, actor, when)"
           },
           {
             "name": "command_result",
-            "line": 62,
+            "line": 67,
             "signature": "command_result(self, command_id)"
           },
           {
             "name": "command_results",
-            "line": 63,
+            "line": 68,
             "signature": "command_results(self)"
           },
           {
             "name": "get_metadata",
-            "line": 64,
+            "line": 69,
             "signature": "get_metadata(self, key, default=None)"
           },
           {
             "name": "set_cancellation",
-            "line": 65,
+            "line": 70,
             "signature": "set_cancellation(self, cancel_event)"
           },
           {
             "name": "reader_reference",
-            "line": 66,
+            "line": 71,
             "signature": "reader_reference(self)"
           },
           {
             "name": "storage_bytes",
-            "line": 67,
+            "line": 72,
             "signature": "storage_bytes(self)"
           },
           {
             "name": "close",
-            "line": 68,
+            "line": 73,
             "signature": "close(self)"
           }
         ]
@@ -7691,27 +7892,27 @@
       {
         "kind": "class",
         "name": "LiveStatePort",
-        "line": 71,
+        "line": 76,
         "signature": "LiveStatePort(Protocol)",
         "methods": [
           {
             "name": "read_view",
-            "line": 74,
+            "line": 79,
             "signature": "read_view(self, time=None, revision=None)"
           },
           {
             "name": "read_many",
-            "line": 75,
+            "line": 80,
             "signature": "read_many(self, keys)"
           },
           {
             "name": "export_snapshot",
-            "line": 76,
+            "line": 81,
             "signature": "export_snapshot(self, time=None, revision=None)"
           },
           {
             "name": "close",
-            "line": 77,
+            "line": 82,
             "signature": "close(self)"
           }
         ]
@@ -7719,42 +7920,42 @@
       {
         "kind": "class",
         "name": "CommandJournalPort",
-        "line": 80,
+        "line": 85,
         "signature": "CommandJournalPort(Protocol)",
         "methods": [
           {
             "name": "begin_command",
-            "line": 82,
+            "line": 87,
             "signature": "begin_command(self, command)"
           },
           {
             "name": "finish_command",
-            "line": 83,
+            "line": 88,
             "signature": "finish_command(self, result, control)"
           },
           {
             "name": "command_result",
-            "line": 84,
+            "line": 89,
             "signature": "command_result(self, command_id)"
           },
           {
             "name": "command_results",
-            "line": 85,
+            "line": 90,
             "signature": "command_results(self)"
           },
           {
             "name": "set_metadata",
-            "line": 86,
+            "line": 91,
             "signature": "set_metadata(self, key, value)"
           },
           {
             "name": "get_metadata",
-            "line": 87,
+            "line": 92,
             "signature": "get_metadata(self, key, default=None)"
           },
           {
             "name": "flush",
-            "line": 88,
+            "line": 93,
             "signature": "flush(self)"
           }
         ]
@@ -7762,22 +7963,22 @@
       {
         "kind": "class",
         "name": "CheckpointPort",
-        "line": 91,
+        "line": 96,
         "signature": "CheckpointPort(Protocol)",
         "methods": [
           {
             "name": "save",
-            "line": 92,
+            "line": 97,
             "signature": "save(self, payload, path=None)"
           },
           {
             "name": "load",
-            "line": 93,
+            "line": 98,
             "signature": "load(self, path=None)"
           },
           {
             "name": "export_prefix",
-            "line": 94,
+            "line": 99,
             "signature": "export_prefix(self, destination, revision, state)"
           }
         ]
@@ -7785,27 +7986,27 @@
       {
         "kind": "class",
         "name": "PersistenceFactoryPort",
-        "line": 97,
+        "line": 102,
         "signature": "PersistenceFactoryPort(Protocol)",
         "methods": [
           {
             "name": "create",
-            "line": 99,
+            "line": 104,
             "signature": "create(self, initial, path, backend='memory')"
           },
           {
             "name": "restore",
-            "line": 100,
+            "line": 105,
             "signature": "restore(self, path, backend='memory', initial=None)"
           },
           {
             "name": "open_history",
-            "line": 101,
+            "line": 106,
             "signature": "open_history(self, path, *, read_only=True)"
           },
           {
             "name": "export_prefix",
-            "line": 102,
+            "line": 107,
             "signature": "export_prefix(self, source, destination, revision, state)"
           }
         ]
@@ -7814,7 +8015,7 @@
   },
   {
     "path": "src/zombie_sim/persistence/memory.py",
-    "lines": 165,
+    "lines": 173,
     "description": "Independent nondurable run journal for contract tests and embedded experiments.\n\nThis backend never opens SQLite. It intentionally retains full detached versions;\nproduction `memory` mode continues to use the bounded durable SQLite journal.",
     "symbols": [
       {
@@ -7879,159 +8080,204 @@
             "signature": "state_at(self, time=None, revision=None, *, check_cancelled=None)"
           },
           {
-            "name": "commit_patch",
+            "name": "scene_at",
             "line": 82,
+            "signature": "scene_at(self, time=None, revision=None, *, check_cancelled=None)"
+          },
+          {
+            "name": "commit_patch",
+            "line": 90,
             "signature": "commit_patch(self, revision)"
           },
           {
             "name": "commit_checksum",
-            "line": 85,
+            "line": 93,
             "signature": "commit_checksum(self, revision)"
           },
           {
             "name": "iter_commits",
-            "line": 88,
+            "line": 96,
             "signature": "iter_commits(self, after=-1, through=None)"
           },
           {
             "name": "verified_anchor",
-            "line": 91,
+            "line": 99,
             "signature": "verified_anchor(self, revision)"
           },
           {
             "name": "source_identity",
-            "line": 92,
+            "line": 100,
             "signature": "source_identity(self)"
           },
           {
             "name": "initialize_runtime",
-            "line": 96,
+            "line": 104,
             "signature": "initialize_runtime(self, document, revision=0)"
           },
           {
             "name": "runtime_at",
-            "line": 98,
+            "line": 106,
             "signature": "runtime_at(self, revision=None)"
           },
           {
             "name": "event_positions",
-            "line": 99,
+            "line": 107,
             "signature": "event_positions(self, kind=None)"
           },
           {
             "name": "event_range",
-            "line": 102,
+            "line": 110,
             "signature": "event_range(self, first, last, kind=None)"
           },
           {
             "name": "last_event_sequence",
-            "line": 103,
+            "line": 111,
             "signature": "last_event_sequence(self)"
           },
           {
             "name": "event_count",
-            "line": 104,
+            "line": 112,
             "signature": "event_count(self)"
           },
           {
             "name": "event_counts",
-            "line": 105,
+            "line": 113,
             "signature": "event_counts(self, after=-1, through=None)"
           },
           {
             "name": "_participants",
-            "line": 110,
+            "line": 118,
             "signature": "_participants(event)"
           },
           {
             "name": "events",
-            "line": 113,
+            "line": 121,
             "signature": "events(self, start=0, end=None, kind=None, agent_id=None, limit=None, latest=False)"
           },
           {
             "name": "timeline_records",
-            "line": 116,
+            "line": 124,
             "signature": "timeline_records(self, revision, *, agent=None, before=None, after=None, descending=True, limit=None)"
           },
           {
             "name": "decision_records_at",
-            "line": 123,
+            "line": 131,
             "signature": "decision_records_at(self, actor, when)"
           },
           {
             "name": "set_metadata",
-            "line": 126,
+            "line": 134,
             "signature": "set_metadata(self, key, value)"
           },
           {
             "name": "get_metadata",
-            "line": 127,
+            "line": 135,
             "signature": "get_metadata(self, key, default=None)"
           },
           {
             "name": "_write_control",
-            "line": 128,
+            "line": 136,
             "signature": "_write_control(self, result, control, revision)"
           },
           {
             "name": "begin_command",
-            "line": 130,
+            "line": 138,
             "signature": "begin_command(self, command)"
           },
           {
             "name": "finish_command",
-            "line": 134,
+            "line": 142,
             "signature": "finish_command(self, result, control)"
           },
           {
             "name": "command_result",
-            "line": 135,
+            "line": 143,
             "signature": "command_result(self, command_id)"
           },
           {
             "name": "command_results",
-            "line": 138,
+            "line": 146,
             "signature": "command_results(self)"
           },
           {
             "name": "save_checkpoint",
-            "line": 139,
+            "line": 147,
             "signature": "save_checkpoint(self, payload, path=None)"
           },
           {
             "name": "load_checkpoint",
-            "line": 143,
+            "line": 151,
             "signature": "load_checkpoint(self, path=None)"
           },
           {
             "name": "set_cancellation",
-            "line": 149,
+            "line": 157,
             "signature": "set_cancellation(self, cancel_event)"
           },
           {
             "name": "flush",
-            "line": 150,
+            "line": 158,
             "signature": "flush(self)"
           },
           {
             "name": "reader_reference",
-            "line": 151,
+            "line": 159,
             "signature": "reader_reference(self)"
           },
           {
             "name": "from_reference",
-            "line": 158,
+            "line": 166,
             "signature": "from_reference(cls, reference, *, read_only=True)"
           },
           {
             "name": "storage_bytes",
-            "line": 164,
+            "line": 172,
             "signature": "storage_bytes(self)"
           },
           {
             "name": "close",
-            "line": 165,
+            "line": 173,
             "signature": "close(self)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "src/zombie_sim/persistence/scene.py",
+    "lines": 73,
+    "description": "Request-owned scene reconstruction; complete history remains in its query port.\n\nThe ledger's compressed JSON and integrity checks still decode whole anchors and\npatches. This projection avoids copying discarded intents/occurrences after that\nverification. It never changes the stored bytes or the full-state query contract.",
+    "symbols": [
+      {
+        "kind": "class",
+        "name": "SceneHistoryProjection",
+        "line": 10,
+        "signature": "SceneHistoryProjection()",
+        "methods": [
+          {
+            "name": "__init__",
+            "line": 12,
+            "signature": "__init__(self, state)"
+          },
+          {
+            "name": "select",
+            "line": 18,
+            "signature": "select(state)"
+          },
+          {
+            "name": "_apply_owned",
+            "line": 29,
+            "signature": "_apply_owned(state, operation)"
+          },
+          {
+            "name": "apply",
+            "line": 40,
+            "signature": "apply(self, operations)"
+          },
+          {
+            "name": "finish",
+            "line": 54,
+            "signature": "finish(self, *, check_cancelled=None)"
           }
         ]
       }
@@ -8663,7 +8909,7 @@
   },
   {
     "path": "src/zombie_sim/runtime.py",
-    "lines": 293,
+    "lines": 297,
     "description": "Exact runtime continuation, verified checkpoints, branches, and read projections.\n\nRestoration uses an explicit reconstruction constructor: populations are never resampled and\nmodel memory, occurrence reservations, priorities, clocks, and counters survive.",
     "symbols": [
       {
@@ -8839,6 +9085,13 @@
         "name": "materialize_snapshot",
         "line": 232,
         "signature": "materialize_snapshot(state, time=None)",
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "name": "_materialize_owned_snapshot",
+        "line": 242,
+        "signature": "_materialize_owned_snapshot(view, time=None)",
         "methods": []
       }
     ]
@@ -9675,7 +9928,7 @@
   },
   {
     "path": "src/zombie_sim/state_management/world.py",
-    "lines": 276,
+    "lines": 277,
     "description": "Authoritative typed world and isolated copy-on-read rule drafts.\n\nThe draft dictionaries are local arithmetic/codec workspaces. They never alias\ncommitted entities; a finished plan contains immutable typed replacements.",
     "symbols": [
       {
@@ -9769,23 +10022,28 @@
             "signature": "__iter__(self)"
           },
           {
-            "name": "__getitem__",
+            "name": "__contains__",
             "line": 125,
+            "signature": "__contains__(self, key)"
+          },
+          {
+            "name": "__getitem__",
+            "line": 126,
             "signature": "__getitem__(self, key)"
           },
           {
             "name": "values",
-            "line": 126,
+            "line": 127,
             "signature": "values(self)"
           },
           {
             "name": "items",
-            "line": 127,
+            "line": 128,
             "signature": "items(self)"
           },
           {
             "name": "__deepcopy__",
-            "line": 128,
+            "line": 129,
             "signature": "__deepcopy__(self, memo)"
           }
         ]
@@ -9793,47 +10051,47 @@
       {
         "kind": "class",
         "name": "WorldReadView",
-        "line": 131,
+        "line": 132,
         "signature": "WorldReadView(Mapping)",
         "methods": [
           {
             "name": "__init__",
-            "line": 133,
+            "line": 134,
             "signature": "__init__(self, world)"
           },
           {
             "name": "revision",
-            "line": 138,
+            "line": 139,
             "signature": "revision(self)"
           },
           {
             "name": "agent",
-            "line": 139,
+            "line": 140,
             "signature": "agent(self, identity)"
           },
           {
             "name": "__len__",
-            "line": 140,
+            "line": 141,
             "signature": "__len__(self)"
           },
           {
             "name": "__iter__",
-            "line": 141,
+            "line": 142,
             "signature": "__iter__(self)"
           },
           {
             "name": "__getitem__",
-            "line": 142,
+            "line": 143,
             "signature": "__getitem__(self, key)"
           },
           {
             "name": "__deepcopy__",
-            "line": 145,
+            "line": 146,
             "signature": "__deepcopy__(self, memo)"
           },
           {
             "name": "to_record",
-            "line": 146,
+            "line": 147,
             "signature": "to_record(self)"
           }
         ]
@@ -9841,47 +10099,47 @@
       {
         "kind": "class",
         "name": "_DraftCollection",
-        "line": 149,
+        "line": 150,
         "signature": "_DraftCollection(MutableMapping)",
         "methods": [
           {
             "name": "__init__",
-            "line": 150,
+            "line": 151,
             "signature": "__init__(self, source)"
           },
           {
             "name": "__getitem__",
-            "line": 157,
+            "line": 158,
             "signature": "__getitem__(self, key)"
           },
           {
             "name": "__contains__",
-            "line": 165,
+            "line": 166,
             "signature": "__contains__(self, key)"
           },
           {
             "name": "__setitem__",
-            "line": 169,
+            "line": 170,
             "signature": "__setitem__(self, key, value)"
           },
           {
             "name": "__delitem__",
-            "line": 178,
+            "line": 179,
             "signature": "__delitem__(self, key)"
           },
           {
             "name": "__iter__",
-            "line": 184,
+            "line": 185,
             "signature": "__iter__(self)"
           },
           {
             "name": "__len__",
-            "line": 188,
+            "line": 189,
             "signature": "__len__(self)"
           },
           {
             "name": "__deepcopy__",
-            "line": 191,
+            "line": 192,
             "signature": "__deepcopy__(self, memo)"
           }
         ]
@@ -9889,62 +10147,62 @@
       {
         "kind": "class",
         "name": "WorldDraft",
-        "line": 194,
+        "line": 195,
         "signature": "WorldDraft(MutableMapping)",
         "methods": [
           {
             "name": "__init__",
-            "line": 196,
+            "line": 197,
             "signature": "__init__(self, view)"
           },
           {
             "name": "__getitem__",
-            "line": 201,
+            "line": 202,
             "signature": "__getitem__(self, key)"
           },
           {
             "name": "__setitem__",
-            "line": 202,
+            "line": 203,
             "signature": "__setitem__(self, key, value)"
           },
           {
             "name": "__delitem__",
-            "line": 211,
+            "line": 212,
             "signature": "__delitem__(self, key)"
           },
           {
             "name": "__iter__",
-            "line": 212,
+            "line": 213,
             "signature": "__iter__(self)"
           },
           {
             "name": "__len__",
-            "line": 213,
+            "line": 214,
             "signature": "__len__(self)"
           },
           {
             "name": "__deepcopy__",
-            "line": 214,
+            "line": 215,
             "signature": "__deepcopy__(self, memo)"
           },
           {
             "name": "fork",
-            "line": 216,
+            "line": 217,
             "signature": "fork(self)"
           },
           {
             "name": "metadata_changes",
-            "line": 232,
+            "line": 233,
             "signature": "metadata_changes(self)"
           },
           {
             "name": "changed_keys",
-            "line": 239,
+            "line": 240,
             "signature": "changed_keys(self)"
           },
           {
             "name": "changes",
-            "line": 257,
+            "line": 258,
             "signature": "changes(self, dirty=())"
           }
         ]
@@ -9953,7 +10211,7 @@
   },
   {
     "path": "src/zombie_sim/storage.py",
-    "lines": 729,
+    "lines": 743,
     "description": "Transactional live stores and an append-only, exact-time SQLite ledger.\n\nPayloads use canonical JSON, never pickle.  Connections belong to a single run;\nan RLock serializes writes and permits detached reads from application threads.",
     "symbols": [
       {
@@ -10109,33 +10367,43 @@
             "signature": "state_at(self, time=None, revision=None, *, check_cancelled=None)"
           },
           {
+            "name": "scene_at",
+            "line": 390,
+            "signature": "scene_at(self, time=None, revision=None, *, check_cancelled=None)"
+          },
+          {
+            "name": "_state_at",
+            "line": 394,
+            "signature": "_state_at(self, time=None, revision=None, *, check_cancelled=None, scene=False)"
+          },
+          {
             "name": "events",
-            "line": 429,
+            "line": 443,
             "signature": "events(self, start=0, end=None, kind=None, agent_id=None, limit=None, latest=False)"
           },
           {
             "name": "set_metadata",
-            "line": 446,
+            "line": 460,
             "signature": "set_metadata(self, key, value)"
           },
           {
             "name": "get_metadata",
-            "line": 450,
+            "line": 464,
             "signature": "get_metadata(self, key, default=None)"
           },
           {
             "name": "save_checkpoint",
-            "line": 454,
+            "line": 468,
             "signature": "save_checkpoint(self, payload, path=None)"
           },
           {
             "name": "load_checkpoint",
-            "line": 481,
+            "line": 495,
             "signature": "load_checkpoint(self, path=None)"
           },
           {
             "name": "close",
-            "line": 493,
+            "line": 507,
             "signature": "close(self)"
           }
         ]
@@ -10143,37 +10411,37 @@
       {
         "kind": "class",
         "name": "MemoryStore",
-        "line": 498,
+        "line": 512,
         "signature": "MemoryStore()",
         "methods": [
           {
             "name": "__init__",
-            "line": 499,
+            "line": 513,
             "signature": "__init__(self, initial=None, *, history=None)"
           },
           {
             "name": "read_view",
-            "line": 510,
+            "line": 524,
             "signature": "read_view(self, time=None, revision=None)"
           },
           {
             "name": "read_many",
-            "line": 516,
+            "line": 530,
             "signature": "read_many(self, keys)"
           },
           {
             "name": "commit",
-            "line": 520,
+            "line": 534,
             "signature": "commit(self, state, expected_version=None, records=(), transaction_id=None, *, runtime_delta=None, command_result=None)"
           },
           {
             "name": "commit_delta",
-            "line": 541,
+            "line": 555,
             "signature": "commit_delta(self, delta, expected_version=None, records=(), transaction_id=None, *, runtime_delta=None, command_result=None)"
           },
           {
             "name": "close",
-            "line": 564,
+            "line": 578,
             "signature": "close(self)"
           }
         ]
@@ -10181,52 +10449,52 @@
       {
         "kind": "class",
         "name": "SQLiteStore",
-        "line": 569,
+        "line": 583,
         "signature": "SQLiteStore()",
         "methods": [
           {
             "name": "__init__",
-            "line": 570,
+            "line": 584,
             "signature": "__init__(self, path, initial=None)"
           },
           {
             "name": "read_many",
-            "line": 591,
+            "line": 605,
             "signature": "read_many(self, keys)"
           },
           {
             "name": "close",
-            "line": 595,
+            "line": 609,
             "signature": "close(self)"
           },
           {
             "name": "export_snapshot",
-            "line": 598,
+            "line": 612,
             "signature": "export_snapshot(self, time=None, revision=None)"
           },
           {
             "name": "_write_entities",
-            "line": 601,
+            "line": 615,
             "signature": "_write_entities(self, state)"
           },
           {
             "name": "_begin_commit",
-            "line": 611,
+            "line": 625,
             "signature": "_begin_commit(self, expected_version, transaction_id=None, request_checksum=None)"
           },
           {
             "name": "read_view",
-            "line": 632,
+            "line": 646,
             "signature": "read_view(self, time=None, revision=None)"
           },
           {
             "name": "commit",
-            "line": 645,
+            "line": 659,
             "signature": "commit(self, state, expected_version=None, records=(), transaction_id=None, *, runtime_delta=None, command_result=None)"
           },
           {
             "name": "commit_delta",
-            "line": 677,
+            "line": 691,
             "signature": "commit_delta(self, delta, expected_version=None, records=(), transaction_id=None, *, runtime_delta=None, command_result=None)"
           }
         ]
@@ -10917,7 +11185,7 @@
   },
   {
     "path": "src/zombie_sim/visualization.py",
-    "lines": 248,
+    "lines": 271,
     "description": "Read-only researcher projections, cohorts and portable research exports.",
     "symbols": [
       {
@@ -10961,33 +11229,38 @@
             "signature": "project_state(self, state, time=None)"
           },
           {
-            "name": "view_bundle",
+            "name": "scene_state",
             "line": 91,
+            "signature": "scene_state(self, history, time=None, revision=None, *, check_cancelled=None)"
+          },
+          {
+            "name": "view_bundle",
+            "line": 114,
             "signature": "view_bundle(self, state, *, run_id=None, mode='live', sequence=0, frontier=None, generation=0)"
           },
           {
             "name": "cohort_members",
-            "line": 108,
+            "line": 131,
             "signature": "cohort_members(self, state, definition, *, check_cancelled=None)"
           },
           {
             "name": "cohort_summary",
-            "line": 133,
+            "line": 156,
             "signature": "cohort_summary(self, state, definition, *, check_cancelled=None)"
           },
           {
             "name": "events_csv",
-            "line": 152,
+            "line": 175,
             "signature": "events_csv(self, records)"
           },
           {
             "name": "world_svg",
-            "line": 162,
+            "line": 185,
             "signature": "world_svg(self, state, width=1000)"
           },
           {
             "name": "replay_animation",
-            "line": 180,
+            "line": 203,
             "signature": "replay_animation(self, history, start=0, end=None, interval=1, run_id=None, max_frames=300)"
           }
         ]
@@ -10995,63 +11268,63 @@
       {
         "kind": "function",
         "name": "populations",
-        "line": 206,
+        "line": 229,
         "signature": "populations(state)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "resources",
-        "line": 211,
+        "line": 234,
         "signature": "resources(state)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "project_state",
-        "line": 216,
+        "line": 239,
         "signature": "project_state(state, time=None)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "view_bundle",
-        "line": 221,
+        "line": 244,
         "signature": "view_bundle(state, *, run_id=None, mode='live', sequence=0, frontier=None, generation=0)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "cohort_members",
-        "line": 226,
+        "line": 249,
         "signature": "cohort_members(state, definition, *, check_cancelled=None)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "cohort_summary",
-        "line": 231,
+        "line": 254,
         "signature": "cohort_summary(state, definition, *, check_cancelled=None)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "events_csv",
-        "line": 236,
+        "line": 259,
         "signature": "events_csv(records)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "world_svg",
-        "line": 241,
+        "line": 264,
         "signature": "world_svg(state, width=1000)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "replay_animation",
-        "line": 246,
+        "line": 269,
         "signature": "replay_animation(history, start=0, end=None, interval=1, run_id=None, max_frames=300)",
         "methods": []
       }
@@ -11351,7 +11624,7 @@
   },
   {
     "path": "gui/src/core/ExecutionSession.ts",
-    "lines": 24,
+    "lines": 54,
     "description": "",
     "symbols": [
       {
@@ -11402,14 +11675,20 @@
         ]
       },
       {
+        "kind": "interface",
+        "name": "ExecutionRequest",
+        "line": 6,
+        "methods": []
+      },
+      {
         "kind": "class",
         "name": "ExecutionSession",
-        "line": 7,
+        "line": 8,
         "methods": [
           {
             "name": "constructor",
             "signature": "constructor(public context:ExecutionContext, private readonly catalog:RunCatalog, private readonly transport:RequestTransport, private readonly identity:()=>string=()=>crypto.randomUUID())",
-            "line": 9
+            "line": 11
           }
         ]
       }
@@ -11613,6 +11892,35 @@
             "name": "dispose",
             "signature": "dispose(): void",
             "line": 31
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "gui/src/core/ReplaySession.ts",
+    "lines": 47,
+    "description": "",
+    "symbols": [
+      {
+        "kind": "class",
+        "name": "ReplaySession",
+        "line": 4,
+        "methods": [
+          {
+            "name": "constructor",
+            "signature": "constructor(private readonly read:(time:string)=>Promise<unknown>, private readonly displayed:()=>string, private readonly desiredChanged:(time:string)=>void, private readonly reachedEnd:()=>void)",
+            "line": 11
+          },
+          {
+            "name": "pending",
+            "signature": "pending()",
+            "line": 17
+          },
+          {
+            "name": "target",
+            "signature": "target()",
+            "line": 18
           }
         ]
       }
@@ -12036,7 +12344,7 @@
   },
   {
     "path": "gui/src/runLifecycle.ts",
-    "lines": 36,
+    "lines": 53,
     "description": "",
     "symbols": [
       {
@@ -12071,8 +12379,14 @@
       },
       {
         "kind": "function",
-        "name": "terminationNotice",
+        "name": "terminationPhaseMessage",
         "line": 29,
+        "methods": []
+      },
+      {
+        "kind": "function",
+        "name": "terminationNotice",
+        "line": 46,
         "methods": []
       }
     ]
@@ -12804,13 +13118,13 @@
   },
   {
     "path": "gui/src/views/Workspace.tsx",
-    "lines": 231,
+    "lines": 238,
     "description": "",
     "symbols": [
       {
         "kind": "function",
         "name": "Workspace",
-        "line": 33,
+        "line": 34,
         "methods": []
       }
     ]
@@ -12949,7 +13263,7 @@
   },
   {
     "path": "scripts/build_architecture_docs.py",
-    "lines": 399,
+    "lines": 406,
     "description": "Rebuild the offline architecture atlas and code index from local sources.\n\nRequires Graphviz's dot executable and the installed GUI Node/TypeScript tools.\nRun: .runtimeenv/bin/python scripts/build_architecture_docs.py",
     "symbols": [
       {
@@ -12983,28 +13297,28 @@
       {
         "kind": "function",
         "name": "page",
-        "line": 320,
+        "line": 327,
         "signature": "page(title, body, index=False)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "typescript_inventory",
-        "line": 324,
+        "line": 331,
         "signature": "typescript_inventory(paths)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "code_index",
-        "line": 351,
+        "line": 358,
         "signature": "code_index()",
         "methods": []
       },
       {
         "kind": "function",
         "name": "main",
-        "line": 385,
+        "line": 392,
         "signature": "main()",
         "methods": []
       }
@@ -13194,97 +13508,104 @@
   },
   {
     "path": "scripts/deep_oop_differential.py",
-    "lines": 319,
+    "lines": 366,
     "description": "Preserve legacy bundles and compare real engines in isolated processes.\n\nCapture is append-only: an existing corpus is never replaced. The probe uses the\nselected package's actual Simulation; expected results come from the archived\naccepted engine, independent of the refactored implementation.",
     "symbols": [
       {
         "kind": "function",
         "name": "digest",
-        "line": 29,
+        "line": 48,
         "signature": "digest(path)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "save",
-        "line": 34,
+        "line": 53,
         "signature": "save(path, value)",
         "methods": []
       },
       {
         "kind": "function",
+        "name": "trusted_plan_provenance",
+        "line": 59,
+        "signature": "trusted_plan_provenance()",
+        "methods": []
+      },
+      {
+        "kind": "function",
         "name": "compatibility_projection",
-        "line": 40,
+        "line": 81,
         "signature": "compatibility_projection(captures)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "scenarios",
-        "line": 65,
+        "line": 112,
         "signature": "scenarios()",
         "methods": []
       },
       {
         "kind": "function",
         "name": "canonical_capture",
-        "line": 98,
+        "line": 145,
         "signature": "canonical_capture(sim)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "differing_paths",
-        "line": 112,
+        "line": 159,
         "signature": "differing_paths(left, right, path='')",
         "methods": []
       },
       {
         "kind": "function",
         "name": "probe",
-        "line": 134,
+        "line": 181,
         "signature": "probe(options)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "run_probe",
-        "line": 180,
+        "line": 227,
         "signature": "run_probe(package, options)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "assert_reference_witness",
-        "line": 189,
+        "line": 236,
         "signature": "assert_reference_witness(scenario, location)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "assert_parallel_witness",
-        "line": 215,
+        "line": 262,
         "signature": "assert_parallel_witness(scenario, workers, location)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "capture",
-        "line": 226,
+        "line": 273,
         "signature": "capture(args)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "compare",
-        "line": 256,
+        "line": 303,
         "signature": "compare(args)",
         "methods": []
       },
       {
         "kind": "function",
         "name": "main",
-        "line": 298,
+        "line": 345,
         "signature": "main()",
         "methods": []
       }

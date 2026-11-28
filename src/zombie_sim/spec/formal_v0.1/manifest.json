@@ -45,6 +45,6 @@
     "SCREAMER"
   ],
   "source_plan": "../../prompts/zombie_game_plans.md",
-  "source_plan_sha256": "368333ab5f8458e2cb96f262e8566c4a5bf1f66b73f7cb7621d39331365ac115",
+  "source_plan_sha256": "d6db68d504f8829ba5514a2d99eb0a099c63bc13f1882191526fbadca480ebca",
   "scope": "TASK 1: incremental OWL/SHACL formalization, requirement traceability, and reproducible validation."
 }

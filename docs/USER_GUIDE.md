@@ -456,13 +456,26 @@ atomic operation already underway can delay acknowledgement. Termination shows
 complete**. Existing history remains under **Terminated history**. There is no
 delete-history operation in this workflow.
 
+The termination notice explains whether the worker is preparing decisions,
+waiting for a model, finishing a publication, or cleaning up. Unpublished
+preparation can be discarded safely; an already-running custom model or
+checkpoint may still need to finish. After a command is applied, a slow map
+refresh no longer keeps execution controls locked.
+
+Replay displays completed history reads even when they take longer than its
+playback interval. It keeps only the latest next target. Pausing replay lets
+the current frame finish loading; choosing another time or run cancels that
+old view. Replay never advances the simulation itself.
+
 **Active** includes runs that still need attention, including paused workers.
 **Saved / completed** contains stopped or completed records; completion at the
 horizon or extinction means the original run cannot continue. **Terminated
 history** remains inspectable without being resumable through the GUI/API.
 
-A request timeout does not cancel a command. Use **Run commands → Retry original
-command** to reconcile its retained reference. If another client has changed
+A request timeout does not cancel a command. For an unresolved toolbar command,
+use **Check original command** while the page remains open. Requests made through
+**Run commands → Retry original command** retain their reference across reloads.
+If another client has changed
 the control generation, refresh controls before a new request. For independent
 historical experiments, see [branching and interventions](GUI.md#execution-and-replay-controls).
 

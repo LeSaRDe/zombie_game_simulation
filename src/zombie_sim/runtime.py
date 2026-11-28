@@ -236,7 +236,11 @@ def materialize_snapshot(state,time=None):
     a time beyond a known unresolved action or biological deadline is an error,
     because that would require event processing rather than interpolation.
     """
-    view=deepcopy(state)
+    return _materialize_owned_snapshot(deepcopy(state), time)
+
+
+def _materialize_owned_snapshot(view, time=None):
+    """Project a private request-owned record without a second full copy."""
     if not view:
         return view
     at=exact_time(view.get("time",0) if time is None else time)

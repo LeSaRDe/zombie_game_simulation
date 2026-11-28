@@ -385,6 +385,13 @@ class History(SQLiteHistoryQueries):
         return _unpack(row[0]) if row else None
 
     def state_at(self, time=None, revision=None, *, check_cancelled=None):
+        return self._state_at(time, revision, check_cancelled=check_cancelled)
+
+    def scene_at(self, time=None, revision=None, *, check_cancelled=None):
+        """Verified scene records; full history and export queries stay complete."""
+        return self._state_at(time, revision, check_cancelled=check_cancelled, scene=True)
+
+    def _state_at(self, time=None, revision=None, *, check_cancelled=None, scene=False):
         with self.lock:
             if check_cancelled:
                 check_cancelled()
@@ -416,15 +423,22 @@ class History(SQLiteHistoryQueries):
                         state = apply_patch(state, _unpack(payload))
                     if state != envelope:
                         raise ValueError("Legacy anchor disagrees with the durable patch chain")
+            projection = None
+            if scene:
+                from .persistence.scene import SceneHistoryProjection
+                projection = SceneHistoryProjection(state)
             for _, payload, checksum in self.connection.execute("SELECT revision,patch,checksum FROM commits WHERE revision>? AND revision<=? ORDER BY revision", (start, frontier)):
                 if check_cancelled:
                     check_cancelled()
                 if hashlib.sha256(payload).hexdigest() != checksum:
                     raise ValueError("History checksum mismatch; replay halted")
-                state = apply_patch(state, _unpack(payload))
+                if projection is None:
+                    state = apply_patch(state, _unpack(payload))
+                else:
+                    projection.apply(_unpack(payload))
             if check_cancelled:
                 check_cancelled()
-            return state
+            return state if projection is None else projection.finish(check_cancelled=check_cancelled)
 
     def events(self, start=0, end=None, kind=None, agent_id=None, limit=None, latest=False):
         with self.lock:

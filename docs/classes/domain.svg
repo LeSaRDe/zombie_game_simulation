@@ -37,7 +37,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="1259.5,-1640.5 1259.5,-1682.5 1412.5,-1682.5 1412.5,-1640.5 1259.5,-1640.5"/>
 <text xml:space="preserve" text-anchor="start" x="1265.5" y="-1668" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="1297.38" y="-1657.05" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">RunManager</text>
-<text xml:space="preserve" text-anchor="start" x="1294" y="-1647.95" font-family="DejaVu Sans" font-size="9.00">application.py:791</text>
+<text xml:space="preserve" text-anchor="start" x="1294" y="-1647.95" font-family="DejaVu Sans" font-size="9.00">application.py:906</text>
 <polygon fill="none" stroke="#93a7bb" points="1258.5,-1639.5 1258.5,-1683.5 1413.5,-1683.5 1413.5,-1639.5 1258.5,-1639.5"/>
 </a>
 </g>
@@ -73,7 +73,7 @@
 <!-- c0852e3f5fc1899&#45;&gt;cb6af80d397b58d -->
 <g id="edge95" class="edge">
 <title>c0852e3f5fc1899&#45;&gt;cb6af80d397b58d</title>
-<g id="a_edge95"><a xlink:title="configuration | src/zombie_sim/application.py:791 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
+<g id="a_edge95"><a xlink:title="configuration | src/zombie_sim/application.py:906 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
 <path fill="none" stroke="#536c85" d="M1356.76,-1631.53C1373.81,-1609.47 1399.69,-1579.64 1428,-1560 1512.74,-1501.23 1618.06,-1456.31 1708.25,-1424.68"/>
 <polygon fill="none" stroke="#536c85" points="1356.79,-1631.49 1356.45,-1637.25 1351,-1639.14 1351.34,-1633.39 1356.79,-1631.49"/>
 </a>

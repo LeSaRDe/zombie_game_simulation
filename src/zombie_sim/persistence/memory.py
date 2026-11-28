@@ -79,6 +79,14 @@ class InMemoryHistory:
         if check_cancelled:check_cancelled()
         row=self.head(revision) if time is None else self.cursor_at(time,revision,check_cancelled=check_cancelled)
         return deepcopy(self._commits[row[0]]['state']) if row else {}
+    def scene_at(self,time=None,revision=None,*,check_cancelled=None):
+        from .scene import SceneHistoryProjection
+        with self.lock:
+            if check_cancelled:check_cancelled()
+            row=self.head(revision) if time is None else self.cursor_at(time,revision,check_cancelled=check_cancelled)
+            result=deepcopy(SceneHistoryProjection.select(self._commits[row[0]]['state'])) if row else {}
+            if check_cancelled:check_cancelled()
+            return result
     def commit_patch(self,revision):
         if not 0<=int(revision)<=self.revision:return None
         row=self._commits[int(revision)];return deepcopy(row['patch']),row['checksum']
