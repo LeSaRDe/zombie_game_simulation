@@ -27,7 +27,7 @@ def node(name, label, source=None, color="#e8f2fc"):
 
 
 def edge(a,b,label="",style="solid"):
-    return f'{a} -> {b} [label={json.dumps(label)}, style={json.dumps(style)}];'
+    return f'{a} -> {b} [label={json.dumps(label, ensure_ascii=False)}, style={json.dumps(style)}];'
 
 
 def graph(title, nodes, edges, *, direction="LR"):
@@ -318,7 +318,33 @@ DIAGRAMS = [
         ("experiment","world","snapshot"),("experiment","observe","observe"),("observe","model","choose input"),
         ("model","decision"),("registry","model","creates"),("registry","builtin","creates"),
         ("experiment","measure"),("world","measure","read-only input"),
-        ("train","backend","injectable","dashed"),("backend","learning"),("learning","registry","model artifact") ],direction="TB"))
+        ("train","backend","injectable","dashed"),("backend","learning"),("learning","registry","model artifact") ],direction="TB")),
+    ("initialization", "10. Prepared initialization before run admission", "Validate, Preview and Launch share preparation for the selected configuration and seed. Exact-budget failure stays in the editor. Only a verified, retained initial state is admitted as a new simulation; historical restore uses its existing continuation path.",
+     graph("Prepared initialization", [
+        ("editor", "ConfigurationEditor + InitializationSession\ncurrent draft · seed set · request generation", "gui/src/core/InitializationSession.ts"),
+        ("http", "Configuration HTTP routes\nprepare / preview / pin / release", "src/zombie_sim/server.py"),
+        ("cancel", "HTTPReadController → ReadPool\nbounded isolated preparation\ndisconnect cancels owned reader", "src/zombie_sim/read_tasks.py"),
+        ("prepare", "InitializationPreparationService\nresolve · initialize · collect diagnostics", "src/zombie_sim/initialization.py"),
+        ("configuration", "ConfigurationService\nconnectivity · roles · placement · invariants", "src/zombie_sim/config.py"),
+        ("result", "PreparationResult + PlacementDiagnostics\nverified run-neutral world + diagnostics", "src/zombie_sim/initialization.py", "#fff0d8"),
+        ("repository", "PreparedInitializationRepository\nworkspace-bound immutable artifacts\nchecksum · configuration · seed · versions", "src/zombie_sim/initialization.py", "#e5f5eb"),
+        ("admission", "RunManager.create\nverify before run reservation\nattach durable input · retain command identity", "src/zombie_sim/application.py"),
+        ("worker", "RunWorker\nPreparedInitialization collaborator\nno second placement sample", "src/zombie_sim/application.py"),
+        ("simulation", "Simulation\nfresh run ID · private runtime\nordinary initial-history publication", "src/zombie_sim/engine.py"),
+        ("failure", "Inline preparation failure\nkeep draft · no simulation run\nno implicit approximation", None, "#fceef0")],
+       [("editor", "http", "Validate / Preview / Launch preflight"),
+        ("http", "cancel", "cancellable read"),
+        ("cancel", "prepare", "private read worker"),
+        ("prepare", "configuration", "same initialization rules"),
+        ("prepare", "result", "prepared state / diagnostics"),
+        ("result", "repository", "publish verified success"),
+        ("prepare", "failure", "budget / geometry failure"),
+        ("failure", "editor", "no admission"),
+        ("repository", "editor", "opaque artifact identifier"),
+        ("editor", "admission", "pin all seeds · stable create request"),
+        ("repository", "admission", "validate / attach"),
+        ("admission", "worker", "one admitted identity"),
+        ("worker", "simulation", "consume attached initial state")], direction="TB"))
 ]
 
 CSS = """*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:#172a40;font:16px/1.6 system-ui,sans-serif}main{max-width:1500px;margin:auto;padding:34px}h1{font-size:36px;line-height:1.15;margin:8px 0 16px}h2{line-height:1.25}a{color:#145e9f}header{max-width:1000px;margin-bottom:24px}.eyebrow{letter-spacing:.12em;text-transform:uppercase;font-size:12px;font-weight:700;color:#42627f}.lead{font-size:19px}.card,details{background:white;border:1px solid #d6e0eb;border-radius:12px;padding:24px;margin:20px 0;box-shadow:0 3px 12px #1e395407}nav{display:flex;flex-wrap:wrap;gap:10px}nav a,.button{border:1px solid #bdcede;border-radius:8px;background:white;padding:7px 12px;text-decoration:none}figure{margin:0}.canvas{overflow:auto;border-top:1px solid #e2e8f0;margin-top:18px;padding:15px 0}.canvas svg{width:100%;height:auto;min-width:720px;display:block}.tools{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:14px}.tools input{width:160px}code{font-family:ui-monospace,monospace;font-size:.86em}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f1f5f9;padding:14px;border-radius:8px}summary{cursor:pointer;font-weight:650}table{width:100%;border-collapse:collapse}td,th{padding:8px 10px;border-bottom:1px solid #e2e8f0;text-align:left;vertical-align:top}small,.muted{color:#50677f}#filter{width:100%;padding:12px;font:inherit;border:1px solid #a9bed3;border-radius:8px}details:target{border-color:#145e9f}body.index main{max-width:1100px}.symbols{margin-top:14px}footer{padding:25px 0;color:#50677f}@media(max-width:700px){main{padding:16px}.card,details{padding:16px}h1{font-size:28px}}@media print{body{background:white}main{max-width:none;padding:0}.tools,nav,#filter{display:none}.card{break-inside:avoid;box-shadow:none}.canvas svg{min-width:0}details{break-inside:avoid}}"""

@@ -19,6 +19,12 @@ class ConfigError(ValueError):
 
 class PlacementError(ConfigError):
     """Sampling budget exhausted, without asserting mathematical infeasibility."""
+    path = "placement"
+
+    def __init__(self, message, *, code="PLACEMENT_EXHAUSTED", details=None):
+        super().__init__(message)
+        self.code = code
+        self.details = deepcopy(details or {})
 
 DEFAULTS = {
     "scenario": "small_v0.1", "seed": 20261106, "horizon": 1800.0,
@@ -146,7 +152,8 @@ class ConfigurationService:
         """
         execution_only={"execution","storage","backend","workers","checkpoint_interval",
                         "checkpoint_transactions","telemetry","profiling","gui","visualization",
-                        "history_path","output","fingerprint","semantic_fingerprint","provenance","preset"}
+                        "history_path","output","fingerprint","semantic_fingerprint","provenance","preset",
+                        "legacy_role_order"}
         def canonical_value(value):
             # JSON and TOML may spell the same modeled number as 5 or 5.0.
             # Identity follows its value, without modifying resolved runtime inputs.
@@ -156,6 +163,34 @@ class ConfigurationService:
             if isinstance(value,(list,tuple)):return [canonical_value(child) for child in value]
             return deepcopy(value)
         return {key:canonical_value(value) for key,value in config.items() if key not in execution_only}
+
+
+    def legacy_role_order(self, config):
+        """Validate the durable record of historical role-map insertion order.
+
+        Legacy fingerprints predate an order-sensitive identity. Keep those
+        fingerprints while recording the existing shuffle input explicitly so
+        canonical JSON transport cannot change it.
+        """
+        field="legacy_role_order"
+        if config.get("role_assignment_order") != "legacy_insertion_v1":
+            if field in config:
+                raise ConfigError(field+": only valid with legacy_insertion_v1")
+            return None
+        keys=("human_roles","zombie_roles")
+        population=config["population"]
+        for key in keys:
+            if not isinstance(population[key],dict):
+                raise ConfigError("population."+key+": expected a mapping")
+        order=config.get(field,{key:list(population[key]) for key in keys})
+        if not isinstance(order,dict) or set(order)!=set(keys):
+            raise ConfigError(field+": expected exactly human_roles and zombie_roles")
+        for key in keys:
+            names=order[key]
+            if (not isinstance(names,list) or any(not isinstance(name,str) for name in names)
+                    or len(names)!=len(set(names)) or set(names)!=set(population[key])):
+                raise ConfigError(field+"."+key+": expected each population role exactly once")
+        return deepcopy(order)
 
 
     def baseline_config(self):
@@ -212,6 +247,7 @@ class ConfigurationService:
                 validate_model(f"agents[{index}].model_assignment",assignment,agent.get("type","Human"))
         if config.get("role_assignment_order") not in {"canonical_v2","legacy_insertion_v1"}:
             raise ConfigError("role_assignment_order must be canonical_v2 or legacy_insertion_v1")
+        self.legacy_role_order(config)
         for key in ("length","width"):
             _number(config["world"][key],f"world.{key}",positive=True)
         if config["world"].get("boundary_policy","CLOSED")!="CLOSED":
@@ -399,6 +435,11 @@ class ConfigurationService:
                     roles=counts["human_roles" if kind=="Human" else "zombie_roles"]
                     roles[role]=roles.get(role,0)+1
             result["population"]=counts
+        legacy_order=self.legacy_role_order(result)
+        if legacy_order is not None:
+            result["legacy_role_order"]=legacy_order
+            for key,names in legacy_order.items():
+                result["population"][key]={name:result["population"][key][name] for name in names}
         self.validate(result)
         # Use the same modeled numeric values after JSON/TOML round trips, including
         # in observations and durable records; transport number spelling is not a
@@ -436,7 +477,14 @@ class ConfigurationService:
 
     def place(self, agents,config):
         placement=config["placement"]; rng=random.Random(str(config["seed"])+":placement:v1")
-        world=config["world"]; proposals=0
+        world=config["world"]; proposals=0; attempt=0
+        def exhausted(message,code,stage):
+            from .initialization import PlacementDiagnostics
+            details=PlacementDiagnostics.create(config,outcome="budget_exhausted",counters={
+                "stage":stage,"attempts":attempt,"proposals":proposals,
+                "sampler_version":"exact_joint_rejection_v1" if placement["sampler"]=="exact" else "conditional_relocation_v1",
+                "approximate":placement["sampler"]!="exact"}).to_record()
+            raise PlacementError(message,code=code,details=details)
         def sample(kind):
             nonlocal proposals
             for _ in range(placement["max_point_attempts"]):
@@ -447,7 +495,7 @@ class ConfigurationService:
                 if kind=="Zombie" and any(contains(s["interior"],p,strict=True) for s in config["shelters"]):
                     continue
                 return p
-            raise PlacementError("Static-region proposal budget exhausted; inspect geometry/population or increase placement.max_point_attempts; no constraints were relaxed")
+            exhausted("Static-region proposal budget exhausted; inspect geometry/population or increase placement.max_point_attempts; no constraints were relaxed","PLACEMENT_STATIC_REGION_EXHAUSTED","static_region")
         def legal(agent,p,placed):
             return all(distance_to(p,other)>=placement["cross_type_separation" if agent["type"]!=other["type"] else "minimum_separation"] for other in placed)
         if placement["sampler"]=="exact":
@@ -460,7 +508,7 @@ class ConfigurationService:
                     agent["x"],agent["y"]=p; placed.append(agent)
                 else:
                     return {"sampler":"exact_joint_rejection_v1","approximate":False,"attempts":attempt,"proposals":proposals}
-            raise PlacementError(f"Exact joint placement exhausted {placement['max_attempts']} whole-configuration attempts for {len(agents)} agents. This does not prove infeasibility. Increase the budget, use a smaller scenario, or explicitly opt into placement.sampler='relocation' and placement.allow_approximate=true (D5). No fallback occurred.")
+            exhausted(f"Exact joint placement exhausted {placement['max_attempts']} whole-configuration attempts for {len(agents)} agents. This does not prove infeasibility. Increase the budget, use a smaller scenario, or explicitly opt into placement.sampler='relocation' and placement.allow_approximate=true (D5). No fallback occurred.","PLACEMENT_EXACT_EXHAUSTED","whole_configuration")
         # Explicit opt-in; randomized sequential initialization followed by conditional relocation.
         placed=[]; ordering=list(agents); rng.shuffle(ordering)
         for agent in ordering:
@@ -469,7 +517,7 @@ class ConfigurationService:
                 if legal(agent,p,placed):
                     agent["x"],agent["y"]=p; placed.append(agent); break
             else:
-                raise PlacementError("Relocation initialization exhausted the point budget; increase space/budget or reduce density. Population and constraints were retained.")
+                exhausted("Relocation initialization exhausted the point budget; increase space/budget or reduce density. Population and constraints were retained.","PLACEMENT_RELOCATION_EXHAUSTED","relocation_initialization")
         accepted=0
         for _ in range(placement["burn_in"]):
             rng.shuffle(ordering)
@@ -580,6 +628,12 @@ class ConfigurationService:
             stock["reserved"]={r:0 for r in RESOURCES}
         return {"time":"0","revision":0,"world":deepcopy(config["world"]),"agents":{a["id"]:a for a in agents},"barriers":items("barriers"),"shelters":items("shelters"),"stockpiles":stockpiles,"remains":{},"episodes":episodes,"signals":{},"reservations":{},"initialization":sampling,"scenario_fingerprint":config["fingerprint"],"source_provenance":config["provenance"]}
 
+
+# Capture built-in hooks when this module loads, before external customization.
+# Isolated preparation must reject monkeypatched providers rather than silently
+# replacing their behavior with a fresh child process's ordinary initializer.
+_BUILTIN_INITIALIZATION_METHODS = {name: getattr(ConfigurationService, name) for name in (
+    "semantic_config", "legacy_role_order", "baseline_config", "resolve", "validate", "validate_connectivity", "place", "initialize")}
 
 _default_service = ConfigurationService()
 

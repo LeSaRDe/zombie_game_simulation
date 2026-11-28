@@ -87,7 +87,10 @@ class ShutdownCoordinator:
                     import json
                     request=json.loads(command['request'])
                     if command['operation']=='create':
-                        await self._operation(self.manager.create,request['config'],command['id'],start=request.get('start',False))
+                        options = {'start': request.get('start', False)}
+                        if request.get('prepared_artifact_id') is not None:
+                            options['prepared_artifact_id'] = request['prepared_artifact_id']
+                        await self._operation(self.manager.create,request['config'],command['id'],**options)
                     else:await self._operation(self.manager.branch,command['run_id'],request)
                 else:
                     import json
@@ -100,7 +103,10 @@ class ShutdownCoordinator:
         for creation in await self._operation(self.manager.repository.unfinished_creations):
             import json
             request=json.loads(creation['request'])
-            await self._operation(self.manager.create,request['config'],creation['id'],start=request.get('start',False))
+            options = {'start': request.get('start', False)}
+            if request.get('prepared_artifact_id') is not None:
+                options['prepared_artifact_id'] = request['prepared_artifact_id']
+            await self._operation(self.manager.create,request['config'],creation['id'],**options)
         self.phase='saving_runs' if self.mode=='save' else 'terminating_runs'
         rows=await self._operation(self.manager.list_runs)
         for row in rows:

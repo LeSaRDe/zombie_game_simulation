@@ -330,7 +330,7 @@
 <!-- c4f6e6dfca281fb&#45;&gt;cddb611fb3692c3 -->
 <g id="edge9" class="edge">
 <title>c4f6e6dfca281fb&#45;&gt;cddb611fb3692c3</title>
-<g id="a_edge9"><a xlink:title="batch decision contract | src/zombie_sim/policies.py:578">
+<g id="a_edge9"><a xlink:title="batch decision contract | src/zombie_sim/policies.py:568">
 <path fill="none" stroke="#536c85" stroke-dasharray="5,2" d="M1749.5,-405C1749.5,-382.56 1749.5,-345.85 1749.5,-314.89"/>
 <polygon fill="none" stroke="#536c85" points="1752.3,-315 1749.5,-307 1746.7,-315 1752.3,-315"/>
 </a>

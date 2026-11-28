@@ -293,10 +293,12 @@ class SimulationCLI:
         try:
             if args.command == "validate":
                 config = self.load_configuration(args.config)
-                result = {"valid": True, "fingerprint": config["fingerprint"], "resolved": config}
+                result = {"valid": True, "fingerprint": config["fingerprint"], "resolved": config,
+                          "validation_scope": "configuration", "initialization_status": "unchecked"}
                 if args.preview:
                     from .config import initialize_world
                     result["initialization"] = initialize_world(config)["initialization"]
+                    result.update(validation_scope="initialization", initialization_status="ready")
                 self.output(result)
             elif args.command == "run":
                 config = self.load_configuration(args.config)
@@ -436,6 +438,11 @@ class SimulationCLI:
             return 0
         except (ValueError, OSError, RuntimeError, KeyError) as error:
             print(f"zombie-sim: {error}", file=sys.stderr)
+            from .diagnostics import FailureDiagnostics
+            diagnostic = FailureDiagnostics.capture(error).to_record()
+            if "details" in diagnostic:
+                print(canonical({"code": diagnostic.get("code", "INITIALIZATION_FAILED"),
+                                 "path": diagnostic.get("path", "placement"), "details": diagnostic["details"]}), file=sys.stderr)
             return 2
 
 

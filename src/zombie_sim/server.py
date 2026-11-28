@@ -23,9 +23,13 @@ class HTTPReadController:
         self.readers = readers
 
     async def read(self, request, operation, *args, **kwargs):
+        return await self.call(request, lambda cancelled: self.readers.call(operation, *args, cancel_event=cancelled, **kwargs))
+
+    async def call(self, request, operation):
+        """Keep cancellation attached through computation and result publication."""
         from fastapi.responses import Response
         cancelled = threading.Event()
-        work = asyncio.create_task(asyncio.to_thread(self.readers.call, operation, *args, cancel_event=cancelled, **kwargs))
+        work = asyncio.create_task(asyncio.to_thread(operation, cancelled))
         async def watch_disconnect():
             while True:
                 if (await request.receive())["type"] == "http.disconnect":
@@ -44,9 +48,11 @@ class HTTPReadController:
 
 class ConfigurationHTTPController:
     """Configuration exchange and metadata backed by the workspace service."""
-    def __init__(self, configuration, readers):
+    def __init__(self, configuration, readers, *, preparations=None, visualization=None):
         self.configuration = configuration
         self.readers = readers
+        self.preparations = preparations
+        self.visualization = visualization
 
     def metadata(self):
         from .model_catalog import model_catalog
@@ -67,11 +73,45 @@ class ConfigurationHTTPController:
 
 
     def validate(self, body):
-        return {"valid": True, "resolved": self.configuration.resolve(body)}
+        return {"valid": True, "resolved": self.configuration.resolve(body),
+                "validation_scope": "configuration", "initialization_status": "unchecked"}
 
 
-    def preview(self, body):
-        return self.readers.call("preview",body)
+    def prepare(self, body, cancel_event=None):
+        from .initialization import InitializationPreparationService
+        from .application import _check_view_cancelled
+        if self.preparations is None:
+            raise ValueError("This configuration controller has no preparation repository")
+        InitializationPreparationService(self.configuration).assert_supported()
+        if not isinstance(body.get("include_view", False), bool):
+            raise ValueError("include_view must be a boolean")
+        resolved = self.configuration.resolve(body["config"])
+        _check_view_cancelled(cancel_event)
+        artifact_id = body.get("artifact_id")
+        created = artifact_id is None
+        prepared = None
+        try:
+            if created:
+                result = self.readers.call("prepare", resolved, cancel_event=cancel_event)
+                prepared = self.preparations.publish(result, cancel_event=cancel_event)
+            else:
+                prepared = self.preparations.load(artifact_id, resolved)
+            response = {"valid": True, "validation_scope": "initialization", "initialization_status": "ready",
+                        "resolved": prepared.resolved, "artifact_id": prepared.artifact_id,
+                        "diagnostics": prepared.diagnostics}
+            if body.get("include_view", False):
+                response["view"] = self.visualization.view_bundle(prepared.state, mode="preview")
+            _check_view_cancelled(cancel_event)
+            return response
+        except BaseException:
+            if created and prepared is not None:
+                self.preparations.discard(prepared.artifact_id)
+            raise
+
+    def preview(self, body, cancel_event=None):
+        if self.preparations is None:
+            return self.readers.call("preview", body, cancel_event=cancel_event)
+        return self.prepare({"config": body, "include_view": True}, cancel_event)
 
 
     def import_config(self, body):
@@ -94,7 +134,10 @@ class RunHTTPController:
         wait_for_initialization = body.get("wait_for_initialization", True)
         if not isinstance(wait_for_initialization, bool):
             raise ValueError("wait_for_initialization must be a boolean")
-        receipt = self.manager.create(body["config"], body.get("command_id"), start=body.get("start", False))
+        options = {"start": body.get("start", False)}
+        if body.get("prepared_artifact_id") is not None:
+            options["prepared_artifact_id"] = body["prepared_artifact_id"]
+        receipt = self.manager.create(body["config"], body.get("command_id"), **options)
         if wait_for_initialization:
             return self.receipts.reply(self.manager, receipt)
         # The GUI can show genuine initialization immediately after identity
@@ -206,7 +249,9 @@ class WorkspaceHTTPApplication:
         readers = workspace.readers
         assets = self.assets
         reads = HTTPReadController(readers)
-        configurations_controller = ConfigurationHTTPController(workspace.configuration, readers)
+        configurations_controller = ConfigurationHTTPController(workspace.configuration, readers,
+                                                                preparations=None if manager.read_only else manager.preparations,
+                                                                visualization=workspace.visualization)
         runs_controller = RunHTTPController(manager)
         session = secrets.token_urlsafe(32)
 
@@ -270,9 +315,16 @@ class WorkspaceHTTPApplication:
         @app.exception_handler(ValueError)
         async def invalid(request, error):
             from .config import ConfigError
-            code = getattr(error, "code", None) or ("INCOMPATIBLE_ROLE" if "incompatible or unknown role" in str(error) else "INVALID_DOMAIN") if isinstance(error, ConfigError) else "INVALID_REQUEST"
-            issues = [{"path": str(error).split(":", 1)[0], "code": code, "message": str(error)}]
-            return JSONResponse({"error": str(error), "code": code, "issues": issues}, status_code=422)
+            from .diagnostics import FailureDiagnostics
+            diagnostic = FailureDiagnostics.capture(error).to_record()
+            code = diagnostic.get("code") or (("INCOMPATIBLE_ROLE" if "incompatible or unknown role" in str(error) else "INVALID_DOMAIN") if isinstance(error, ConfigError) else "INVALID_REQUEST")
+            path = diagnostic.get("path") or str(error).split(":", 1)[0]
+            issues = [{"path": path, "code": code, "message": str(error)}]
+            result = {"error": str(error), "code": code, "issues": issues}
+            if "details" in diagnostic:
+                result["details"] = diagnostic["details"]
+                issues[0]["details"] = diagnostic["details"]
+            return JSONResponse(result, status_code=422)
 
         @app.exception_handler(ViewCancelled)
         async def cancelled_reader(request, error):
@@ -311,8 +363,21 @@ class WorkspaceHTTPApplication:
             return configurations_controller.validate(body)
 
         @app.post("/api/config/preview")
-        def preview(body: dict = Body(...)):
-            return configurations_controller.preview(body)
+        async def preview(request: Request, body: dict = Body(...)):
+            return await reads.call(request, lambda cancelled: configurations_controller.preview(body, cancelled))
+
+        @app.post("/api/config/prepare")
+        async def prepare(request: Request, body: dict = Body(...)):
+            return await reads.call(request, lambda cancelled: configurations_controller.prepare(body, cancelled))
+
+        @app.post("/api/config/preparations/pin")
+        def pin_preparations(body: dict = Body(...)):
+            return {"pin_id": manager.preparations.pin_artifacts(body["artifact_ids"])}
+
+        @app.post("/api/config/preparations/release")
+        def release_preparations(body: dict = Body(...)):
+            manager.preparations.release_pin(body["pin_id"])
+            return {"status": "released"}
 
         @app.post("/api/config/import")
         def import_config(body: dict = Body(...)):

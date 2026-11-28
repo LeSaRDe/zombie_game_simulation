@@ -52,6 +52,4 @@ This task has been done. The ontology specifications are stored in the folder "o
   - 6. Wait for my approval before continuing
 
 Your current step is to fix the following issues and other potential issues:
-  - When using GUI, it happened again that after pressing "Terminate without save" the simulation keeps running without termination. 
-  - When using GUI and running a simulation with "World height=100", "World width=100", 100 humans, and 100 zombies, the updating of the world view is very slow, and much slower than the version before the refactoring. You must carefully check the implementation for this issue. 
-  - You must also try all your best to detect potential issues more carefully and rigorously. If you identify any other issues, you must report and fix them all.
+  - When using GUI, I chose "Exact joint placement", the configuration was validated with no problem. However, after the simulation was started, it popped up an error message: "PlacementError: Exact joint placement exhausted 10000 whole-configuration attempts for 40 agents. This does not prove infeasibility. Increase the budget, use a smaller scenario, or explicitly opt into placement.sampler='relocation' and placement.allow_approximate=true (D5). No fallback occurred." You must fix this.

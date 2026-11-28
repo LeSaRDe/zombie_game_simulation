@@ -2,7 +2,7 @@
 
 Open the **[interactive class atlas](classes/index.html)**. The starting diagram shows the implemented separation of typed domain values, game rules, state ownership and persistence. Choose a subsystem, complete implementation, or the whole project from the Diagram menu. Each box links to full declared members and source evidence.
 
-The current AST inventory contains **459 class/interface definitions** across Python and TypeScript, with **231 declared inheritance/implementation edges** and **280 reviewed relationships**. Exact current counts, source hashes and coverage are recorded in [coverage.json](classes/coverage.json) and [class-model.json](classes/class-model.json). These describe the implementation, while the earlier [proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) remains historical planning evidence.
+The current AST inventory contains **484 class/interface definitions** across Python and TypeScript, with **240 declared inheritance/implementation edges** and **310 reviewed relationships**. Exact current counts, source hashes and coverage are recorded in [coverage.json](classes/coverage.json) and [class-model.json](classes/class-model.json). These describe the implementation, while the earlier [proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) remains historical planning evidence.
 
 ## How to use it
 
@@ -30,6 +30,7 @@ The atlas works offline. No simulation, web service or external JavaScript libra
 | Models/Python API | `SimulationFramework`, `Experiment`, model registry, scenario builder and policy inheritance. | [Models](classes/models.svg) |
 | Persistence | Atomic/read ports, compatible backend bundles, independent in-memory history, SQLite query/catalog adapters and checkpoint/version validation. | [Persistence](classes/persistence.svg) |
 | Application | Managed workers/repository/queries, HTTP controllers, readers, commands, CLI and shutdown. | [Application](classes/application.svg) |
+| Initialization | Typed preparation results/diagnostics, retained-input verification, repository contract, bounded workspace cache and admission boundaries. | [Initialization](classes/initialization.svg) |
 | Analysis/export | Measurements, metrics, cohorts, timeline, comparisons, scene projection and format strategies. | [Analysis](classes/analysis.svg) |
 | Learning | Environments, codecs, recurrent network class, learned model, settings and training/evaluation pipelines. | [Learning](classes/learning.svg) |
 | GUI | Observable controllers, reader inheritance, sessions, presenters, exact values and typed interfaces. | [GUI](classes/gui.svg) |
@@ -66,6 +67,9 @@ The diagram keeps the semantic boundaries explicit:
 - Equal `ProfileValues` may share one immutable instance through bounded decoding caches. Numeric wire types, signed zero and supplied fields remain distinct; per-agent state and role charges are never part of that cache.
 - `RuntimeSnapshot` shares immutable continuation cells. Built-in trees use copy-on-write branches; richer private Python graphs use per-agent opaque copies that preserve types and aliases without copying every agent's unread memory.
 - Persistence ports separate world ownership from backend details. `InMemoryHistory` is an independent contract implementation; SQLite access belongs to persistence adapters.
+- `InitializationPreparationService` produces immutable `PreparationResult` and `PlacementDiagnostics` values before run admission. `PreparedInitializationRepository` implements the retained-input port; `PreparedInitialization` supplies a verified initial state to the normal Simulation constructor. An artifact owns no run identity or mutable runtime. Each independent create receives a fresh identity; retry reconciles the admitted identity.
+- `InitializationStateCodec` preserves mapping order inside checksum-bound entry arrays. `FailureDiagnostics` and its private traversal budget copy only bounded optional exception metadata, keeping diagnostic failures separate from authoritative startup outcomes.
+- `InitializationSession` owns discardable GUI preparation and its configuration-bound results. `ConfigurationEditor` owns launch command identities and batch reconciliation. Cancelling a preview never means undoing an admitted run.
 - Existing SDK views in `entities.py` remain detached plugin-facing values. They are distinct from authoritative `domain_model` classes, and source paths disambiguate equal names.
 - Execution compatibility services remain visible in the complete inventory. Removed mutation extension points raise explicit migration errors; `game_rules` contains the active semantic implementation.
 - React functions, pure numerical helpers and serialization functions remain functions. The atlas does not invent classes for them.
@@ -77,7 +81,7 @@ The GUI's React components and hooks are functions, as requested during the OOP 
 | Functional entrypoint | Objects it constructs/uses |
 | --- | --- |
 | `views/Workspace.tsx` | `RunCatalog`, `ViewSession`, `ExecutionSession` |
-| `views/Configuration.tsx` | `ConfigurationEditor` |
+| `views/Configuration.tsx` | `ConfigurationEditor`, composed `InitializationSession` |
 | `views/World.tsx` | `WorldRenderer` |
 | `CommandDialog.tsx` | `CommandSession` |
 | `ExportDialog.tsx` | `ExportSession` |

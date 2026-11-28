@@ -1,6 +1,6 @@
 # The Zombie Simulation architecture
 
-Open the **[interactive architecture atlas](architecture/index.html)** for nine linked flow diagrams, or the **[complete class atlas](classes/index.html)** for inheritance, ownership, attributes and methods. Both work offline and include standalone SVGs, editable Graphviz DOT and a searchable source index.
+Open the **[interactive architecture atlas](architecture/index.html)** for ten linked flow diagrams, or the **[complete class atlas](classes/index.html)** for inheritance, ownership, attributes and methods. Both work offline and include standalone SVGs, editable Graphviz DOT and a searchable source index.
 
 The current architecture separates four responsibilities: immutable domain facts, rules that calculate transitions, state ownership that validates and publishes them, and persistence adapters that commit or query recorded data. The Python API, launcher, CLI and functional React GUI remain entrypoints into the same framework.
 
@@ -13,6 +13,7 @@ The current architecture separates four responsibilities: immutable domain facts
 | Add or change game behavior | [Rules and ownership](architecture/engine.svg) | `GameRuleSet`, `ActionHandlerRegistry`, lifecycle rules |
 | Follow one committed change | [Transaction flow](architecture/flow.svg) | `TransitionPlan`, `StateCoordinator`, `UnitOfWork` |
 | Understand web execution/readers | [Workspace](architecture/workspace.svg) | `WorkspaceServices`, `RunManager`, HTTP controllers |
+| Understand validation and prepared launch | [Initialization](architecture/initialization.svg) | `InitializationSession`, `InitializationPreparationService`, `PreparedInitializationRepository` |
 | Add a backend or understand restart | [Persistence](architecture/storage.svg) | `PersistenceBundleFactory`, `AtomicCommitPort`, `HistoryQueryPort` |
 | Understand snapshot cost and isolation | [Runtime cells](architecture/runtime.svg) | `RuntimeState`, `RuntimeSnapshot`, `CowDict` |
 | Change the GUI | [GUI](architecture/gui.svg) | Functional views and `gui/src/core` controllers |
@@ -82,6 +83,28 @@ Portable checkpoints publish a checksummed envelope and an adjacent history side
 React views and hooks remain functional. Controllers own requests, retries, generation checks, caches, subscriptions and cleanup; rendering objects own canvas/Plotly resources. Exact rational times remain authoritative while labels may be rounded for presentation.
 
 `ExecutionSession` releases its mutation lock after the authoritative receipt, independently of display/catalog refreshes. Unknown outcomes retain their original command identity for reconciliation. `ReplaySession` owns one in-flight playback read and one coalesced desired cursor; ordinary playback ticks do not abort useful reads. Explicit seeks/context changes invalidate obsolete requests, while pause lets the current read finish.
+
+`ConfigurationEditor` delegates discardable initialization preparation to
+`InitializationSession`. Validate, Preview and Launch use the same prepared state
+for the complete configuration and seed. The HTTP controller runs
+`InitializationPreparationService` in a cancellable `ReadPool` worker. Sampling
+failure returns diagnostics before any simulation identity is admitted.
+
+`PreparedInitializationRepository` owns bounded, workspace-bound immutable
+artifacts and temporary batch pins. `RunManager` verifies one of those inputs,
+attaches a durable copy and reconciles creation under a stable command ID.
+`RunWorker` injects `PreparedInitialization` into `Simulation`; normal runtime
+setup follows without another placement sample. The initial state remains
+independent of run identity until Simulation assigns its fresh run ID. Each run
+receives private runtime ownership; preparation audit lives in separate metadata.
+Historical restore remains a distinct continuation path. The [initialization
+guide](INITIALIZATION.md) documents APIs, cancellation, compatibility and retention.
+
+`InitializationStateCodec` protects state mapping order inside the checksummed
+artifact, so canonical JSON envelope ordering cannot reorder the initial decision
+queue. `FailureDiagnostics` safely bounds optional exception fields across the
+worker, reader, HTTP and CLI boundaries; malformed diagnostic data cannot mask
+the original startup failure or prevent receipt rejection and cleanup.
 
 Start/stop behavior is documented in [START_STOP_GUIDE.md](START_STOP_GUIDE.md). The [OOP refactor guide](OOP_REFACTOR.md) and [implementation report](IMPLEMENTATION.md) cover supported extension and compatibility boundaries. The earlier [approved proposal](DEEP_OOP_REFACTOR_PROPOSAL.md) is retained as planning history; the diagrams here describe actual source ownership.
 

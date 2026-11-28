@@ -1,37 +1,38 @@
 {
-  "definitions": 459,
-  "implementation_definitions": 332,
-  "verification_definitions": 127,
+  "definitions": 484,
+  "implementation_definitions": 348,
+  "verification_definitions": 136,
   "by_language": {
-    "Python": 429,
-    "TypeScript": 30
+    "Python": 449,
+    "TypeScript": 35
   },
   "by_group": {
     "examples": 2,
-    "gui": 30,
-    "verification": 127,
+    "gui": 35,
+    "verification": 136,
     "operations": 7,
     "engine": 26,
-    "application": 22,
+    "application": 24,
     "persistence": 27,
     "analysis": 19,
     "domain": 92,
     "models": 13,
     "rules": 55,
+    "initialization": 9,
     "contracts": 8,
     "learning": 10,
     "state": 21
   },
   "by_kind": {
-    "class": 299,
-    "interface": 10,
+    "class": 310,
+    "interface": 14,
     "abstract class": 4,
-    "exception": 28,
-    "dataclass": 99,
-    "protocol": 19
+    "exception": 32,
+    "dataclass": 103,
+    "protocol": 21
   },
-  "reviewed_relationships": 280,
-  "declared_inheritance_and_implements": 231,
+  "reviewed_relationships": 310,
+  "declared_inheritance_and_implements": 240,
   "external_base_references": 24,
   "scope": "All named Python class declarations and TypeScript class/interface declarations in source roots; includes nested classes and verification code. External dependency implementations, historical artifacts, generated bundles, pure functions, anonymous runtime-generated types and TS type aliases are not project class definitions.",
   "source_roots": [
@@ -51,21 +52,21 @@
       "name": "overview"
     },
     "application-all": {
-      "classes": 330,
+      "classes": 346,
       "boundary_classes": 0,
-      "relationships": 387,
+      "relationships": 418,
       "name": "application-all"
     },
     "whole-project": {
-      "classes": 459,
+      "classes": 484,
       "boundary_classes": 24,
-      "relationships": 511,
+      "relationships": 550,
       "name": "whole-project"
     },
     "domain": {
       "classes": 92,
-      "boundary_classes": 17,
-      "relationships": 102,
+      "boundary_classes": 23,
+      "relationships": 108,
       "name": "domain"
     },
     "rules": {
@@ -105,10 +106,16 @@
       "name": "persistence"
     },
     "application": {
-      "classes": 22,
-      "boundary_classes": 15,
-      "relationships": 61,
+      "classes": 24,
+      "boundary_classes": 17,
+      "relationships": 69,
       "name": "application"
+    },
+    "initialization": {
+      "classes": 9,
+      "boundary_classes": 4,
+      "relationships": 13,
+      "name": "initialization"
     },
     "analysis": {
       "classes": 19,
@@ -123,9 +130,9 @@
       "name": "learning"
     },
     "gui": {
-      "classes": 30,
+      "classes": 35,
       "boundary_classes": 0,
-      "relationships": 13,
+      "relationships": 18,
       "name": "gui"
     },
     "operations": {
@@ -141,9 +148,9 @@
       "name": "examples"
     },
     "verification": {
-      "classes": 127,
-      "boundary_classes": 31,
-      "relationships": 87,
+      "classes": 136,
+      "boundary_classes": 33,
+      "relationships": 95,
       "name": "verification"
     }
   }

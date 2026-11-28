@@ -76,7 +76,7 @@ def _capture(sim,what,initial=None):
         return deepcopy(sim.execution_counters)
     if what=="status":return {"state":sim.run_status,"termination_reason":sim.termination_reason,"time":str(sim.time)}
     if what=="resolved_config":return resolved_config(sim.config)
-    if what=="initialization_provenance":return {"seed":sim.seed,**deepcopy(sim.state.get("initialization",{})),"reused_preview_id":None}
+    if what=="initialization_provenance":return {"seed":sim.seed,**deepcopy(sim.state.get("initialization",{})),"reused_preview_id":(sim.history.get_metadata("initialization_preparation") or {}).get("artifact_id")}
     if what=="scheduler_diagnostics":return sim.execution_diagnostics()
     raise NotImplementedError(f"Unknown run capture {what}")
 

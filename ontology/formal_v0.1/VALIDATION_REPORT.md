@@ -2,7 +2,7 @@
 
 Overall result: **PASS — 62/62 recorded checks met their expected outcomes.**
 
-Execution timestamp (UTC): `2026-11-27T16:07:50.983415+00:00`.
+Execution timestamp (UTC): `2026-11-28T17:39:54.311113+00:00`.
 
 Expected-failure fixtures count as successful tests only when they fail at the named expected constraint. A validation exception or an unrelated violation alone is not counted as a successful negative test.
 
@@ -100,4 +100,8 @@ The OWL core and supplied catalog are checked for OWL 2 DL conformance, logical 
 
 **This result does not establish that all Markdown requirements are fully formalized or that a simulator implements them correctly.** Refer to [COVERAGE.md](COVERAGE.md) for the explicit missing and partial behavioral checks. No game simulation, training run, statistical-power assessment, or exhaustive temporal/probabilistic verification was performed.
 
-The source Markdown and plan are unchanged. The authoritative scope is TASK 1 in [zombie_game_plans.md](../../prompts/zombie_game_plans.md); the manifest records both source hashes.
+The source Markdown is unchanged and the current plan digest is verified. The authoritative ontology scope is TASK 1 in [zombie_game_plans.md](../../prompts/zombie_game_plans.md); the manifest records both source hashes.
+
+## I32 provenance refresh
+
+This complete validation was rerun after approval of the I32 initialization-readiness proposal and refresh of the task-plan source digest. The Markdown ontology, core/catalog ontology, SHACL shapes, baseline and all 38 example fixtures remain byte-identical to the reviewed definitions. The prior manifest, checksums, reports and release package were retained before this refresh. No ontology rule was redefined to accommodate placement-budget exhaustion.

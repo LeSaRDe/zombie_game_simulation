@@ -1,4 +1,6 @@
 """Ontology-based, event-driven zombie simulation."""
+from .build_identity import LOADED_BUILD_DIGEST as _loaded_build_digest
+
 __version__ = "0.1.0"
 
 

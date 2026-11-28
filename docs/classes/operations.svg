@@ -48,7 +48,7 @@
 <polygon fill="#f0eee8" stroke="none" points="381.38,-423.75 381.38,-465.75 533.62,-465.75 533.62,-423.75 381.38,-423.75"/>
 <text xml:space="preserve" text-anchor="start" x="439.12" y="-451.25" font-family="DejaVu Sans" font-size="10.00">«class»</text>
 <text xml:space="preserve" text-anchor="start" x="437.25" y="-440.3" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Visitor</text>
-<text xml:space="preserve" text-anchor="start" x="395.62" y="-431.2" font-family="DejaVu Sans" font-size="9.00">build_class_diagrams.py:95</text>
+<text xml:space="preserve" text-anchor="start" x="395.62" y="-431.2" font-family="DejaVu Sans" font-size="9.00">build_class_diagrams.py:97</text>
 <text xml:space="preserve" text-anchor="start" x="387.38" y="-407.3" font-family="DejaVu Sans" font-size="11.00">+ scope</text>
 <text xml:space="preserve" text-anchor="start" x="387.38" y="-393.8" font-family="DejaVu Sans" font-size="11.00">+ visit_AsyncFunctionDef</text>
 <text xml:space="preserve" text-anchor="start" x="387.38" y="-368.3" font-family="DejaVu Sans" font-size="11.00">+ visit_FunctionDef(item)</text>
@@ -62,7 +62,7 @@
 <!-- c0c55fed7080b0f&#45;&gt;cd93ce87c7cc911 -->
 <g id="edge3" class="edge">
 <title>c0c55fed7080b0f&#45;&gt;cd93ce87c7cc911</title>
-<g id="a_edge3"><a xlink:title="scripts/build_class_diagrams.py:95">
+<g id="a_edge3"><a xlink:title="scripts/build_class_diagrams.py:97">
 <path fill="none" stroke="#536c85" d="M493.52,-344.85C525.84,-291.11 571.65,-214.94 594.83,-176.39"/>
 <polygon fill="none" stroke="#536c85" points="597.19,-177.91 598.91,-169.61 592.39,-175.02 597.19,-177.91"/>
 </a>
@@ -75,7 +75,7 @@
 <polygon fill="#f0eee8" stroke="none" points="564.5,-430.5 564.5,-472.5 834.5,-472.5 834.5,-430.5 564.5,-430.5"/>
 <text xml:space="preserve" text-anchor="start" x="681.12" y="-458" font-family="DejaVu Sans" font-size="10.00">«class»</text>
 <text xml:space="preserve" text-anchor="start" x="681.12" y="-447.05" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">Fields</text>
-<text xml:space="preserve" text-anchor="start" x="634.62" y="-437.95" font-family="DejaVu Sans" font-size="9.00">build_class_diagrams.py:126</text>
+<text xml:space="preserve" text-anchor="start" x="634.62" y="-437.95" font-family="DejaVu Sans" font-size="9.00">build_class_diagrams.py:128</text>
 <text xml:space="preserve" text-anchor="start" x="570.5" y="-414.05" font-family="DejaVu Sans" font-size="11.00">—</text>
 <text xml:space="preserve" text-anchor="start" x="570.5" y="-388.55" font-family="DejaVu Sans" font-size="11.00">+ visit_ClassDef(nested)</text>
 <text xml:space="preserve" text-anchor="start" x="570.5" y="-375.05" font-family="DejaVu Sans" font-size="11.00">+ field(target, value=None, annotation=None)</text>
@@ -90,7 +90,7 @@
 <!-- c298d378dd5eec9&#45;&gt;cd93ce87c7cc911 -->
 <g id="edge4" class="edge">
 <title>c298d378dd5eec9&#45;&gt;cd93ce87c7cc911</title>
-<g id="a_edge4"><a xlink:title="scripts/build_class_diagrams.py:126">
+<g id="a_edge4"><a xlink:title="scripts/build_class_diagrams.py:128">
 <path fill="none" stroke="#536c85" d="M675.74,-338.01C656.92,-285.16 631.67,-214.25 618.44,-177.1"/>
 <polygon fill="none" stroke="#536c85" points="621.17,-176.44 615.85,-169.84 615.9,-178.32 621.17,-176.44"/>
 </a>

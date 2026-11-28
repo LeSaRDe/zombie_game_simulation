@@ -28,7 +28,7 @@ cf44c1f597b2a61 -> c6bed3e41cd92f0 [tooltip="simulation lifetime | src/zombie_si
 c21013d14202bda -> c4c28fc4b98a65c [tooltip="simulation_factory | src/zombie_sim/framework.py:65 | Callable structural contract; default value is Simulation class itself.", arrowhead="vee", style="solid", label="simulation_factory", headlabel="1", labeldistance="1.7"];
 c856d64c5a4b7ef -> cddb611fb3692c3 [tooltip="batch decision contract | src/zombie_sim/modeling.py:18", arrowhead="empty", style="dashed", label="«structural»"];
 c856d64c5a4b7ef -> c3582eec7dc1d8a [tooltip="memory codec contract | src/zombie_sim/modeling.py:18", arrowhead="empty", style="dashed", label="«structural»"];
-c4f6e6dfca281fb -> cddb611fb3692c3 [tooltip="batch decision contract | src/zombie_sim/policies.py:578", arrowhead="empty", style="dashed", label="«structural»"];
+c4f6e6dfca281fb -> cddb611fb3692c3 [tooltip="batch decision contract | src/zombie_sim/policies.py:568", arrowhead="empty", style="dashed", label="«structural»"];
 c836707e52be194 -> cd5fc5b6dfb7edd [tooltip="_measurements by name | src/zombie_sim/measurements.py:27 | Injected strategy objects may be shared; the mapping itself is owned.", dir="both", arrowtail="odiamond", arrowhead="none", label="_measurements by name", headlabel="*", labeldistance="1.7"];
 ca6f4b638c7d163 -> cd5fc5b6dfb7edd [tooltip="pure measurement strategy | src/zombie_sim/measurements.py:11", arrowhead="empty", style="dashed", label="«structural»"];
 cfc7c0a65c9ba29 -> cd5fc5b6dfb7edd [tooltip="versioned measurement contract | examples/oop_custom_model.py:30 | Declares name/version and measure(world); structural contract, not an explicit base class.", arrowhead="empty", style="dashed", label="«structural»"];

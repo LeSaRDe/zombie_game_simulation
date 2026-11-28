@@ -13,11 +13,13 @@ class WorkspaceServices:
 
     def __init__(self, root="experiments", *, read_only=False, manager=None,
                  configuration=None, metrics=None, comparison=None, timeline=None,
-                 visualization=None, readers_factory=None, exports_factory=None):
+                 visualization=None, readers_factory=None, exports_factory=None,
+                 preparations=None):
         from ..application import RunManager
         self.manager = manager if manager is not None else RunManager(
             root, read_only=read_only, configuration=configuration, metrics=metrics,
-            comparison=comparison, timeline=timeline, visualization=visualization)
+            comparison=comparison, timeline=timeline, visualization=visualization,
+            preparations=preparations)
         self.configuration = self.manager.configuration
         self.metrics = self.manager.metrics
         self.comparison = self.manager.comparisons

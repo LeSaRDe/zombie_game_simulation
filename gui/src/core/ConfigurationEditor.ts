@@ -6,7 +6,10 @@ import {configurationNumberRules,parseNumericText} from '../numericDraft';
 import {applyRoleEdits,roleEditingBlock,parseRolePercentage,readRoleGroups} from '../roleAllocation';
 import {ModelField,readModelSetting} from '../modelSelection';
 import {applyWorldResize} from '../worldLayout';
+import {InitializationSession,PreparationRequest,PreparedInitializationResult} from './InitializationSession';
 export interface ConfigurationCallbacks {onClose():void;onCreated(id:string,generation?:number):void;onStartState(id:string,pending:boolean,generation?:number,uncertain?:boolean):void;onError(text:string):void}
+interface LaunchAdmission {body:Obj;run?:Obj;notified?:boolean}
+interface PreparedLaunchBatch {items:LaunchAdmission[];index:number;pinId:string;created:string[]}
 /** Owns the atomic editable draft, validation and experiment creation workflow. */
 export class ConfigurationEditor extends ObservableController {
  metadata:Obj|undefined=undefined;
@@ -50,14 +53,21 @@ export class ConfigurationEditor extends ObservableController {
  loadStateRef={current:this.loadState};
  busyRef={current:this.busy};
  private controller?:AbortController;private loadVersion=0;private source?:Obj;
+ readonly initialization:InitializationSession;
+ launchInProgress=false;
+ launchUncertain=false;
+ private preparationActive=false;
+ private launchBatch?:PreparedLaunchBatch;
  private readonly id=id;private readonly download=download;
- constructor(public callbacks:ConfigurationCallbacks,private readonly api:RequestTransport=defaultApi,private readonly storage:Pick<Storage,'getItem'|'setItem'>=localStorage){super();}
- get ready(){return this.loadState.phase==='ready';}get unavailable(){return !this.ready||this.busy;}
- load=(source?:Obj)=>{this.source=source;this.controller?.abort();const controller=this.controller=new AbortController();const version=++this.loadVersion;this.setLoadingState({phase:'loading'});this.setMetadata(undefined);this.api('/config',undefined,controller.signal).then(configurationMetadata).then(data=>{if(controller.signal.aborted||version!==this.loadVersion)return;this.setMetadata(data);this.replaceDraft(structuredClone(source||data.presets.small));this.setLoadingState({phase:'ready'});}).catch((error:Error)=>{if(!controller.signal.aborted&&version===this.loadVersion)this.setLoadingState({phase:'failed',error:error.message});});};
+ constructor(public callbacks:ConfigurationCallbacks,private readonly api:RequestTransport=defaultApi,private readonly storage:Pick<Storage,'getItem'|'setItem'>=localStorage){super();this.initialization=new InitializationSession(api,()=>this.changed());}
+ get ready(){return this.loadState.phase==='ready';}get unavailable(){return !this.ready||this.busy||this.launchUncertain;}
+ get canCancelPreparation(){return this.preparationActive&&!this.launchInProgress;}
+ load=(source?:Obj)=>{this.initialization.invalidate();this.preparationActive=false;if(!this.launchInProgress&&!this.launchUncertain){this.busyRef.current=false;this.setBusy(false);}this.source=source;this.controller?.abort();const controller=this.controller=new AbortController();const version=++this.loadVersion;this.setLoadingState({phase:'loading'});this.setMetadata(undefined);this.api('/config',undefined,controller.signal).then(configurationMetadata).then(data=>{if(controller.signal.aborted||version!==this.loadVersion)return;this.setMetadata(data);this.replaceDraft(structuredClone(source||data.presets.small));this.setLoadingState({phase:'ready'});}).catch((error:Error)=>{if(!controller.signal.aborted&&version===this.loadVersion)this.setLoadingState({phase:'failed',error:error.message});});};
  retry=()=>this.load(this.source);
- dispose=()=>{this.controller?.abort();this.loadVersion++;};
+ dispose=()=>{this.controller?.abort();this.loadVersion++;this.preparationActive=false;this.initialization.invalidate();};
+ cancelPreparation=()=>{if(this.launchInProgress||!this.preparationActive)return;this.preparationActive=false;this.initialization.cancel();this.busyRef.current=false;this.setBusy(false);this.setPreview(undefined);this.setArtifactId('');this.setIssues([]);this.setResult('Preparation cancelled. Your draft is unchanged.');};
 setLoadingState = (state: typeof this.loadState) => { this.loadStateRef.current = state; this.setLoadState(state); };
-clearDraftFeedback = () => { this.setPreview(undefined); this.setArtifactId(''); this.setResult(''); this.setIssues([]); };
+clearDraftFeedback = () => { this.initialization.invalidate();this.setPreview(undefined); this.setArtifactId(''); this.setResult(''); this.setIssues([]); };
 setDraftValue = (config: Obj) => { this.draftRef.current = config; this.setDraft(config); };
 setAdvancedValue = (text: string) => { this.advancedRef.current = text; this.setAdvanced(text); };
 setNumericState = (text: Record<string, string>, errors: Record<string, string>) => {
@@ -68,7 +78,13 @@ setNumericState = (text: Record<string, string>, errors: Record<string, string>)
 };
 setRoleState = (text: Record<string, string>, errors: Record<string, string>) => { this.roleTextRef.current = text; this.setRoleText(text); this.roleErrorsRef.current = errors; this.setRoleErrors(errors); };
 replaceDraft = (config: Obj) => { this.setDraftValue(config); this.setAdvancedValue(JSON.stringify(config, null, 2)); this.setNumericState({}, {}); this.setRoleState({}, {}); this.setModelEditorVersion(value => value + 1); this.clearDraftFeedback(); };
-reportDraftError = (error: any) => { this.setResult(error.message); this.setIssues(error.issues || [{ path: 'configuration', code: error.code || 'INVALID_REQUEST', message: error.message }]); };
+reportDraftError = (error: any) => {
+    const details=error.details;
+    const message=details?.outcome==='budget_exhausted'
+        ? `No initial placement was found for seed ${details.seed} with ${details.agent_count} agents in a ${details.world.length} × ${details.world.width} m world. This does not prove infeasibility. ${details.sampler==='exact'?'Exact sampling remains selected. ':''}Review the world size, population or attempt budgets, or explicitly choose approximate placement. Repeating the same seed and settings gives the same result.`
+        : error.message;
+    this.setResult(message);this.setIssues(error.issues || [{ path: 'configuration', code: error.code || 'INVALID_REQUEST', message: error.message }]);
+};
 requireReady = () => {
     if (this.loadStateRef.current.phase !== 'ready')
         throw Error('Wait for configuration to finish loading, or retry if loading failed.');
@@ -228,75 +244,143 @@ changeModel = (field: ModelField, value: string) => {
         this.reportDraftError(error);
     }
 };
+private seedsFor = (resolved:Obj):number[] => {
+    const seeds=this.batchSeeds.trim()?this.batchSeeds.split(',').map(value=>value.trim()?Number(value.trim()):NaN):[resolved.seed];
+    if(seeds.length>8||seeds.some(seed=>!Number.isInteger(seed)||seed<0))throw Error('Enter at most eight nonnegative integer seeds.');
+    return seeds;
+};
+private prepareSeeds = async (resolved:Obj,seeds:number[],request:PreparationRequest,includeView:boolean) => {
+    const prepared:PreparedInitializationResult[]=[];
+    for(const seed of seeds){
+        try{prepared.push(await this.initialization.prepare({...resolved,seed},includeView,request));}
+        catch(error:any){
+            this.initialization.assertCurrent(request);
+            if(seeds.length>1)error.message=`Seed ${seed}: ${error.message}`;
+            throw error;
+        }
+    }
+    this.initialization.assertCurrent(request);
+    const first=prepared[0];this.setArtifactId(first.artifact_id);
+    this.setPreview(first.view);
+    return prepared;
+};
+private createAdmission = async (item:LaunchAdmission):Promise<Obj> => {
+    if(item.run)return item.run;
+    try{return await this.api('/runs',item.body);}
+    catch(error:any){
+        // A known rejection did not admit a run. A lost response may have done so;
+        // reconcile the immutable command ID before deciding whether to retry.
+        if(error.status>=400&&error.status<500&&![408,429].includes(error.status))throw error;
+        try{
+            const receipt=await this.api(`/commands/${encodeURIComponent(item.body.command_id)}`);
+            if(receipt.status==='rejected')throw Object.assign(Error(receipt.error||'Run creation was rejected.'),{definitive:true});
+            if(!receipt.run_id)throw Error('Creation receipt has no run identity.');
+            return {...receipt,command_id:item.body.command_id};
+        }
+        catch(recovery:any){
+            if(recovery.definitive)throw recovery;
+            if(recovery.status===404){
+                try{return await this.api('/runs',item.body);}
+                catch(retry:any){if(retry.status>=400&&retry.status<500&&![408,429].includes(retry.status))throw retry;}
+            }
+            this.launchUncertain=true;
+            throw Error(`The launch response was lost. Check the original launch before sending another. Command: ${item.body.command_id}.`);
+        }
+    }
+};
+private continueLaunch = async () => {
+    const batch=this.launchBatch;if(!batch)return;
+    this.launchInProgress=true;this.launchUncertain=false;this.busyRef.current=true;this.setBusy(true);
+    let completed=false;
+    try{
+        for(;batch.index<batch.items.length;batch.index++){
+            const item=batch.items[batch.index];
+            this.setResult(`Starting prepared run ${batch.index+1} of ${batch.items.length}…`);
+            item.run=await this.createAdmission(item);
+            const run=item.run;
+            if(!item.notified){
+                item.notified=true;batch.created.push(run.run_id);
+                this.callbacks.onStartState(run.run_id,true);
+                if(batch.created.length===1)this.callbacks.onCreated(run.run_id);
+            }
+            let ack:Obj;
+            try{
+                ack=await this.api(`/commands/${encodeURIComponent(item.body.command_id)}:start`);
+                while(ack.status==='pending'){
+                    await new Promise(resolve=>setTimeout(resolve,150));
+                    ack=await this.api(`/commands/${encodeURIComponent(item.body.command_id)}:start`);
+                }
+                if(!['applied','rejected'].includes(ack.status))throw Error('The start response did not contain a final receipt.');
+            }
+            catch(error:any){
+                this.launchUncertain=true;this.callbacks.onStartState(run.run_id,true,undefined,true);
+                throw Error(`${error.message} Check the original launch to reconcile run ${run.run_id}.`);
+            }
+            this.callbacks.onStartState(run.run_id,false,ack.generation);
+            if(ack.status!=='applied')throw Error(ack.error||'The prepared run could not be started.');
+        }
+        completed=true;
+    }
+    catch(error:any){
+        const prefix=batch.created.length?`${batch.created.length} run(s) were created: ${batch.created.join(', ')}. `:'';
+        this.reportDraftError(Object.assign(Error(prefix+error.message),{code:error.code,issues:error.issues}));
+        if(batch.created.length)this.callbacks.onError(prefix+error.message);
+    }
+    finally{
+        this.launchInProgress=false;
+        if(!this.launchUncertain){
+            this.launchBatch=undefined;
+            try{await this.initialization.release(batch.pinId);}
+            catch{/* Reservation expiry provides cleanup; release failure cannot undo an admitted run. */}
+        }
+        this.busyRef.current=this.launchUncertain;this.setBusy(false);
+    }
+    if(completed)this.callbacks.onClose();
+};
+retryLaunch = async () => {
+    if(this.busy||!this.launchUncertain||!this.launchBatch)return;
+    this.setIssues([]);await this.continueLaunch();
+};
 action = async (kind: string) => {
-    if (this.busyRef.current)
-        return;
-    let config: Obj;
-    try {
-        config = this.readDraft();
-    }
-    catch (error) {
-        this.reportDraftError(error);
-        return;
-    }
-    this.busyRef.current = true;
-    this.setBusy(true);
-    let handedOff = false;
-    try {
+    if(this.busyRef.current||this.launchUncertain)return;
+    let config:Obj;
+    try{config=this.readDraft();}
+    catch(error){this.reportDraftError(error);return;}
+    const request=this.initialization.begin();
+    this.preparationActive=true;this.busyRef.current=true;this.setBusy(true);this.setIssues([]);this.setResult('');
+    let handedOff=false,pinId:string|undefined;
+    try{
         this.setDraftValue(config);
-        if (kind === 'start') {
-            const validated = await this.api('/config/validate', config);
-            const seeds = this.batchSeeds.trim() ? this.batchSeeds.split(',').map(v => v.trim() ? Number(v.trim()) : NaN) : [validated.resolved.seed];
-            if (seeds.length > 8 || seeds.some(seed => !Number.isInteger(seed) || seed < 0))
-                throw Error('Enter at most eight nonnegative integer seeds.');
-            for (const seed of seeds) {
-                const run = await this.api('/runs', { config: { ...validated.resolved, seed }, command_id: this.id(), start: true, wait_for_initialization: false });
-                this.callbacks.onStartState(run.run_id, true);
-                if (!handedOff) {
-                    handedOff = true;
-                    this.callbacks.onCreated(run.run_id);
-                    this.callbacks.onClose();
-                }
-                // Initialization belongs to the selected run screen. A late start
-                // acknowledgement updates controls without reselecting that run.
-                let ack: Obj;
-                try {
-                    ack = await this.api(`/commands/${run.command_id}:start`);
-                    while (ack.status === 'pending') {
-                        await new Promise(resolve => setTimeout(resolve, 150));
-                        ack = await this.api(`/commands/${run.command_id}:start`);
-                    }
-                }
-                catch (e) {
-                    this.callbacks.onStartState(run.run_id, true, undefined, true);
-                    throw e;
-                }
-                this.callbacks.onStartState(run.run_id, false, ack.generation);
-                if (ack.status !== 'applied')
-                    throw Error(ack.error || 'Run could not be started');
+        const resolved=await this.initialization.check(config,request);
+        const seeds=this.seedsFor(resolved);
+        let prepared=await this.prepareSeeds(resolved,seeds,request,kind==='preview');
+        if(kind==='start'){
+            try{pinId=await this.initialization.pin(prepared,request);}
+            catch(error:any){
+                this.initialization.assertCurrent(request);
+                if(!['PREPARATION_UNAVAILABLE','PREPARATION_EXPIRED','PREPARATION_STALE'].includes(error.code))throw error;
+                this.initialization.forget();this.setResult('Prepared placement expired before launch. Preparing the selected seeds again…');
+                prepared=await this.prepareSeeds(resolved,seeds,request,false);
+                pinId=await this.initialization.pin(prepared,request);
             }
+            this.initialization.assertCurrent(request);
+            this.launchBatch={items:prepared.map(item=>({body:{config:item.resolved,prepared_artifact_id:item.artifact_id,command_id:this.id(),start:true,wait_for_initialization:false}})),index:0,pinId,created:[]};
+            handedOff=true;pinId=undefined;this.preparationActive=false;
+            await this.continueLaunch();
         }
-        else {
-            const data = await this.api(`/config/${kind}`, config);
+        else{
             this.setIssues([]);
-            if (data.view) {
-                this.setPreview(data.view);
-                this.setArtifactId(data.artifact_id);
-            }
-            this.setResult(`Valid configuration · ${data.resolved.fingerprint.slice(0, 14)} · ${data.view ? 'Placement preview is independent of the live run.' : 'Configuration checks passed. Preview checks connectivity and generated placement before launch.'}`);
+            this.setResult(seeds.length===1?`Ready to launch with seed ${seeds[0]}. ${kind==='preview'?'The preview shows the prepared initial state.':'Placement and connectivity checks passed.'}`:`Ready to launch ${seeds.length} runs. Every selected seed has a prepared initial state.${kind==='preview'?' The preview shows the first seed.':''}`);
         }
     }
-    catch (e: any) {
-        if (handedOff)
-            this.callbacks.onError(e.message);
-        else
-            this.reportDraftError(e);
-    }
-    finally {
-        if (!handedOff) {
-            this.busyRef.current = false;
-            this.setBusy(false);
+    catch(error:any){
+        if(this.initialization.current(request)){
+            this.initialization.update('failed','Initialization is not ready to launch.',error.details);this.setPreview(undefined);this.setArtifactId('');this.reportDraftError(error);
         }
+    }
+    finally{
+        if(pinId){try{await this.initialization.release(pinId);}catch{}}
+        if(!handedOff&&this.initialization.current(request)){this.preparationActive=false;this.busyRef.current=false;this.setBusy(false);}
     }
 };
 exportDraft = async () => {

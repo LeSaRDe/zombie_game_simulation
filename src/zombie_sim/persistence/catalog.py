@@ -58,6 +58,10 @@ class SQLiteRunCatalog:
     def command(self,command_id):
         row=self._connection.execute('SELECT * FROM commands WHERE id=?',(command_id,)).fetchone()
         return dict(row) if row else None
+    def creation_command(self,run_id):
+        """Recover immutable initialization admission independently of its files."""
+        row=self._connection.execute("SELECT * FROM commands WHERE run_id=? AND operation='create' ORDER BY created,id LIMIT 1",(run_id,)).fetchone()
+        return dict(row) if row else None
     def insert_command(self,command_id,run_id,operation,request,status='pending',response=None):
         self._connection.execute('INSERT INTO commands VALUES(?,?,?,?,?,?,?)',(command_id,run_id,operation,canonical(request),status,canonical(response) if response is not None else None,time.time()))
     def update_command(self,command_id,*,status=None,response=None):

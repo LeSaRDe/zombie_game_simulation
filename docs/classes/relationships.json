@@ -266,7 +266,7 @@
     "label": "batch decision contract",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/policies.py:578",
+    "evidence": "src/zombie_sim/policies.py:568",
     "note": ""
   },
   {
@@ -276,7 +276,7 @@
     "label": "scores candidate records",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/policies.py:578",
+    "evidence": "src/zombie_sim/policies.py:568",
     "note": "Candidates are transient generated decision inputs, not owned fields."
   },
   {
@@ -296,7 +296,7 @@
     "label": "codec (lazy/default or injected)",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/config.py:114",
+    "evidence": "src/zombie_sim/config.py:120",
     "note": "Default is lazily constructed; injected codec may be shared."
   },
   {
@@ -306,7 +306,7 @@
     "label": "default make_agent wrapper",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/config.py:114",
+    "evidence": "src/zombie_sim/config.py:120",
     "note": "Dependency is indirect through make_agent → DEFAULT_AGENT_FACTORY.create; field agent_factory is a callable, not necessarily an AgentFactory object."
   },
   {
@@ -316,7 +316,7 @@
     "label": "default ontology providers",
     "source_multiplicity": "1",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/config.py:114",
+    "evidence": "src/zombie_sim/config.py:120",
     "note": "Through baseline_graph/provenance function delegates; not a stored catalog instance."
   },
   {
@@ -736,7 +736,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -746,7 +746,7 @@
     "label": "workers",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -756,7 +756,7 @@
     "label": "configuration",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -766,7 +766,7 @@
     "label": "metrics",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -776,7 +776,7 @@
     "label": "comparisons",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -786,7 +786,7 @@
     "label": "timelines",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -796,7 +796,7 @@
     "label": "visualization",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Default-created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership."
   },
   {
@@ -806,7 +806,7 @@
     "label": "queries",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": ""
   },
   {
@@ -816,7 +816,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:593",
+    "evidence": "src/zombie_sim/application.py:613",
     "note": ""
   },
   {
@@ -826,7 +826,7 @@
     "label": "spawns process entry",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:593",
+    "evidence": "src/zombie_sim/application.py:613",
     "note": "Separate process through _run_worker; no RunWorker object is held by the parent supervisor."
   },
   {
@@ -836,7 +836,7 @@
     "label": "simulation",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/application.py:102",
+    "evidence": "src/zombie_sim/application.py:103",
     "note": "May be absent during initialization/failure; created/restored and closed by the worker. Simulation factory is injectable."
   },
   {
@@ -846,7 +846,7 @@
     "label": "script command via compatibility entry",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:102",
+    "evidence": "src/zombie_sim/application.py:103",
     "note": ""
   },
   {
@@ -856,7 +856,7 @@
     "label": "history_factory",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:501",
+    "evidence": "src/zombie_sim/application.py:521",
     "note": "Stores the factory/class, not one persistent History instance."
   },
   {
@@ -866,7 +866,7 @@
     "label": "history(run_id) creates read-only reader",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": "Returned reader is caller-owned; cached readers belong to HistoryQueryService."
   },
   {
@@ -876,7 +876,7 @@
     "label": "cohort survival through compatibility functions",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/application.py:906",
+    "evidence": "src/zombie_sim/application.py:926",
     "note": ""
   },
   {
@@ -886,7 +886,7 @@
     "label": "repository",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:697",
+    "evidence": "src/zombie_sim/application.py:717",
     "note": ""
   },
   {
@@ -896,7 +896,7 @@
     "label": "visualization",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/application.py:697",
+    "evidence": "src/zombie_sim/application.py:717",
     "note": ""
   },
   {
@@ -906,7 +906,7 @@
     "label": "_head_all_readers / cache",
     "source_multiplicity": "",
     "target_multiplicity": "*",
-    "evidence": "src/zombie_sim/application.py:697",
+    "evidence": "src/zombie_sim/application.py:717",
     "note": "Eight cached slots plus temporary readers for requests when all cached readers are busy; retired readers are closed."
   },
   {
@@ -916,7 +916,7 @@
     "label": "history",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/application.py:54",
+    "evidence": "src/zombie_sim/application.py:55",
     "note": "Lazily attached; HistoryQueryService closes its reader.history when retiring the containing reader."
   },
   {
@@ -936,7 +936,7 @@
     "label": "services; app lifecycle closes",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:188",
+    "evidence": "src/zombie_sim/server.py:231",
     "note": "Default-created or injected; built FastAPI app retains it and closes it on lifespan exit."
   },
   {
@@ -946,7 +946,7 @@
     "label": "creates during build / socket handling",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/server.py:188",
+    "evidence": "src/zombie_sim/server.py:231",
     "note": "Controllers are held by route closures in the built FastAPI app, not fields of WorkspaceHTTPApplication. LiveViewSession is per socket."
   },
   {
@@ -956,7 +956,7 @@
     "label": "creates during build / socket handling",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/server.py:188",
+    "evidence": "src/zombie_sim/server.py:231",
     "note": "Controllers are held by route closures in the built FastAPI app, not fields of WorkspaceHTTPApplication. LiveViewSession is per socket."
   },
   {
@@ -966,7 +966,7 @@
     "label": "creates during build / socket handling",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/server.py:188",
+    "evidence": "src/zombie_sim/server.py:231",
     "note": "Controllers are held by route closures in the built FastAPI app, not fields of WorkspaceHTTPApplication. LiveViewSession is per socket."
   },
   {
@@ -976,7 +976,7 @@
     "label": "creates during build / socket handling",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/server.py:188",
+    "evidence": "src/zombie_sim/server.py:231",
     "note": "Controllers are held by route closures in the built FastAPI app, not fields of WorkspaceHTTPApplication. LiveViewSession is per socket."
   },
   {
@@ -996,7 +996,7 @@
     "label": "configuration",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:45",
+    "evidence": "src/zombie_sim/server.py:49",
     "note": ""
   },
   {
@@ -1006,7 +1006,7 @@
     "label": "readers",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:45",
+    "evidence": "src/zombie_sim/server.py:49",
     "note": ""
   },
   {
@@ -1016,7 +1016,7 @@
     "label": "manager",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:85",
+    "evidence": "src/zombie_sim/server.py:125",
     "note": ""
   },
   {
@@ -1026,7 +1026,7 @@
     "label": "receipts",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:85",
+    "evidence": "src/zombie_sim/server.py:125",
     "note": "Default-created or injected."
   },
   {
@@ -1036,7 +1036,7 @@
     "label": "manager",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:121",
+    "evidence": "src/zombie_sim/server.py:164",
     "note": ""
   },
   {
@@ -1046,7 +1046,7 @@
     "label": "readers",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:121",
+    "evidence": "src/zombie_sim/server.py:164",
     "note": ""
   },
   {
@@ -1056,7 +1056,7 @@
     "label": "shutdown",
     "source_multiplicity": "",
     "target_multiplicity": "1",
-    "evidence": "src/zombie_sim/server.py:121",
+    "evidence": "src/zombie_sim/server.py:164",
     "note": ""
   },
   {
@@ -1066,7 +1066,7 @@
     "label": "app.state.shutdown on signal",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/server.py:431",
+    "evidence": "src/zombie_sim/server.py:493",
     "note": "Captures the built app in a nested class; accesses its shutdown coordinator."
   },
   {
@@ -1106,7 +1106,7 @@
     "label": "registry_factory in child",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/read_tasks.py:154",
+    "evidence": "src/zombie_sim/read_tasks.py:159",
     "note": "Factory is pickleable; registry instances live only in separate reader processes."
   },
   {
@@ -1116,7 +1116,7 @@
     "label": "read-only manager per child",
     "source_multiplicity": "",
     "target_multiplicity": "",
-    "evidence": "src/zombie_sim/read_tasks.py:154",
+    "evidence": "src/zombie_sim/read_tasks.py:159",
     "note": "Module-level _worker creates manager at read_tasks.py:128 and closes it in finally; parent pool holds process handles, not manager instances."
   },
   {
@@ -2555,7 +2555,7 @@
     "label": "one preparation interval",
     "source_multiplicity": "",
     "target_multiplicity": "0..1",
-    "evidence": "src/zombie_sim/application.py:102",
+    "evidence": "src/zombie_sim/application.py:103",
     "note": "Managed owner supplies FIFO guarded probe and phase callback."
   },
   {
@@ -2667,5 +2667,335 @@
     "target_multiplicity": "",
     "evidence": "src/zombie_sim/engine.py",
     "note": "The module-level policy-call boundary creates and disposes each transient geometry scope; no state/SDK argument changes."
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::InitializationPreparationService",
+    "target": "src/zombie_sim/config.py::ConfigurationService",
+    "kind": "aggregation",
+    "label": "configuration provider",
+    "source_multiplicity": "",
+    "target_multiplicity": "1",
+    "evidence": "src/zombie_sim/initialization.py:211",
+    "note": "Default-created or injected; unsupported custom initialization is rejected for prepared creation instead of bypassing its hooks.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::InitializationPreparationService",
+    "target": "src/zombie_sim/initialization.py::PreparationResult",
+    "kind": "dependency",
+    "label": "prepare returns immutable result",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:211",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparationResult",
+    "target": "src/zombie_sim/initialization.py::PlacementDiagnostics",
+    "kind": "dependency",
+    "label": "constructs detached diagnostics record",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:161",
+    "note": "Serialized value ownership; no retained mutable PlacementDiagnostics instance is asserted.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparationResult",
+    "target": "src/zombie_sim/initialization.py::InitializationStateCodec",
+    "kind": "dependency",
+    "label": "encode / decode ordered initial state",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:161",
+    "note": "State mapping order is preserved in checksum-bound entry arrays; canonical envelope sorting cannot change startup queue order.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparedInitialization",
+    "target": "src/zombie_sim/initialization.py::PreparationResult",
+    "kind": "dependency",
+    "label": "verifies and decodes retained world",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:240",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparedInitialization",
+    "target": "src/zombie_sim/initialization.py::InitializationProvider",
+    "kind": "realization",
+    "label": "verified initializer contract",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:240",
+    "note": "Structural initialize(config) contract; returned state is detached and has no simulation run identity.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/config.py::ConfigurationService",
+    "target": "src/zombie_sim/initialization.py::InitializationProvider",
+    "kind": "realization",
+    "label": "direct initializer contract",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/config.py:120",
+    "note": "Existing direct initialization remains the default path.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/config.py::ConfigurationService",
+    "target": "src/zombie_sim/initialization.py::PlacementDiagnostics",
+    "kind": "dependency",
+    "label": "structured placement exhaustion",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/config.py:120",
+    "note": "Counters and outcome describe actual bounded work without claiming infeasibility or changing sampler behavior.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparedInitializationRepository",
+    "target": "src/zombie_sim/initialization.py::PreparedInitializationPort",
+    "kind": "realization",
+    "label": "workspace preparation storage contract",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:336",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparedInitializationRepository",
+    "target": "src/zombie_sim/initialization.py::PreparedInitialization",
+    "kind": "dependency",
+    "label": "publish / load verified immutable input",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:336",
+    "note": "Cache owns files and bounded metadata, not live simulation instances. Attached run inputs are independent of cache eviction.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/initialization.py::PreparedInitializationRepository",
+    "target": "src/zombie_sim/initialization.py::PreparationResult",
+    "kind": "dependency",
+    "label": "publishes isolated reader result",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/initialization.py:336",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/read_tasks.py::ReadOperationRegistry",
+    "target": "src/zombie_sim/initialization.py::InitializationPreparationService",
+    "kind": "dependency",
+    "label": "prepare in private reader process",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/read_tasks.py:17",
+    "note": "Preparation creates no simulation writer lease or run identity.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunManager",
+    "target": "src/zombie_sim/initialization.py::PreparedInitializationPort",
+    "kind": "aggregation",
+    "label": "preparations; lazy/default or injected",
+    "source_multiplicity": "",
+    "target_multiplicity": "0..1",
+    "evidence": "src/zombie_sim/application.py:926",
+    "note": "Manager closes its preparation collaborator; injection does not assert exclusive object identity.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunManager",
+    "target": "src/zombie_sim/initialization.py::PreparedInitializationRepository",
+    "kind": "dependency",
+    "label": "default repository factory",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/application.py:926",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/services/workspace.py::WorkspaceServices",
+    "target": "src/zombie_sim/initialization.py::PreparedInitializationPort",
+    "kind": "dependency",
+    "label": "passes injected preparation storage to manager",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/services/workspace.py:11",
+    "note": "The manager owns preparation cleanup; WorkspaceServices does not create a second retained-input repository.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunManager",
+    "target": "src/zombie_sim/initialization.py::PreparedInitialization",
+    "kind": "dependency",
+    "label": "verify / attach before admission; retry same input",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/application.py:926",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunWorker",
+    "target": "src/zombie_sim/initialization.py::PreparedInitialization",
+    "kind": "dependency",
+    "label": "read attached new-run input",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/application.py:103",
+    "note": "Historical runtime restore takes its existing path; new initialization does not rerun placement.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/engine.py::Simulation",
+    "target": "src/zombie_sim/initialization.py::InitializationProvider",
+    "kind": "dependency",
+    "label": "optional constructor initializer",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/engine.py:181",
+    "note": "Used to obtain a run-neutral detached state before assigning a fresh run ID. Not retained as mutable runtime state.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/server.py::ConfigurationHTTPController",
+    "target": "src/zombie_sim/initialization.py::PreparedInitializationPort",
+    "kind": "aggregation",
+    "label": "preparations",
+    "source_multiplicity": "",
+    "target_multiplicity": "0..1",
+    "evidence": "src/zombie_sim/server.py:49",
+    "note": "HTTP composition injects the workspace manager's repository; compatibility controllers may omit it.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/server.py::ConfigurationHTTPController",
+    "target": "src/zombie_sim/initialization.py::InitializationPreparationService",
+    "kind": "dependency",
+    "label": "verify provider support before preparation",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/server.py:49",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "gui/src/core/ConfigurationEditor.ts::ConfigurationEditor",
+    "target": "gui/src/core/InitializationSession.ts::InitializationSession",
+    "kind": "composition",
+    "label": "initialization",
+    "source_multiplicity": "",
+    "target_multiplicity": "1",
+    "evidence": "gui/src/core/ConfigurationEditor.ts:14",
+    "note": "Editor owns preparation generations and clears them on draft replacement/disposal. Admitted launch reconciliation has a separate lifecycle.",
+    "issue": "I32"
+  },
+  {
+    "source": "gui/src/core/InitializationSession.ts::InitializationSession",
+    "target": "gui/src/core/InitializationSession.ts::PreparedInitializationResult",
+    "kind": "composition",
+    "label": "configuration-bound ready results",
+    "source_multiplicity": "",
+    "target_multiplicity": "*",
+    "evidence": "gui/src/core/InitializationSession.ts:11",
+    "note": "Private Map stores successful records for the selected draft/seed set; invalidation clears them.",
+    "issue": "I32"
+  },
+  {
+    "source": "gui/src/core/InitializationSession.ts::InitializationSession",
+    "target": "gui/src/core/InitializationSession.ts::PreparationRequest",
+    "kind": "dependency",
+    "label": "begin returns request generation and signal",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "gui/src/core/InitializationSession.ts:11",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "gui/src/core/ConfigurationEditor.ts::ConfigurationEditor",
+    "target": "gui/src/core/ConfigurationEditor.ts::PreparedLaunchBatch",
+    "kind": "composition",
+    "label": "pending launch batch",
+    "source_multiplicity": "",
+    "target_multiplicity": "0..1",
+    "evidence": "gui/src/core/ConfigurationEditor.ts:14",
+    "note": "Retains original command IDs, created identities, admission progress and preparation pin through uncertain responses.",
+    "issue": "I32"
+  },
+  {
+    "source": "gui/src/core/ConfigurationEditor.ts::PreparedLaunchBatch",
+    "target": "gui/src/core/ConfigurationEditor.ts::LaunchAdmission",
+    "kind": "composition",
+    "label": "items",
+    "source_multiplicity": "",
+    "target_multiplicity": "1..8",
+    "evidence": "gui/src/core/ConfigurationEditor.ts:12",
+    "note": "All selected seeds are prepared before any admission request; each item retains a stable create request.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/diagnostics.py::FailureDiagnostics",
+    "target": "src/zombie_sim/diagnostics.py::_DiagnosticBudget",
+    "kind": "dependency",
+    "label": "bounded copy of optional exception fields",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/diagnostics.py:61",
+    "note": "A fresh traversal budget is used per field; unsupported, recursive, nonfinite or oversized optional metadata is omitted without replacing the original failure.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/application.py::RunWorker",
+    "target": "src/zombie_sim/diagnostics.py::FailureDiagnostics",
+    "kind": "dependency",
+    "label": "retain safe root startup diagnostics",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/application.py:103",
+    "note": "Optional metadata cannot prevent pending start receipts from being rejected or safe worker cleanup from running.",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/server.py::WorkspaceHTTPApplication",
+    "target": "src/zombie_sim/diagnostics.py::FailureDiagnostics",
+    "kind": "dependency",
+    "label": "bounded HTTP exception response",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/server.py:231",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/cli.py::SimulationCLI",
+    "target": "src/zombie_sim/diagnostics.py::FailureDiagnostics",
+    "kind": "dependency",
+    "label": "bounded command-line exception diagnostics",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/cli.py:257",
+    "note": "",
+    "issue": "I32"
+  },
+  {
+    "source": "src/zombie_sim/read_tasks.py::ReadPool",
+    "target": "src/zombie_sim/diagnostics.py::FailureDiagnostics",
+    "kind": "dependency",
+    "label": "owned worker transports safe failure metadata",
+    "source_multiplicity": "",
+    "target_multiplicity": "",
+    "evidence": "src/zombie_sim/read_tasks.py:159",
+    "note": "Dependency is through the module-level _worker process entrypoint; ReadPool owns that worker's lifecycle and reconstructs its returned exception.",
+    "issue": "I32"
   }
 ]

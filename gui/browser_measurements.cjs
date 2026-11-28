@@ -29,7 +29,7 @@ async function keyboardWorkflow(page,m,log){
    await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
    await page.waitForFunction(()=>document.querySelector('[data-testid="config-preset"]')?.value==='baseline');
   }else if(action==='validate'){
-   await activate(page,'config-validate');await page.getByRole('dialog').getByRole('status').filter({hasText:'Valid configuration'}).waitFor();
+   await activate(page,'config-validate');await page.getByRole('dialog').getByTestId('config-result').filter({hasText:'Ready to launch'}).waitFor();
   }else if(action==='preview'){
    await activate(page,'config-preview');await page.getByRole('dialog').locator('canvas').waitFor();
    await page.waitForFunction(()=>!document.querySelector('[data-testid="config-preview"]')?.disabled);

@@ -1,0 +1,30 @@
+digraph architecture {
+rankdir=TB;
+graph [bgcolor="transparent", pad="0.3", nodesep="0.35", ranksep="0.6", fontname="DejaVu Sans", fontsize=17];
+node [shape=box, style="rounded,filled", color="#a4b4c8", fontname="DejaVu Sans", fontsize=12, margin="0.16,0.12"];
+edge [color="#64748b", fontcolor="#475569", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+editor [label="ConfigurationEditor + InitializationSession\ncurrent draft · seed set · request generation", fillcolor="#e8f2fc", URL="code-index.html#gui-src-core-initializationsession-ts", target="_top", tooltip="gui/src/core/InitializationSession.ts"];
+http [label="Configuration HTTP routes\nprepare / preview / pin / release", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-server-py", target="_top", tooltip="src/zombie_sim/server.py"];
+cancel [label="HTTPReadController → ReadPool\nbounded isolated preparation\ndisconnect cancels owned reader", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-read-tasks-py", target="_top", tooltip="src/zombie_sim/read_tasks.py"];
+prepare [label="InitializationPreparationService\nresolve · initialize · collect diagnostics", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-initialization-py", target="_top", tooltip="src/zombie_sim/initialization.py"];
+configuration [label="ConfigurationService\nconnectivity · roles · placement · invariants", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-config-py", target="_top", tooltip="src/zombie_sim/config.py"];
+result [label="PreparationResult + PlacementDiagnostics\nverified run-neutral world + diagnostics", fillcolor="#fff0d8", URL="code-index.html#src-zombie-sim-initialization-py", target="_top", tooltip="src/zombie_sim/initialization.py"];
+repository [label="PreparedInitializationRepository\nworkspace-bound immutable artifacts\nchecksum · configuration · seed · versions", fillcolor="#e5f5eb", URL="code-index.html#src-zombie-sim-initialization-py", target="_top", tooltip="src/zombie_sim/initialization.py"];
+admission [label="RunManager.create\nverify before run reservation\nattach durable input · retain command identity", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
+worker [label="RunWorker\nPreparedInitialization collaborator\nno second placement sample", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-application-py", target="_top", tooltip="src/zombie_sim/application.py"];
+simulation [label="Simulation\nfresh run ID · private runtime\nordinary initial-history publication", fillcolor="#e8f2fc", URL="code-index.html#src-zombie-sim-engine-py", target="_top", tooltip="src/zombie_sim/engine.py"];
+failure [label="Inline preparation failure\nkeep draft · no simulation run\nno implicit approximation", fillcolor="#fceef0"];
+editor -> http [label="Validate / Preview / Launch preflight", style="solid"];
+http -> cancel [label="cancellable read", style="solid"];
+cancel -> prepare [label="private read worker", style="solid"];
+prepare -> configuration [label="same initialization rules", style="solid"];
+prepare -> result [label="prepared state / diagnostics", style="solid"];
+result -> repository [label="publish verified success", style="solid"];
+prepare -> failure [label="budget / geometry failure", style="solid"];
+failure -> editor [label="no admission", style="solid"];
+repository -> editor [label="opaque artifact identifier", style="solid"];
+editor -> admission [label="pin all seeds · stable create request", style="solid"];
+repository -> admission [label="validate / attach", style="solid"];
+admission -> worker [label="one admitted identity", style="solid"];
+worker -> simulation [label="consume attached initial state", style="solid"];
+}

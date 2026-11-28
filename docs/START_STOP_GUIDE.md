@@ -242,10 +242,14 @@ Then open [http://127.0.0.1:8767](http://127.0.0.1:8767).
    **Automatic** considers CPU affinity, quotas and available memory. A manual
    worker limit is also available. More workers do not guarantee faster execution;
    serial coordination and checkpoints still limit scaling.
-4. Select **Validate**, then **Preview placement**. The preview is separate from
-   the live run and does not consume its decision randomness.
-5. Select **Launch run**. This creates **and starts** the simulation. Wait for
-   initialization and the start acknowledgement before issuing another control.
+4. Select **Validate** and wait for **Ready to launch**. Configuration,
+   connectivity and placement are checked before any simulation is created.
+   **Preview placement** optionally displays the prepared initial state without
+   consuming live decision randomness.
+5. Select **Launch run**. It prepares the configuration if needed, reuses the
+   verified initial state, then creates **and starts** the simulation. Wait for
+   the start acknowledgement before issuing another control. Every selected
+   replicate seed is prepared before the first run in a batch is submitted.
 6. Select the run in the sidebar. Its execution status, time and revision identify
    the simulation you are controlling. **Run pace** changes wall-clock pacing;
    **Fastest** removes intentional pacing delays.
@@ -256,9 +260,18 @@ open **Advanced configuration · JSON**, use **Import configuration**, and selec
 `configs/small.toml` before validation and launch. Import the same configuration
 and seed when comparing GUI and CLI behavior.
 
-Initialization of a dense scenario and large checkpoints can take substantial
-time. A pending command or slow initial display is not an instruction to create
-a duplicate run. Follow its status and any displayed error.
+Preparation of a dense scenario and large checkpoints can take substantial
+time. **Cancel preparation**, or closing the configuration dialog before
+admission, cancels the preparation and creates no simulation. A placement-budget
+failure stays in the editor with the draft intact; it does not prove the world is
+infeasible. Counts and distances are never reduced automatically, and Exact never
+silently becomes an approximate sampler. See [placement readiness and
+recovery](GUI.md#placement-readiness-and-recovery).
+
+A pending launch or slow initial display is not an instruction to create a
+duplicate run. If its response is lost, use **Check original launch** to reconcile
+the retained command. After admission, viewing and closing the GUI do not own the
+simulation's lifetime: use the execution controls below to stop it.
 
 ## Pause, save, continue or terminate a GUI run
 
@@ -697,7 +710,10 @@ commands such as `pkill python`.
 | Address already in use | Inspect the listener on the selected port. Reuse the intended existing service, or stop it correctly; choose a different port and directory for a separate workspace. |
 | Browser connection refused | Confirm the service terminal is still running and the browser uses its actual host and port. |
 | Existing runs are missing | Check the absolute `--experiments-dir`; a different directory is a different workspace. |
-| Run stays initializing | Check service errors and placement settings. Dense exact sampling can be slow; do not launch duplicates to retry a pending creation. |
+| Preparing placement takes time | Use **Cancel preparation** to stop work before admission. Review dimensions, counts and attempt budgets; exact sampling can be impractical even for a feasible world. |
+| Placement budget exhausted | Your GUI draft is retained and no run is created. Revise the requested scenario/budget or deliberately choose the approximate sampler, then Validate again. The same seed and unchanged request repeat the same result. |
+| Launch result is unknown | Use **Check original launch**. The original command ID reconciles an admitted run; do not create a duplicate to recover a lost response. |
+| Run stays initializing | Preparation has finished for a GUI-created run; inspect service errors and runtime setup. Direct API/CLI creation may still be initializing placement. Follow the original command rather than launching duplicates. |
 | Pause/terminate stays pending | Read the phase notice: a model call, atomic publication or existing checkpoint may need to finish. Check the original command receipt; browser disconnection does not cancel it. |
 | Run is paused but processes remain | This is expected. Use **Stop & save** or **Terminate without a new checkpoint** to release the worker. |
 | Stale control generation | Refresh controls, especially after another tab/client acted. Retry uncertain requests with their original ID/body. |

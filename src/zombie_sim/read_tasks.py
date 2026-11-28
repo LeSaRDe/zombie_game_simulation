@@ -27,7 +27,7 @@ class ReadOperationRegistry:
         self._exports = None
         for name in ('snapshot', 'comparison', 'timeline', 'cohort_view'):
             self.register(name, getattr(manager, name))
-        for name in ('preview', 'prepare_export', 'render_export', 'events', 'metrics', 'observation', 'legacy_export'):
+        for name in ('preview', 'prepare', 'prepare_export', 'render_export', 'events', 'metrics', 'observation', 'legacy_export'):
             self.register(name, getattr(self, '_' + name))
 
     def register(self, name, handler, *, replace=False):
@@ -49,6 +49,10 @@ class ReadOperationRegistry:
         return {'resolved': resolved,
                 'view': self.manager.visualization.view_bundle(self.manager.configuration.initialize(resolved), mode='preview'),
                 'artifact_id': uuid.uuid4().hex}
+
+    def _prepare(self, config):
+        from .initialization import InitializationPreparationService
+        return InitializationPreparationService(self.manager.configuration).prepare(config).to_record()
 
     @property
     def exports(self):
@@ -136,12 +140,13 @@ def _worker(root, channel, registry_factory=ReadOperationRegistry):
                 value = (True, registry.execute(operation, args, kwargs))
             except Exception as error:
                 from .application import RunInitializing,ViewCancelled
-                from .config import ConfigError
+                from .config import ConfigError,PlacementError
+                from .diagnostics import FailureDiagnostics
                 kind=next((name for cls,name in ((RunInitializing,'initializing'),(ViewCancelled,'cancelled'),
-                    (ConfigError,'config'),(ValueError,'value'),(KeyError,'missing')) if isinstance(error,cls)),'internal')
+                    (PlacementError,'placement'),(ConfigError,'config'),(ValueError,'value'),(KeyError,'missing')) if isinstance(error,cls)),'internal')
                 value = (False, {'kind':kind,'type':type(error).__name__,'message':str(error),
                                   'key':str(error.args[0]) if error.args else '',
-                                  'code':getattr(error,'code',None),'path':getattr(error,'path',None)})
+                                  **FailureDiagnostics.capture(error).to_record()})
             with open(destination, 'wb') as stream:
                 pickle.dump(value, stream, protocol=pickle.HIGHEST_PROTOCOL)
             channel.send(True)
@@ -210,12 +215,14 @@ class ReadPool:
             with destination.open('rb') as stream: success, value = pickle.load(stream)
             if not success:
                 from .application import RunInitializing
-                from .config import ConfigError
+                from .config import ConfigError,PlacementError
                 types={'initializing':RunInitializing,'cancelled':ViewCancelled,'config':ConfigError,
-                       'value':ValueError,'missing':KeyError,'internal':RuntimeError}
+                       'placement':PlacementError,'value':ValueError,'missing':KeyError,'internal':RuntimeError}
                 error=types[value['kind']](value['key'] if value['kind']=='missing' else value['message'])
                 if value.get('code') is not None:error.code=value['code']
                 if value.get('path') is not None:error.path=value['path']
+                if value.get('details') is not None:error.details=value['details']
+                if value.get('recoverable') is not None:error.recoverable=value['recoverable']
                 raise error
             return value
         except (EOFError, BrokenPipeError):

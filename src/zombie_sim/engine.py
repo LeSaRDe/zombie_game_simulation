@@ -181,7 +181,7 @@ def _observe_policy_chunk(task):
 class Simulation:
     """One authoritative coordinator; workers never own mutable world state."""
 
-    def __init__(self, config=None, *, history_path=None, backend=None, workers=None, decision_mode=None,run_id=None,service_factory=None,persistence_factory=None,rule_set=None,_restored=None):
+    def __init__(self, config=None, *, history_path=None, backend=None, workers=None, decision_mode=None,run_id=None,service_factory=None,persistence_factory=None,rule_set=None,initializer=None,_restored=None):
         from .core import SimulationServiceFactory
         from .core.migration import validate_simulation_subclass
         validate_simulation_subclass(type(self), Simulation)
@@ -190,6 +190,8 @@ class Simulation:
         self._runtime_rules = rule_set or GameRuleSet()
         self._runtime_service_factory = service_factory or SimulationServiceFactory()
         if _restored is not None:
+            if initializer is not None:
+                raise ValueError("Restoration cannot replace its recorded initial state with a prepared initialization")
             self._initialize_restored(_restored, history_path, backend, workers)
             return
         from .execution.rule_bindings import rule_manifest
@@ -197,7 +199,7 @@ class Simulation:
         if bindings is not None:
             self.rule_bindings = bindings
         self.config = resolve_config(config or {"preset": "small"})
-        self.state = initialize_world(self.config)
+        self.state = initialize_world(self.config) if initializer is None else initializer.initialize(self.config)
         self.state["run_id"]=run_id or uuid.uuid4().hex
         self.time = clock(self.state.get("time", 0))
         self.revision = 0
@@ -270,6 +272,10 @@ class Simulation:
         self.occurrences, self.intents = self.world_view['occurrences'], self.world_view['intents']
         self.history_path = str(path)
         self._dirty.clear()
+        if initializer is not None and getattr(initializer, "audit", None) is not None:
+            # Preparation is audit metadata, not a change to the sampled world
+            # or the simulation's keyed random streams.
+            self.history.set_metadata("initialization_preparation", initializer.audit)
         from .runtime import initialize_history
         initialize_history(self)
         from .history_sequence import attach_histories

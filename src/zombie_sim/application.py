@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import copy
 from collections import OrderedDict
+from collections.abc import Mapping
 from contextlib import contextmanager
 import hashlib
 import json
@@ -128,6 +129,7 @@ class RunWorker:
         self._published_execution_phase = None
         self._phase_publication_failures = 0
         self._latest_phase_publication_error = None
+        self._failure_response = None
         self._closed = False
 
     def run(self):
@@ -184,8 +186,21 @@ class RunWorker:
                 self.control["status"] = "paused"
             else:
                 execution = self.config.get("execution", {})
+                initialization = {}
+                prepared_path = self.directory / "prepared-initialization.json"
+                creation = self.journal.creation_command(self.run_id) if hasattr(self.journal, "creation_command") else None
+                expected_preparation = json.loads(creation["request"]).get("prepared_artifact_id") if creation else None
+                if expected_preparation is not None or prepared_path.exists():
+                    from .engine import Simulation
+                    from .initialization import PreparedInitialization, PreparationError
+                    if self.simulation_factory is not Simulation:
+                        raise ValueError("Prepared initialization requires the standard managed simulation factory; custom factories must explicitly support preparation")
+                    prepared = PreparedInitialization.read(prepared_path, root=self.root, config=self.config)
+                    if prepared.artifact_id != expected_preparation:
+                        raise PreparationError("Attached initialization differs from the admitted command")
+                    initialization["initializer"] = prepared
                 self.simulation = self.simulation_factory(self.config, history_path=str(self.directory / "run.sqlite"),
-                                        backend=self.config.get("storage", {}).get("backend", "memory"), workers=execution.get("workers", 1), run_id=self.run_id)
+                                        backend=self.config.get("storage", {}).get("backend", "memory"), workers=execution.get("workers", 1), run_id=self.run_id, **initialization)
 
 
             self.simulation._runtime_phase_changed = self.publish_phase
@@ -328,6 +343,9 @@ class RunWorker:
                     time.sleep(0.025)
             self.publish(save=self.control["status"] != "terminated")
         except BaseException as error:
+            from .diagnostics import FailureDiagnostics
+            self._failure_response = {"error": f"{type(error).__name__}: {error}",
+                                      **FailureDiagnostics.capture(error).to_record()}
             with self.journal:
                 self.journal.update_run(self.run_id, status='failed', error=f'{type(error).__name__}: {error}')
             (self.directory / "failure.log").write_text(traceback.format_exc())
@@ -467,6 +485,8 @@ class RunWorker:
                     response = {"command_id": pending["id"], "run_id": self.run_id, "status": "rejected",
                                 "error": "The run worker stopped before this command could be applied.",
                                 "time": str(self.simulation.time) if self.simulation else "0", "revision": str(self.simulation.revision) if self.simulation else "0"}
+                    if getattr(self, "_failure_response", None) is not None:
+                        response.update(self._failure_response)
                     self.journal.update_command(pending['id'], status='rejected', response=response)
 
         def release_lease():
@@ -906,7 +926,7 @@ class HistoryQueryService:
 class RunManager:
     def __init__(self, root="experiments", *, read_only=False, repository=None,
                  workers=None, configuration=None, metrics=None, comparison=None,
-                 timeline=None, visualization=None):
+                 timeline=None, visualization=None, preparations=None):
         from .config import ConfigurationService
         from .metrics import MetricsService
         from .comparison import ComparisonService
@@ -929,6 +949,17 @@ class RunManager:
         # Historical diagnostics expose the same cache objects, never copies.
         self._head_readers = self.queries._head_readers
         self._snapshot_build_locks = self.queries._snapshot_build_locks
+        self._preparations = preparations
+
+    @property
+    def preparations(self):
+        """Own bounded preview inputs only when writable preparation is used."""
+        self._require_writable()
+        with self.lock:
+            if self._preparations is None:
+                from .initialization import PreparedInitializationRepository
+                self._preparations = PreparedInitializationRepository(self.root)
+            return self._preparations
 
 
     def list_runs(self):
@@ -961,18 +992,27 @@ class RunManager:
     def launch_worker(self, run_id):
         return self.workers.launch(run_id)
 
-    def create(self, config, command_id=None, *, start=False, parent=None):
+    def create(self, config, command_id=None, *, start=False, parent=None, prepared_artifact_id=None):
         self._require_writable()
         resolved = self.configuration.resolve(config)
         if hasattr(resolved, "to_dict"):
             resolved = resolved.to_dict()
         command_id = command_id or str(uuid.uuid4())
+        request = {"config": config, "start": start}
+        if prepared_artifact_id is not None:
+            request["prepared_artifact_id"] = prepared_artifact_id
+            if resolved.get("role_assignment_order") == "legacy_insertion_v1":
+                # Canonical command JSON sorts mapping keys. Persist the
+                # effective legacy order so retries and shutdown recovery use
+                # the exact role assignment that preparation certified.
+                request["config"] = copy.deepcopy(dict(config) if isinstance(config, Mapping) else resolved)
+                request["config"]["legacy_role_order"] = copy.deepcopy(resolved["legacy_role_order"])
         with self.lock:
             existing = self.catalog.command(command_id)
             if existing:
                 if existing["operation"] != "create":
                     raise ValueError("Command ID already belongs to a different operation")
-                _check_command_request(existing,{"config":config,"start":start})
+                _check_command_request(existing,request)
                 response = json.loads(existing["response"])
                 saved_request = json.loads(existing["request"])
                 row = self._row(response["run_id"])
@@ -981,26 +1021,73 @@ class RunManager:
                     directory.mkdir(parents=True, exist_ok=True)
                     for name in ("checkpoints", "exports", "views", "artifacts"):
                         (directory / name).mkdir(exist_ok=True)
-                    _atomic_json(directory / "manifest.json", {"run_id": row["id"], "config": json.loads(row["config"]), "parent": json.loads(row["parent"]) if row["parent"] else None})
-                    self.launch_worker(row["id"])
+                    manifest = {"run_id": row["id"], "config": json.loads(row["config"]), "parent": json.loads(row["parent"]) if row["parent"] else None}
+                    if saved_request.get("prepared_artifact_id") is not None:
+                        from .initialization import PreparedInitialization
+                        attached = PreparedInitialization.read(directory / "prepared-initialization.json", root=self.root, config=json.loads(row["config"]))
+                        if attached.artifact_id != saved_request["prepared_artifact_id"]:
+                            raise ValueError("Attached initialization differs from the admitted command")
+                        manifest["initialization_preparation"] = attached.audit
+                    _atomic_json(directory / "manifest.json", manifest)
+                    if not saved_request.get("start", start):
+                        self.launch_worker(row["id"])
                 if saved_request.get("start", start):
                     self.command(row["id"], "start", {"command_id": command_id + ":start"}, wait=False)
                 return response
             run_id = uuid.uuid4().hex
             directory = self.root / "runs" / run_id
+            prepared = None
+            if prepared_artifact_id is not None:
+                from .initialization import InitializationPreparationService
+                InitializationPreparationService(self.configuration).assert_supported()
+                if type(self.workers) is not WorkerSupervisor:
+                    raise ValueError("Prepared initialization requires the standard managed worker provider")
+                prepared = self.preparations.load(prepared_artifact_id, resolved)
+                # A durable attached input must precede the catalog reservation:
+                # a retried admitted command must survive preview expiry.
+                directory.mkdir(parents=True, exist_ok=False)
+                try:
+                    prepared.write(directory / "prepared-initialization.json")
+                    from .persistence.checkpoint import sync_directory
+                    # Publishing a durable file also requires persisting its
+                    # newly created parent entries before acknowledging admission.
+                    sync_directory(directory.parent)
+                    sync_directory(self.root)
+                except BaseException as error:
+                    try:
+                        (directory / "prepared-initialization.json").unlink(missing_ok=True)
+                        if not any(directory.iterdir()):
+                            directory.rmdir()
+                    except OSError as cleanup_error:
+                        error.add_note(f"Unadmitted preparation cleanup failed: {cleanup_error}")
+                    raise
             response = {"command_id": command_id, "run_id": run_id, "status": "applied", "generation": 0}
-            # Reserve identity before filesystem/process work. Retry reconciles
-            # the same row rather than creating another experiment identity.
-            with self.catalog:
-                self.catalog.insert_run(run_id, str(directory), resolved, 'initializing', parent=(parent if parent else None))
-                self.catalog.insert_command(command_id, run_id, 'create', {'config': config, 'start': start}, 'applied', response)
+            # Reserve identity before worker work. Prepared input is already
+            # durable, so retry never depends on a temporary preview cache.
+            try:
+                with self.catalog:
+                    self.catalog.insert_run(run_id, str(directory), resolved, 'initializing', parent=(parent if parent else None))
+                    self.catalog.insert_command(command_id, run_id, 'create', request, 'applied', response)
+            except BaseException:
+                # Delete only an input whose admission is confirmed rolled back.
+                # An uncertain commit retains evidence for reconciliation.
+                if prepared is not None and self.catalog.run(run_id) is None:
+                    (directory / "prepared-initialization.json").unlink(missing_ok=True)
+                    directory.rmdir()
+                raise
             directory.mkdir(parents=True, exist_ok=True)
             for name in ("checkpoints", "exports", "views", "artifacts"):
                 (directory / name).mkdir(exist_ok=True)
-            _atomic_json(directory / "manifest.json", {"run_id": run_id, "config": resolved, "parent": parent, "created": time.time()})
-            self.launch_worker(run_id)
+            manifest = {"run_id": run_id, "config": resolved, "parent": parent, "created": time.time()}
+            if prepared is not None:
+                manifest["initialization_preparation"] = prepared.audit
+            _atomic_json(directory / "manifest.json", manifest)
             if start:
+                # Queue start before spawning; even immediate initialization
+                # failure can then reject that receipt with its actual cause.
                 self.command(run_id, "start", {"command_id": command_id + ":start"}, wait=False)
+            else:
+                self.launch_worker(run_id)
             return response
 
 
@@ -1455,4 +1542,6 @@ class RunManager:
         self.workers.close(lambda run_id: self.command(run_id, "stop", wait=True))
         self.queries.close()
         self.metrics.close()
+        if self._preparations is not None:
+            self._preparations.close()
         self.repository.close()

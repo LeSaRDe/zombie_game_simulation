@@ -26,7 +26,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="713.25,-898.75 713.25,-940.75 866.25,-940.75 866.25,-898.75 713.25,-898.75"/>
 <text xml:space="preserve" text-anchor="start" x="719.25" y="-926.25" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="725.62" y="-915.3" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">HistoryQueryService</text>
-<text xml:space="preserve" text-anchor="start" x="747.75" y="-906.2" font-family="DejaVu Sans" font-size="9.00">application.py:697</text>
+<text xml:space="preserve" text-anchor="start" x="747.75" y="-906.2" font-family="DejaVu Sans" font-size="9.00">application.py:717</text>
 <polygon fill="none" stroke="#93a7bb" points="712.25,-897.75 712.25,-941.75 867.25,-941.75 867.25,-897.75 712.25,-897.75"/>
 </a>
 </g>
@@ -58,7 +58,7 @@
 <!-- c85c9628dafcdaf&#45;&gt;c97319f0a201637 -->
 <g id="edge28" class="edge">
 <title>c85c9628dafcdaf&#45;&gt;c97319f0a201637</title>
-<g id="a_edge28"><a xlink:title="visualization | src/zombie_sim/application.py:697">
+<g id="a_edge28"><a xlink:title="visualization | src/zombie_sim/application.py:717">
 <path fill="none" stroke="#536c85" d="M796.78,-887.78C803.46,-863.71 815.44,-830.57 835,-807 842.98,-797.38 851.89,-788.24 861.38,-779.6"/>
 <polygon fill="none" stroke="#536c85" points="796.81,-887.65 798.69,-893.1 794.38,-896.94 792.5,-891.48 796.81,-887.65"/>
 </a>
@@ -73,7 +73,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="1743.25,-898.75 1743.25,-940.75 1896.25,-940.75 1896.25,-898.75 1743.25,-898.75"/>
 <text xml:space="preserve" text-anchor="start" x="1749.25" y="-926.25" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="1781.12" y="-915.3" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">RunManager</text>
-<text xml:space="preserve" text-anchor="start" x="1777.75" y="-906.2" font-family="DejaVu Sans" font-size="9.00">application.py:906</text>
+<text xml:space="preserve" text-anchor="start" x="1777.75" y="-906.2" font-family="DejaVu Sans" font-size="9.00">application.py:926</text>
 <polygon fill="none" stroke="#93a7bb" points="1742.25,-897.75 1742.25,-941.75 1897.25,-941.75 1897.25,-897.75 1742.25,-897.75"/>
 </a>
 </g>
@@ -98,7 +98,7 @@
 <!-- c0852e3f5fc1899&#45;&gt;c6086c59442b701 -->
 <g id="edge25" class="edge">
 <title>c0852e3f5fc1899&#45;&gt;c6086c59442b701</title>
-<g id="a_edge25"><a xlink:title="comparisons | src/zombie_sim/application.py:906 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
+<g id="a_edge25"><a xlink:title="comparisons | src/zombie_sim/application.py:926 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
 <path fill="none" stroke="#536c85" d="M1845.97,-890.62C1882.15,-851.81 1948.04,-781.12 1993.54,-732.29"/>
 <polygon fill="none" stroke="#536c85" points="1846.31,-890.25 1845.38,-895.95 1839.76,-897.28 1840.7,-891.58 1846.31,-890.25"/>
 </a>
@@ -137,7 +137,7 @@
 <!-- c0852e3f5fc1899&#45;&gt;c7c6075afa67ceb -->
 <g id="edge24" class="edge">
 <title>c0852e3f5fc1899&#45;&gt;c7c6075afa67ceb</title>
-<g id="a_edge24"><a xlink:title="metrics | src/zombie_sim/application.py:906 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
+<g id="a_edge24"><a xlink:title="metrics | src/zombie_sim/application.py:926 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
 <path fill="none" stroke="#536c85" d="M1809.68,-887.72C1791.03,-824.05 1758.24,-676.26 1819,-577 1852.29,-522.62 1891.08,-542.81 1946.75,-511.75 1951.59,-509.05 1956.48,-506.29 1961.41,-503.49"/>
 <polygon fill="none" stroke="#536c85" points="1809.72,-887.85 1814.17,-891.52 1812.5,-897.04 1808.05,-893.37 1809.72,-887.85"/>
 </a>
@@ -164,7 +164,7 @@
 <!-- c0852e3f5fc1899&#45;&gt;c14d43ae04399cd -->
 <g id="edge26" class="edge">
 <title>c0852e3f5fc1899&#45;&gt;c14d43ae04399cd</title>
-<g id="a_edge26"><a xlink:title="timelines | src/zombie_sim/application.py:906 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
+<g id="a_edge26"><a xlink:title="timelines | src/zombie_sim/application.py:926 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
 <path fill="none" stroke="#536c85" d="M1847.14,-891.07C1864.3,-875.31 1887.66,-856.51 1911.75,-845.25 2043.63,-783.59 2094.47,-825.52 2232.75,-780 2276.36,-765.64 2322.76,-744.84 2361.33,-725.89"/>
 <polygon fill="none" stroke="#536c85" points="1847.36,-890.86 1846.06,-896.48 1840.38,-897.44 1841.68,-891.82 1847.36,-890.86"/>
 </a>
@@ -175,7 +175,7 @@
 <!-- c0852e3f5fc1899&#45;&gt;c97319f0a201637 -->
 <g id="edge27" class="edge">
 <title>c0852e3f5fc1899&#45;&gt;c97319f0a201637</title>
-<g id="a_edge27"><a xlink:title="visualization | src/zombie_sim/application.py:906 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
+<g id="a_edge27"><a xlink:title="visualization | src/zombie_sim/application.py:926 | Default&#45;created collaborator can also be injected; manager close closes repository/workers/metrics, but does not establish exclusive ownership.">
 <path fill="none" stroke="#536c85" d="M1792.42,-890.92C1775.29,-875.1 1751.93,-856.31 1727.75,-845.25 1532.35,-755.91 1455.94,-836.88 1248.75,-780 1243.78,-778.64 1238.79,-777.17 1233.78,-775.6"/>
 <polygon fill="none" stroke="#536c85" points="1792.21,-890.72 1797.9,-891.7 1799.18,-897.32 1793.5,-896.34 1792.21,-890.72"/>
 </a>
@@ -299,7 +299,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="1927.25,-898.75 1927.25,-940.75 2080.25,-940.75 2080.25,-898.75 1927.25,-898.75"/>
 <text xml:space="preserve" text-anchor="start" x="1933.25" y="-926.25" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="1974.88" y="-915.3" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">ReadPool</text>
-<text xml:space="preserve" text-anchor="start" x="1962.5" y="-906.2" font-family="DejaVu Sans" font-size="9.00">read_tasks.py:154</text>
+<text xml:space="preserve" text-anchor="start" x="1962.5" y="-906.2" font-family="DejaVu Sans" font-size="9.00">read_tasks.py:159</text>
 <polygon fill="none" stroke="#93a7bb" points="1926.25,-897.75 1926.25,-941.75 2081.25,-941.75 2081.25,-897.75 1926.25,-897.75"/>
 </a>
 </g>

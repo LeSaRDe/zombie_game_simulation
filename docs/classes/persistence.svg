@@ -92,7 +92,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="231.25,-677.75 231.25,-719.75 384.25,-719.75 384.25,-677.75 231.25,-677.75"/>
 <text xml:space="preserve" text-anchor="start" x="237.25" y="-705.25" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="267.62" y="-694.3" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">_HeadReader</text>
-<text xml:space="preserve" text-anchor="start" x="268.75" y="-685.2" font-family="DejaVu Sans" font-size="9.00">application.py:54</text>
+<text xml:space="preserve" text-anchor="start" x="268.75" y="-685.2" font-family="DejaVu Sans" font-size="9.00">application.py:55</text>
 <polygon fill="none" stroke="#93a7bb" points="230.25,-676.75 230.25,-720.75 385.25,-720.75 385.25,-676.75 230.25,-676.75"/>
 </a>
 </g>
@@ -128,7 +128,7 @@
 <!-- cae7bdd392868fc&#45;&gt;c14eb0e933c400b -->
 <g id="edge39" class="edge">
 <title>cae7bdd392868fc&#45;&gt;c14eb0e933c400b</title>
-<g id="a_edge39"><a xlink:title="history | src/zombie_sim/application.py:54 | Lazily attached; HistoryQueryService closes its reader.history when retiring the containing reader.">
+<g id="a_edge39"><a xlink:title="history | src/zombie_sim/application.py:55 | Lazily attached; HistoryQueryService closes its reader.history when retiring the containing reader.">
 <path fill="none" stroke="#536c85" d="M328.46,-668.37C346.46,-643.38 373.68,-606.89 399.75,-577 418.69,-555.29 439.5,-532.98 460.22,-511.59"/>
 <polygon fill="#536c85" stroke="#536c85" points="328.37,-668.48 328.18,-674.25 322.79,-676.29 322.98,-670.52 328.37,-668.48"/>
 </a>
@@ -588,7 +588,7 @@
 <text xml:space="preserve" text-anchor="start" x="2924.25" y="-1191.05" font-family="DejaVu Sans" font-size="11.00">+ run(run_id)</text>
 <text xml:space="preserve" text-anchor="start" x="2924.25" y="-1177.55" font-family="DejaVu Sans" font-size="11.00">+ run_by_directory(directory)</text>
 <text xml:space="preserve" text-anchor="start" x="2924.25" y="-1164.05" font-family="DejaVu Sans" font-size="11.00">+ run_rows()</text>
-<text xml:space="preserve" text-anchor="start" x="2960.25" y="-1150.55" font-family="DejaVu Sans" font-size="11.00">… 18 more operations</text>
+<text xml:space="preserve" text-anchor="start" x="2960.25" y="-1150.55" font-family="DejaVu Sans" font-size="11.00">… 19 more operations</text>
 <polygon fill="#93a7bb" stroke="#93a7bb" points="2917.25,-1314 2917.25,-1314 3126.25,-1314 3126.25,-1314 2917.25,-1314"/>
 <polygon fill="#93a7bb" stroke="#93a7bb" points="2917.25,-1261.5 2917.25,-1261.5 3126.25,-1261.5 3126.25,-1261.5 2917.25,-1261.5"/>
 <polygon fill="none" stroke="#93a7bb" points="2917.25,-1140.5 2917.25,-1357 3126.25,-1357 3126.25,-1140.5 2917.25,-1140.5"/>

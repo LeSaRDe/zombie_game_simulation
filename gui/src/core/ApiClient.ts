@@ -10,7 +10,7 @@ export class ApiClient {
     const text=await response.text();let data:RecordData;
     try{data=text?JSON.parse(text):{};}
     catch{throw Object.assign(Error(`The server returned ${response.status} without a valid JSON response. ${text.replace(/<[^>]*>/g,'').slice(0,160)}`),{status:response.status,code:'INVALID_RESPONSE'});}
-    if(!response.ok)throw Object.assign(Error(data.error||data.detail||`Request failed (${response.status})`),{status:response.status,code:data.code,issues:data.issues});
+    if(!response.ok)throw Object.assign(Error(data.error||data.detail||`Request failed (${response.status})`),{status:response.status,code:data.code,issues:data.issues,details:data.details});
     return data;
   }
 }

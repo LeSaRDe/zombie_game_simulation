@@ -69,25 +69,32 @@ To keep the service visible in a terminal instead, use the
 5. Keep **Default human utility policy** and **Default zombie utility policy**
    in the two decision-model selectors. Their identifiers and installed
    versions appear in the choices and the details below them.
-6. Click **Validate** and read the result. Then click **Preview placement**.
-   A map should replace the preview placeholder. This is a preview, not a
-   running experiment.
+6. Click **Validate** and wait for **Ready to launch**. It checks the actual
+   initial placement as well as configuration and connectivity. Then click
+   **Preview placement** to see that prepared state. No simulation is running yet.
 
 ![Small-world settings and explicit model selectors beside their placement preview.](images/user-guide/11-small-models.png)
 
-*A validated 20-agent example. A different seed can change the arrangement.*
+*A validated 20-agent example from the earlier editor layout. The current editor
+also shows preparation status and attempt budgets. A different seed can change
+the arrangement.*
 
 You can clear a numeric field completely before typing its replacement. If a
 field has an error, correct it before continuing; the editor keeps your input.
-Validation checks configuration rules. Preview additionally performs placement.
-Neither starts a live run or consumes its decision randomness.
+Validation prepares a legal initial state; Preview displays that same state.
+Neither starts a live run or consumes its decision randomness. If preparation
+exhausts its budget, the editor keeps your draft and explains the failure. It
+does not claim the world is impossible or silently use approximation. Use
+**Cancel preparation** or close the editor to stop preparation before admission.
 
 ### 3. Launch, let it advance, and pause
 
-Click **Launch run** once. The new run is selected and starts automatically.
-Wait for initialization and the start acknowledgement. **Initializing the
-world** means the engine is creating the world. **Loading recorded history**
-means the viewer is reading a record. Neither message calls for another launch.
+Click **Launch run** once. It prepares the configuration if needed, reuses its
+verified initial state and starts the new run automatically. Wait for the start
+acknowledgement. **Initializing the world** means the admitted engine is setting
+up the simulation; **Loading recorded history** means the viewer is reading a
+record. Neither message calls for another launch. If the launch response is lost,
+use **Check original launch** to recover its original command and run identity.
 
 When the world appears, watch the simulation time and revision change. Leave
 **Run pace** at **1×** for an easy first look. After a few simulated seconds,
@@ -154,8 +161,8 @@ map changes density; it does not shrink every game parameter.
 
 Custom layouts and ordinary explicit initial positions also resize with the
 world. If explicit positions become too close or otherwise invalid, validation
-identifies the conflict so you can correct the draft. Preview still checks whether
-generated placement succeeds. Saved/exported drafts keep the adjusted layout;
+identifies the conflict so you can correct the draft. Validate also checks whether
+generated placement succeeds; Preview displays its retained state. Saved/exported drafts keep the adjusted layout;
 loading them does not scale it a second time. Advanced JSON edits are used as
 written. Historical/runtime state imports require deliberate handling instead
 of automatic resizing; see [the detailed resizing guide](GUI.md#resize-a-world-and-its-layout).
@@ -619,7 +626,8 @@ with a **1,800-second simulation horizon**.
    machine. More workers can add overhead; they do not remove serial work.
 3. Validate, preview, and read any placement error. Do not reduce the population
    or relax constraints to make an error disappear.
-4. Launch once and wait for initialization. When readable, inspect the world
+4. Launch once; the verified placement is reused. Wait for the start
+   acknowledgement. When readable, inspect the world
    and then Statistics. For a short experiment, set a shorter horizon in a new
    configuration and record that it differs from the full baseline.
 5. Allow time and disk space for history and checkpoints. Stop & save or
@@ -682,7 +690,10 @@ while processes may still own them.
 | Loading configuration | Metadata request pending | Wait; use **Retry loading configuration** after a failure. |
 | Empty/invalid numeric field | An unfinished edit | Type a valid replacement and validate; the previous value is not silently reused. |
 | Unknown or empty advanced model ID | No available registered model or artifact was identified | Select a listed default/alternative, or correct the ID, artifact path and service dependencies; validate again. |
-| Initializing the world | Actual engine initialization | Check placement settings/logs and wait; do not launch duplicates. |
+| Preparing placement | Initialization checks before any run admission | Wait, cancel preparation or close the configuration dialog. A placement failure keeps your draft. |
+| Exact placement budget exhausted | No sample found within the requested budget | Review dimensions, counts and budgets, or deliberately choose approximation. The same unchanged seed/request repeats the outcome; failure is not proof of infeasibility. |
+| Initializing the world | Runtime setup for an admitted run | Check service errors and wait; do not launch duplicates. |
+| Launch outcome is uncertain | The response may have been lost after admission | Use **Check original launch** to reconcile its retained command ID. |
 | Loading recorded history | Viewer reading an existing record | Cancel loading or retry after failure; this does not stop execution. |
 | Statistics looks flat | Counts may not have changed, or zoom is fixed | Check exact source/table; reset the chart view before assuming a defect. |
 | Analysis is stale or failed | Independent panel request delayed/failed | Read its source label and use that panel's Retry button. |

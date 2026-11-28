@@ -97,6 +97,7 @@ class OntologyCatalog:
     def __init__(self, directory=None, *, project_root=None):
         self.directory = Path(ONTOLOGY_DIR if directory is None else directory)
         self.project_root = Path(ROOT if project_root is None else project_root)
+        self.loaded_source_hashes = OntologyCatalog.source_hashes(self)
         self.graph = _xml_catalog(self.directory)
         self.manifest = json.loads((self.directory / "manifest.json").read_text())
         self.roles = {}
@@ -128,6 +129,8 @@ class OntologyCatalog:
                 _xml_values = self.graph[_subject].get("type" if _predicate == "a" else _predicate, [])
                 if sorted(map(str, _values)) != sorted(map(str, _xml_values)):
                     raise RuntimeError(f"Catalog Turtle/RDF-XML disagreement at {_subject}.{_predicate}; review ontology provenance")
+        if OntologyCatalog.source_hashes(self) != self.loaded_source_hashes:
+            raise RuntimeError("Ontology or provenance sources changed while the catalog was loading; retry with stable sources")
 
     def source_hashes(self):
         paths = {name: self.directory / name for name in ("ontology.ttl", "ontology.owl", "catalog.ttl", "baseline.ttl", "shapes.ttl", "manifest.json")}

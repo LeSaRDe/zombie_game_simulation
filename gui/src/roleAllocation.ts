@@ -156,6 +156,21 @@ export function applyRoleEdits(base:Obj,next:Obj,pending:Record<string,string>,p
   if(!Object.keys(pending).length&&!populationChanges.size)return;
   const blocked=roleEditingBlock(base);if(blocked)fail('population',blocked);
   const groups=readRoleGroups(base,presets);
+  // Resolved legacy imports retain their historical shuffle order explicitly,
+  // even when JSON transport has sorted the role-map keys. Validate that record
+  // before editing; malformed imported metadata must not be silently repaired.
+  const effectiveBase=effectiveConfiguration(base);
+  const legacyOrder=effectiveBase.legacy_role_order;
+  if(legacyOrder!==undefined){
+    const mode=effectiveBase.role_assignment_order??(own(base,'fingerprint')?'legacy_insertion_v1':undefined);
+    if(mode!=='legacy_insertion_v1')fail('legacy_role_order','only valid with legacy_insertion_v1.');
+    if(!object(legacyOrder)||Object.keys(legacyOrder).sort().join()!=='human_roles,zombie_roles')fail('legacy_role_order','expected exactly human_roles and zombie_roles.');
+    const population=effectivePopulation(base,presets);
+    for(const key of Object.values(rolesKey)){
+      const names=legacyOrder[key],keys=Object.keys(population[key]);
+      if(!Array.isArray(names)||names.some(name=>typeof name!=='string')||new Set(names).size!==names.length||names.length!==keys.length||keys.some(name=>!names.includes(name)))fail(`legacy_role_order.${key}`,'expected each population role exactly once.');
+    }
+  }
   for(const kind of roleKinds){
     let changed=populationChanges.has(populationKey[kind]);
     for(const role of roleOrder[kind].slice(1)){
@@ -170,9 +185,10 @@ export function applyRoleEdits(base:Obj,next:Obj,pending:Record<string,string>,p
       // Metadata-only edits that yield identical counts must not change the
       // representation of an imported role map or its semantic fingerprint.
       if(roleOrder[kind].slice(1).some(role=>counts[role]!==groups[kind].counts[role])){
-        const originalOrder=Object.keys(effectivePopulation(base,presets)[rolesKey[kind]]);
+        const originalOrder:string[]=legacyOrder?.[rolesKey[kind]]??Object.keys(effectivePopulation(base,presets)[rolesKey[kind]]);
         const order=[...originalOrder,...roleOrder[kind].slice(1).filter(role=>!originalOrder.includes(role))];
         next.population??={};next.population[rolesKey[kind]]=Object.fromEntries(order.map(role=>[role,counts[role]]));
+        if(legacyOrder!==undefined)next.legacy_role_order={...(next.legacy_role_order??legacyOrder),[rolesKey[kind]]:order};
       }
     }
   }

@@ -52,10 +52,47 @@ initialization.
 
 1. Choose **New experiment**. The small preset provides a quick initial workflow; the baseline imports the ontology's 1,000-agent configuration.
 2. Set the seed, horizon, populations, world dimensions, incubation duration, storage backend, and worker count (`auto` uses the detected CPU and memory budget). Advanced JSON exposes roles, profiles, geometry, resources, and the remaining resolved configuration.
-3. **Validate**, then **Preview placement**. The preview has an independent initialization stream and does not consume a live run's decisions or randomness. Errors remain visible without changing the requested population or geometry.
+3. Select **Validate**. This checks configuration, connectivity and actual placement for every selected seed. Wait for **Ready to launch**. **Preview placement** is optional: it displays the prepared initial state without consuming the live run's decision randomness. A placement failure stays in the editor with your draft intact; no simulation is created.
 4. Exact joint rejection sampling is the default. The baseline preset records the approved conditional-relocation choice. For other scenarios, explicitly choose conditional relocation and check its approximate-distribution acknowledgement. Separation and geometry constraints still remain strict. There is no silent fallback.
 5. Optionally enter up to eight comma-separated replicate seeds to launch a bounded batch.
-6. **Launch run**. The accepted run is selected immediately, so you can follow actual initialization. The sidebar retains the run ID, scenario, seed, status, and committed simulation time. Initialization may take time for a dense exact-placement request. Cancelling its viewer leaves the accepted simulation running or initializing independently.
+6. Select **Launch run**. Launch prepares the selected seeds if necessary and reuses their verified initial states. For a batch, every seed is prepared before the first run is submitted. After admission the sidebar retains each run ID, scenario, seed, status and committed simulation time. Wait for the start acknowledgement; closing an admitted run's viewer does not stop that simulation.
+
+### Placement readiness and recovery
+
+**Checking configuration** and **Preparing placement** happen before simulation
+admission. Use **Cancel preparation**, or close the configuration dialog, to stop
+that work without creating a run. Cancelling preparation is different from
+terminating an already admitted simulation. Once launch submission begins, its
+request must be reconciled; a lost response offers **Check original launch** so
+you can recover the same command and run identity without launching a duplicate.
+
+A ready result belongs to the complete resolved configuration and seed. Editing
+a field, entering unfinished numeric/JSON text, loading another draft or changing
+replicate seeds clears readiness. The service also verifies source/build bindings
+and artifact integrity. An expired or stale prepared result is visibly regenerated
+before admission. The default cache retains at most 32 unclaimed results and
+128 MiB, with a 15-minute idle lifetime. A run's admitted input is retained with
+the run and does not expire with the preview cache.
+
+Exact joint rejection samples a whole candidate configuration and discards that
+candidate when any separation constraint fails. **Whole-configuration attempts**
+sets that budget; **Per-point attempts** limits proposals in each type's legal
+static geometry. Larger budgets can take longer and do not guarantee success.
+Repeating the same seed, configuration and budget repeats the same outcome.
+
+If exact placement exhausts its budget, the configuration can still be feasible.
+Keep the draft and deliberately revise the world dimensions, counts or budget,
+then Validate again. The world-resizing rules below preserve the spacing values.
+Alternatively choose the approximate sampler and acknowledge its distribution
+limits; strict geometry and spacing still apply, and approximation can also fail.
+Exact selection never inherits an automatic approximation merely because an
+imported baseline contains historical D5 approval metadata.
+
+For example, the reported 40-agent, 20 × 20 m layout has legal arrangements but
+is impractical for the current exact rejection budget. A separate 200 × 200 m
+version succeeded with the same counts, seed 42 and distances during diagnosis.
+This is an example to review, not an automatic change or a universal size rule.
+See the [initialization guide](INITIALIZATION.md) for API, CLI and ownership details.
 
 When the configuration dialog first opens, **Loading configuration** means it
 is fetching presets and editor fields. Editing, validation, preview and launch
@@ -123,10 +160,10 @@ all layout coordinates by 0.2, including the shelter and gate dimensions.
 Population and role counts, resource quantities, integrity, model settings,
 speeds, sensing/action ranges and initial separation requirements keep their
 declared values. The smaller world therefore has a greater population density.
-**Validate** checks the resulting configuration and deterministic conflicts in
-explicit initial positions. **Preview placement** additionally checks connectivity
-and generates the population under the unchanged spacing constraints. A sampling
-budget failure is not proof that no placement exists.
+**Validate** checks the resulting configuration, connectivity, deterministic
+conflicts in explicit initial positions and generated placement under the
+unchanged spacing constraints. **Preview placement** displays that same prepared
+state. A sampling budget failure is not proof that no placement exists.
 
 Repeated form edits use a saved reference layout to avoid cumulative scaling.
 Save/export includes the concrete resized coordinates and editor provenance;

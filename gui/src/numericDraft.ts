@@ -10,6 +10,8 @@ export const configurationNumberRules: Record<string, NumericRule> = Object.from
   {path:'population.humans', label:'Humans', integer:true, minimum:0},
   {path:'population.zombies', label:'Zombies', integer:true, minimum:0},
   {path:'population.infected', label:'Initially infected humans', integer:true, minimum:0},
+  {path:'placement.max_attempts', label:'Whole-configuration attempts', integer:true, minimum:0, exclusiveMinimum:true},
+  {path:'placement.max_point_attempts', label:'Per-point attempts', integer:true, minimum:0, exclusiveMinimum:true},
   {path:'execution.workers', label:'Workers', integer:true, minimum:0, exclusiveMinimum:true},
 ].map(rule => [rule.path, rule]));
 

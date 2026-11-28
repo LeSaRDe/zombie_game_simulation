@@ -83,7 +83,7 @@
 <polygon fill="#f4f5f7" stroke="none" points="1,-1015 1,-1057 154,-1057 154,-1015 1,-1015"/>
 <text xml:space="preserve" text-anchor="start" x="7" y="-1042.5" font-family="DejaVu Sans" font-size="10.00">«class · boundary reference»</text>
 <text xml:space="preserve" text-anchor="start" x="12.62" y="-1031.55" font-family="DejaVu Sans" font-weight="bold" font-size="11.00">ConfigurationService</text>
-<text xml:space="preserve" text-anchor="start" x="46" y="-1022.45" font-family="DejaVu Sans" font-size="9.00">config.py:114</text>
+<text xml:space="preserve" text-anchor="start" x="46" y="-1022.45" font-family="DejaVu Sans" font-size="9.00">config.py:120</text>
 <polygon fill="none" stroke="#93a7bb" points="0,-1014 0,-1058 155,-1058 155,-1014 0,-1014"/>
 </a>
 </g>
@@ -626,7 +626,7 @@
 <!-- c4f6e6dfca281fb&#45;&gt;cddb611fb3692c3 -->
 <g id="edge24" class="edge">
 <title>c4f6e6dfca281fb&#45;&gt;cddb611fb3692c3</title>
-<g id="a_edge24"><a xlink:title="batch decision contract | src/zombie_sim/policies.py:578">
+<g id="a_edge24"><a xlink:title="batch decision contract | src/zombie_sim/policies.py:568">
 <path fill="none" stroke="#536c85" stroke-dasharray="5,2" d="M1206.28,-254.98C1227.27,-205.48 1252.24,-146.56 1266.93,-111.91"/>
 <polygon fill="none" stroke="#536c85" points="1269.48,-113.07 1270.02,-104.61 1264.32,-110.89 1269.48,-113.07"/>
 </a>
@@ -636,7 +636,7 @@
 <!-- c4f6e6dfca281fb&#45;&gt;c187f1750617526 -->
 <g id="edge8" class="edge">
 <title>c4f6e6dfca281fb&#45;&gt;c187f1750617526</title>
-<g id="a_edge8"><a xlink:title="scores candidate records | src/zombie_sim/policies.py:578 | Candidates are transient generated decision inputs, not owned fields.">
+<g id="a_edge8"><a xlink:title="scores candidate records | src/zombie_sim/policies.py:568 | Candidates are transient generated decision inputs, not owned fields.">
 <path fill="none" stroke="#536c85" stroke-dasharray="5,2" d="M1129.37,-254.98C1116.84,-227.87 1103,-197.95 1090.41,-170.72"/>
 <polygon fill="#536c85" stroke="#536c85" points="1087.06,-163.48 1093.69,-169.23 1088.23,-166 1090.42,-170.74 1090.42,-170.74 1090.42,-170.74 1088.23,-166 1087.15,-172.25 1087.06,-163.48"/>
 </a>
