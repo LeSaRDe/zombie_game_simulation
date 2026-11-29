@@ -1,0 +1,351 @@
+{
+  "artifact_ref": "artifact_external_170ffd78-e7ee-4448-bf63-f97e35e09bb8",
+  "page_id": "page_0005f1b282208191a1be392609212684",
+  "page_uri": "page://page_0005f1b282208191a1be392609212684",
+  "title": "Responsible AI-Driven Software Development",
+  "review_date": "2026-11-28",
+  "artifact_state_version": 11,
+  "slide_count": 22,
+  "main_slides": 18,
+  "appendix_slides": 4,
+  "planned_main_seconds": 1320,
+  "theme": {
+    "institution": "Misericordia University",
+    "department": "Mathematical Science Department",
+    "blue": "#0068B3",
+    "gold": "#C59429",
+    "white": "#FFFFFF",
+    "typeface": "Lato"
+  },
+  "verification": {
+    "content": "Reviewed against repository sources and official AI documentation. Treatment boundary and I32 sampling calculation independently checked.",
+    "visual": "All 22 slides rendered and reviewed individually. Independent review covered slides 1–11 and 12–22, with affected slides re-reviewed after fixes.",
+    "geometry": {
+      "elements_checked": 261,
+      "outside_slide": 0,
+      "text_fit_diagnostics": 0
+    },
+    "saved_speaker_note_records": 22,
+    "editable_tables": 4,
+    "scope": "Presentation content and visual quality only. Simulation and formal-suite results are cited historical release evidence. No simulation test suite was rerun for this presentation."
+  },
+  "sources": [
+    {
+      "path": "README.md",
+      "sha256": "d7cb375272b1cd621cec989a62f4e2a4f37666dfd89d53ca94ca971a448db64d"
+    },
+    {
+      "path": "artifacts/issue32-fix/gui/browser-freeze3/chromium-reported-failure.png",
+      "sha256": "6031b20396dadc7b4378cddf9cbc60bc21709b39937dfb3e7b6a53cd0448457c"
+    },
+    {
+      "path": "artifacts/issue32-fix/gui/browser-freeze3/chromium.json",
+      "sha256": "bea08811c96505787b2d35d69dc208d9c02efa47e1d88e5c29b56a728ee3de22"
+    },
+    {
+      "path": "artifacts/issue32-fix/gui/browser-freeze3/firefox.json",
+      "sha256": "8c40e918120d8d8b64fdc4c04617255ff44176cc9ca81c0e67146d5e19eadefb"
+    },
+    {
+      "path": "artifacts/issue32-fix/production-freeze.json",
+      "sha256": "accbf96831a0ba292555cbcc745bba717048c7441e2abccb24b94b7e7e353d51"
+    },
+    {
+      "path": "artifacts/issue32-fix/verification.json",
+      "sha256": "5a97515b7e8d5d1b6bbf0bd33328e25b1ba671b64912d53a4fbde2142de3ae6a"
+    },
+    {
+      "path": "artifacts/issue32-review/ontology/feasibility_witness.json",
+      "sha256": "3248be2ccebb2e686cc7a8834aefd523b04fe806b3f5e9da2e22099eecaf0711"
+    },
+    {
+      "path": "artifacts/issue32-review/placement/actual_user40_probability_bound.json",
+      "sha256": "03725470ba342f946e64ae5bb2ec623527c1c86b0496ab347248dc54add63364"
+    },
+    {
+      "path": "docs/APPLICATION_VALIDATION.md",
+      "sha256": "530e17ca483d2cab23aeb47ead6bc59a917789c5587fc0c83a1311056883ea34"
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "f5a7d1b07cb4603c8c3f4a815e89ff8dea9eee5bd837bede25574af9a8d34984"
+    },
+    {
+      "path": "docs/CLASS_DIAGRAM.md",
+      "sha256": "dc41885eeb9a6471a4bbb89ed1bfdabe2f2926f17a448244e1cef9c37fe4d6e4"
+    },
+    {
+      "path": "docs/DEEP_OOP_REFACTOR.md",
+      "sha256": "c1592b07772e8cf742a3ca6456a0ebcf6fd7dc64888936aa5ae2eba700ab981b"
+    },
+    {
+      "path": "docs/EXACT_PLACEMENT_FIXES.md",
+      "sha256": "e2e97e6bc3461ec02b22ca72129017af8d47c6e9761165aa573586b7d185236b"
+    },
+    {
+      "path": "docs/EXACT_PLACEMENT_ISSUE_REVIEW.md",
+      "sha256": "f105d52c5a10954c979c92e33bcbfdc798f476c4793dacbbf6330e91cc2586ef"
+    },
+    {
+      "path": "docs/GATE_FIXTURE_REVIEW.md",
+      "sha256": "c1e5700d5570bcb717c016df76d9c20e7a3d8f6f2d9027b9c9eb9d21992be00c"
+    },
+    {
+      "path": "docs/GUI.md",
+      "sha256": "de3310e9f0fc7655ea5a9542255b6d0599ab0d5dca02d8a6dd43c46b081388b4"
+    },
+    {
+      "path": "docs/IMPLEMENTATION.md",
+      "sha256": "bc62be9943d09574f96217467bf2e4f687927fc144397805ca2861881ef01100"
+    },
+    {
+      "path": "docs/INITIALIZATION.md",
+      "sha256": "7627172ba7f900885ab6c62788a3250183e307a9b07d65011883301ec31bd083"
+    },
+    {
+      "path": "docs/ONTOLOGY_IMPLEMENTATION_MAP.md",
+      "sha256": "484919946bfb5fedf75159bb57b8695a855326f53feab4489dd4dc58bd71825c"
+    },
+    {
+      "path": "docs/RESPONSIVENESS_FIXES.md",
+      "sha256": "7fc31a5eec3bcf238223f1c5ff5afff9c8c79e1a55de7cc01156226d30966146"
+    },
+    {
+      "path": "docs/STORAGE.md",
+      "sha256": "bd1aebae261e9645b9e277d9c77d7c30d4cbb5434283fb2a2567643cf2303888"
+    },
+    {
+      "path": "docs/TESTING_REFINEMENT.md",
+      "sha256": "b4b87502114b6725108407f323f210b2b6ef66aabba0f77302cb1e93ca363a3f"
+    },
+    {
+      "path": "docs/TRAINING.md",
+      "sha256": "5d9fc6c94ab529bb5bfb88d6ca31dca5099f8e308c57cde95f572610322c16e4"
+    },
+    {
+      "path": "docs/USER_GUIDE.md",
+      "sha256": "02fc268f2033b53321048526259e56443c204c16955eb88c1bff302109257fa0"
+    },
+    {
+      "path": "docs/images/user-guide/03-world-paused.png",
+      "sha256": "cb5effbdc632b1002050e08fe7c38889f5def42cd10bcbba2a3affd75c076c1a"
+    },
+    {
+      "path": "docs/images/user-guide/10-resized-world.png",
+      "sha256": "0ebd4ada38c1601b53173ca2eaaee1adcabdb6b2c4678a4b31f665093c0b7d1f"
+    },
+    {
+      "path": "ontology/formal_v0.1/README.md",
+      "sha256": "97644b5be4735fda20a27dfedf64cccc748b3bcae2362f2e66b7b3c32ab2d3d0"
+    },
+    {
+      "path": "ontology/formal_v0.1/VALIDATION_REPORT.md",
+      "sha256": "f9266740e99048890ffc1427b7dac700f3f6cce53d7731f96c653a446174c37b"
+    },
+    {
+      "path": "ontology/zombie_game_ontology_v0.1.md",
+      "sha256": "20620b8f7f01a3b758fcbea0f0ca83ea3e65a5354071e6d7ef4dfa21a7ec9641"
+    },
+    {
+      "path": "presentation/images/med-vert-logo-Blue-with-Gold-Icon.png",
+      "sha256": "3524962c254e4f61c7d594eadb292a1cf298db50b3580cad530f48806d6e10f0"
+    },
+    {
+      "path": "prompts/task_2_action_and_validation_matrix.md",
+      "sha256": "ea470df641afb82d0d104e665736ddb9c826cc6915eea2591bc986391f788a29"
+    },
+    {
+      "path": "prompts/task_2_implementation_plan.md",
+      "sha256": "58e67205b76e43841bbf725f0dc59b7dc5603e66d472465ce635b4a1ba4e56c6"
+    },
+    {
+      "path": "prompts/zombie_game_plans.md",
+      "sha256": "46ce089b7fc40fc32a3e312469f3fadb524a913c316c43ee3436d02959f32b50"
+    },
+    {
+      "path": "src/zombie_sim/game_rules/action_lifecycle.py",
+      "sha256": "f9a00f228887487244773293df6fa864045824da9ee26acce82815ed165dae10"
+    },
+    {
+      "path": "tests/COVERAGE.md",
+      "sha256": "4847039a40f55eee3ae73c9b8edb1f04a42afc04568cf30e63487023b9b5eaf1"
+    },
+    {
+      "path": "tests/README.md",
+      "sha256": "5177f0e0cda9c2fb7cdc9989f66c92648e9ac72c17a3a0debc72f90486adf06d"
+    },
+    {
+      "path": "tests/coverage.json",
+      "sha256": "dad943defbbbe05ac821c851cced2499bd9061b9a4d2ae40c391c93b9cdac8f2"
+    },
+    {
+      "path": "tests/spec/lifecycle_geometry.py",
+      "sha256": "469314a6fe67cc2e3c603efbe6dc7e65fc50d82e471c5f42925c383bb25bc49e"
+    },
+    {
+      "url": "https://developers.openai.com/api/reference/resources/fine_tuning"
+    },
+    {
+      "url": "https://developers.openai.com/blog/codex-as-a-platform"
+    },
+    {
+      "url": "https://developers.openai.com/cookbook/articles/how_to_work_with_large_language_models"
+    }
+  ],
+  "slides": [
+    {
+      "number": 1,
+      "title": "Responsible AI-Driven Software Development",
+      "planned_seconds": 30,
+      "preview_sha256": "d15b112958b7028e37b5eebe4961e0ddc514eb539046d1346c67b9fefa9b9130",
+      "layout_sha256": "d334d1f0db052349c3f82185cf0c89cfd72d7d3af5a41a4583e7b2d51a45d3e8"
+    },
+    {
+      "number": 2,
+      "title": "The Zombie Game Simulation Framework",
+      "planned_seconds": 60,
+      "preview_sha256": "4d36336f4a4b3c7908938ed7d80807c11d02576f680a68000034a288c43c9bda",
+      "layout_sha256": "d0fa4cb8b2a22d0507591251e17c13af92d2209407a4bb5a0cdb1bb6bc7fbcbd"
+    },
+    {
+      "number": 3,
+      "title": "How coding AI works",
+      "planned_seconds": 60,
+      "preview_sha256": "60c8c6b43c1cef809ef07b8088a8770388b92ed9d72d10d7b1e7ddadce1f670e",
+      "layout_sha256": "3263c4f2ecac3eb53b82e6d284f9f564005f74a571a8ae011fe20dc69b7c2db4"
+    },
+    {
+      "number": 4,
+      "title": "Human and AI responsibilities",
+      "planned_seconds": 75,
+      "preview_sha256": "97b055f33868be1290b5da656f05e61642606911ec3e764ab4baef2e1132ee59",
+      "layout_sha256": "d7d859848a38aaafe175697a579f9bad97790ac7ab14caec326caba8044493f4"
+    },
+    {
+      "number": 5,
+      "title": "Problem formulation",
+      "planned_seconds": 75,
+      "preview_sha256": "5fe7a30bde0cfdebaa731de839cc4a40e0da36e57203ade4d00698c810520127",
+      "layout_sha256": "bca46fb418c831f32015e904072e9750672e605e9be0f5fa38d93fbfe43b7d09"
+    },
+    {
+      "number": 6,
+      "title": "Ontology concepts and relationships",
+      "planned_seconds": 90,
+      "preview_sha256": "7cb9668c5ddaacf5a8cc7eb2ec1a781d3e493f691737aa9a976cbf6874f0ad35",
+      "layout_sha256": "97f1ebe41ec4916fb6b28aefbc233c043f21f27d24d0aab0da8f0b56375f1a51"
+    },
+    {
+      "number": 7,
+      "title": "Ontology generation and validation",
+      "planned_seconds": 90,
+      "preview_sha256": "e9a552d57f899281b420ff11a7c5f757a462cbf98531374d761ceed69fbd48a8",
+      "layout_sha256": "4a04c58b71502917515fb24b8723b332e07cddb569648807aa5bf8259d280309"
+    },
+    {
+      "number": 8,
+      "title": "Implementation planning",
+      "planned_seconds": 75,
+      "preview_sha256": "fe58d2253ac61d7a1955650271108b9d66db22800f0bcacba894e5264706cc7a",
+      "layout_sha256": "97c51f6d2ed64cd8511ff06a71cb3e5c93708cd42901709c3c3f5749af276002"
+    },
+    {
+      "number": 9,
+      "title": "The test suite before implementation",
+      "planned_seconds": 90,
+      "preview_sha256": "9c140ed17387f6e665c58fa8fba18f3f102e6d7e72055ea481ea9d69d51b7b0e",
+      "layout_sha256": "03c5a15dff97f9674b010946a58206dfb4f8070b8f5bc786d8f08daae1d0de7f"
+    },
+    {
+      "number": 10,
+      "title": "One requirement across the project",
+      "planned_seconds": 90,
+      "preview_sha256": "61705e83e271c08c700dcdfc6bd607b157d22bc21acb6d8bcefda70814a7f553",
+      "layout_sha256": "2b2e2be55775bfad0232e23233f3a9a230b25e524b344da0ec36daf3651f6a96"
+    },
+    {
+      "number": 11,
+      "title": "Implementation and acceptance testing",
+      "planned_seconds": 75,
+      "preview_sha256": "a269ff98aaf8cd3ba9b0f4dbe247df62bea2c10698c8330eb7cb79747865357d",
+      "layout_sha256": "522f7b164e5956a0d545f03034e187a794fa1f91579831daeb811d178978b034"
+    },
+    {
+      "number": 12,
+      "title": "Framework architecture",
+      "planned_seconds": 75,
+      "preview_sha256": "e8821a5458f3c6e4ee3af687278ce3fa2df807ec8b24558d1f6e6187776ed4a1",
+      "layout_sha256": "cac7e9a51a77ec31f5a3baeec1bf49212a85d0e4ba3d0c6835a22fac10202e5c"
+    },
+    {
+      "number": 13,
+      "title": "Using the delivered framework",
+      "planned_seconds": 90,
+      "preview_sha256": "06c32d69ebc653f4ccba21634e1c517103d49e07487a6c257d190b9126948e3c",
+      "layout_sha256": "e89b60d10999005bc9a9983c99e64bcf15086f0786b55b462ac1a09e975034f5"
+    },
+    {
+      "number": 14,
+      "title": "Human evaluation and controlled refinement",
+      "planned_seconds": 90,
+      "preview_sha256": "8995c735c49d71aa8320e26070cc50d471ec943ec8d198294fc70bd2ae65dbf9",
+      "layout_sha256": "78a0250ed910b5cde5c58eb74d332ef3bf002732cd9cf484400b1a9f08231ca7"
+    },
+    {
+      "number": 15,
+      "title": "Verification evidence and its limits",
+      "planned_seconds": 60,
+      "preview_sha256": "4efe4ce9b57acf9f3195bbbd58b1c930dab58628b7bb4db6896995c16a62047e",
+      "layout_sha256": "078f89f97f5daa97cd2259d78bf1a4d1f45b88afae728562bbae913d4b7b41ce"
+    },
+    {
+      "number": 16,
+      "title": "Documentation and research use",
+      "planned_seconds": 75,
+      "preview_sha256": "14b1fb071caaa1fddfce091d4d2d55951b4ab3cf7a0019f12f19d36de37be66e",
+      "layout_sha256": "fe37fc793a6ec152951cf4753ec951b3fe14d518b1bc42c13b37d087746ab3c3"
+    },
+    {
+      "number": 17,
+      "title": "Applying the workflow to another project",
+      "planned_seconds": 60,
+      "preview_sha256": "5af7343a3f853bc90a09d4e64972ee983221b5a206d77fd255154c1399099396",
+      "layout_sha256": "82c40844412f54718c895b9ef995d0e642128dd00261068f545b1bd20eb77fd6"
+    },
+    {
+      "number": 18,
+      "title": "Lessons and discussion",
+      "planned_seconds": 60,
+      "preview_sha256": "33de6fde318efe17417eba3836b9a974097e824de9b49f7d7baaae677fdd13f1",
+      "layout_sha256": "b44fa480f8f7f0b71f8c4feefc22a825a5def484818c4a6a4a65bc5612f2e2f3"
+    },
+    {
+      "number": 19,
+      "title": "Requirement traceability",
+      "planned_seconds": 0,
+      "preview_sha256": "d991d13203b39f649d6a7b422f417af05e0471ae3a1b1d2b7c22beda06280c8e",
+      "layout_sha256": "503ef967dcdf8ab53d83d85d4043361a9587f77cb388055b571796084311914a"
+    },
+    {
+      "number": 20,
+      "title": "Verification records",
+      "planned_seconds": 0,
+      "preview_sha256": "4ca5168d38ea2362a0618648474a9b12946c9379aa3197eac1a1dd3da7cdaefc",
+      "layout_sha256": "af2e84f2bb285f340d178f774f4e0a37c7ca6a5eabb435a0026919702df21795"
+    },
+    {
+      "number": 21,
+      "title": "Feasibility and sampling",
+      "planned_seconds": 0,
+      "preview_sha256": "11e2368273f3b484cf0ea195d47667bd8d83bf4e83488682a0e0a8c6ebcd4b88",
+      "layout_sha256": "4f40832211a6dfcbaacdd1f993534dfd1ebc47bfdec97679f1dbb03279c442fe"
+    },
+    {
+      "number": 22,
+      "title": "Reproducible experiments",
+      "planned_seconds": 0,
+      "preview_sha256": "db62d507672d1756bfeb3d07094072a8de2824d88afdb3864c29b52047204de2",
+      "layout_sha256": "14a7d04584bb0f8bc3ab9666614396c9cc5f1e81418c29c6d2abbb8bab468b6f"
+    }
+  ]
+}

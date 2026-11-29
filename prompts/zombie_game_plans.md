@@ -51,5 +51,26 @@ This task has been done. The ontology specifications are stored in the folder "o
   - 5. Explicitly report to me the proposed plan and the justification
   - 6. Wait for my approval before continuing
 
-Your current step is to fix the following issues and other potential issues:
-  - When using GUI, I chose "Exact joint placement", the configuration was validated with no problem. However, after the simulation was started, it popped up an error message: "PlacementError: Exact joint placement exhausted 10000 whole-configuration attempts for 40 agents. This does not prove infeasibility. Increase the budget, use a smaller scenario, or explicitly opt into placement.sampler='relocation' and placement.allow_approximate=true (D5). No fallback occurred." You must fix this.
+
+### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework
+In this side task, you must create a set of themed slides for presenting the entire work of developing the Zombie Game Simulation Framework from top to bottom. 
+- The theme must follow the theme of Misericordia University (MU). A few themed logos for MU can be found in the folder "presentation/images". In general, the color pattern of MU is the combination of blue, gold, and white. You can find those colors from the aforementioned images. You must propose the theme to be implemented.
+- We also need to add the Mathematical Science Department into the theme explicitly. You will proposed how to implement this part. 
+- The presentation is planned to be around 15-30 minutes. You will determine the number of slides.
+- The main motivation and purpose are to demonstrate and let people understand how to practice AI-driven software development in complex projects in a responsible and controlled way. 
+- The content must cover the entire development procedure:
+  - Problem Formulation: Ensure Human and AI are on the same page about what to be developed.
+    - Human: Propose project decription -> AI: Problem formulation -> Human: Review problem formulation
+  - Ontology Formalization: Define a bounded scope for all considered concepts and relations in the development.
+    - AI: Propose an ontology formalization plan -> Human: Review plan -> AI: Ontology generation and validation
+  - Implementation Planning: Ensure the development will follow a determined plan consistent with the problem formulation and the ontology.
+    - AI: Propose an implementation plan -> Human: Review plan -> AI: Finalize the plan
+  - Test Suite: Create a comprehensive test suite consistent with the problem formulation and the ontology before the implementation.
+    - AI: Propose a testing plan -> Human: Review plan -> AI: Implement the test suite
+  - Implementation: Concretely implement the framework.
+    - AI: Implement the framework following the problem formulation, the ontology, and the implementation plan, without looking at the test suite -> AI: Test the implementation against the test suite, fix issues in failures, and deliver the first version -> Human: Test the implementation from human perspectives, and iterate with AI to refine the implementation.
+  - Documentation & Others: Create necessary deliverables to make humans fully understand the entire development procedure and the implementation.
+    - AI and Human will create the documents, visualizations, interpretations, and other items in helping humans understand the development and the deliverables, interactively.
+  - You may also explain how modern AI models, like you, work in and are trained for software development, in a brief, intuitive, and super friendly way. 
+  - If there are other relevant topics you believe should be introduced, if any, you must propose. 
+- You must provide a full proposal for the slides first for me to review before continuing. 
