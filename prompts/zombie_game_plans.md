@@ -52,6 +52,26 @@ This task has been done. The ontology specifications are stored in the folder "o
   - 6. Wait for my approval before continuing
 
 
+### TASK 3: Decision-Making Modeling for Humans and Zombies
+A concrete Zombie Game Simulation Framework has been implemented in TASK 2. In this task, we concentrate on create decision-making models for humans and zombies respectively.
+
+
+
+The current step is to provide a comprehensive proposal for the decision-making modeling.
+
+**Requirements:**
+- We need to decide how many models we need. For example, we can have one unified model for both humans and zombies, or we can have a model for humans and another model for zombies. Other options may also be considered, if any. You must propose for this decision, and you must justify your decision.
+- Based on my experience, the decision-models may need to be state-of-the-art reinforecement models. If so, you must propose appropriate models perfect for our Zombie Game, and you must justify your proposals.
+- The main objectives of the models are to keep the corresponding individuals and/or cohorts surviving, and/or to increase the population of the same cohort, and/or to decrease the population of the adversarial cohorts.
+- We also want to study emergent behaviors of agents, e.g., humans of different roles may form groups in a self-organizing way even without hard-coded rules in the program explicilty enabling this behavior. The proposed models must enable this type of studies.
+- The proposed models must be very concrete. 
+- You must explain how to train and test the models concretely. To do so, you also must fully consider the feasibility and potential limitations (in software and/or hardware). All details in the training and testing must be carefully and rigorously considered and justified. 
+- The resulting models must be able to be integrated into the Zombie Game Simulation Framework smoothly. If the framework implementation needs to be modified to fulfill this, you must propose a modification plan, show it to me, and wait for my approval before continuing. 
+- You must explain the expected abilities of the resulting models, if the training and testing go well.  
+- You must explicitly provide a comprehensive proposal for the modeling first for me to review.
+- If you have questions during the generation, you must ask me before continuing.   
+
+
 ### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework
 In this side task, you must create a set of themed slides for presenting the entire work of developing the Zombie Game Simulation Framework from top to bottom. 
 
