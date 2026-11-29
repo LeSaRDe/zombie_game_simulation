@@ -4,6 +4,11 @@ An ontology-driven, continuous-time simulation of humans and zombies, with
 interchangeable decision models, durable experiment history, a local graphical
 workspace, and a runnable recurrent PPO training example.
 
+Task 3 adds separate recurrent Human/Zombie actors, physical-time multi-agent
+training, immutable actor installation, and validation-only model selection.
+Start with the **[decision-model guide](docs/MARL.md)** for diagrams, runnable
+CPU recipes, GUI selection, evaluation and continued learning.
+
 The implementation follows `ontology/zombie_game_ontology_v0.1.md`, its formal
 OWL/SHACL package, and the two TASK 2 implementation-plan documents in `prompts/`.
 The supplied acceptance suite is connected to the real engine, application and

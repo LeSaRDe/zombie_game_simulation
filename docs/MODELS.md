@@ -1,5 +1,9 @@
 # Decision models
 
+For the Task 3 recurrent Human/Zombie actors, neutral candidates, trained-artifact
+installation and GUI selection, see the [multi-agent decision-model guide](MARL.md).
+The registry also exposes explicitly untrained actors for pipeline checks.
+
 For new object-oriented plugins, use `ObjectDecisionModel` and return typed
 `Decision` / `ActionIntent` objects. See the [modeling architecture](ARCHITECTURE.md#add-a-model-with-private-memory)
 and [runnable example](../examples/oop_custom_model.py). The adapter initializes

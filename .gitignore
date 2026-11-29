@@ -1,6 +1,7 @@
 */.venv
 */.runtime
 */__pycache__/
+__pycache__/
 *.class
 *.zip
 tests/results/
@@ -14,3 +15,5 @@ artifacts/
 runs/
 build/
 dist/
+training/task3/catalog.json
+training/task3/catalog.lock

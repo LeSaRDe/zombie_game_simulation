@@ -1,5 +1,9 @@
 # Learning and evaluation
 
+This page describes the historical PPO pipeline. The Task 3 recurrent MAPPO/IPPO
+pipeline uses `zombie-sim marl`; see [its guide](MARL.md) for physical-time rewards,
+complete-world training, tuning, evaluation and checkpoint continuation.
+
 The CLI and training script now use `TrainingPipeline` and `EvaluationPipeline`,
 which own scenario/settings/seed inputs and an injectable `LearningBackend`.
 See the [training architecture](ARCHITECTURE.md#training-and-evaluation).

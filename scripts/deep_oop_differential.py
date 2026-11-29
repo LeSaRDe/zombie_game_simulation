@@ -34,14 +34,20 @@ TRUSTED_MANIFESTS = (
      "53410a26478422445e94b26e9526689f0b8adf30d0a74facb4c37288dc2c1a70"),
     ("ontology/formal_v0.1/provenance/before-task2-368333ab5f84/manifest.json",
      "8549dcafa73982cc231b5b0596d8a94b78c5c8df01163d2585aef9c809ca5dd1"),
-    ("ontology/formal_v0.1/manifest.json",
+    ("ontology/formal_v0.1/provenance/before-task2-d6db68d504f8/manifest.json",
      "0bb9317746509d7df4cf4e5c85c1571de0994bad01b2515a34718ec6cadb8d57"),
+    ("ontology/formal_v0.1/manifest.json",
+     "004043cfda5a0253b3da4913da0c0f59bcd2f352a648659137abb9773cbd0195"),
 )
 TRUSTED_PLANS = (
     ("artifacts/issues28-31-fix/qualification-v4/differential-provenance/prior-plan.md",
      "368333ab5f8458e2cb96f262e8566c4a5bf1f66b73f7cb7621d39331365ac115"),
-    ("prompts/zombie_game_plans.md",
+    ("artifacts/task3/differential-provenance-review/plan-d6db.md",
      "d6db68d504f8829ba5514a2d99eb0a099c63bc13f1882191526fbadca480ebca"),
+    ("artifacts/task3/differential-provenance-review/plan-7a4375.md",
+     "7a43757cf2ea701ee67a1c8d6463e10be0d746c5e4a8f263ef1ec97742abdb6f"),
+    ("prompts/zombie_game_plans.md",
+     "8a9447da1c4d88e866f791699f1532ff0c642ef208c1ad323f5a142fd9904c3f"),
 )
 
 

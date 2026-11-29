@@ -1,0 +1,21 @@
+digraph MARL {
+  graph [rankdir=TB, bgcolor="white", pad=.35, nodesep=.35, ranksep=.6, label="Local decisions, centralized training", labelloc=t, fontsize=22, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#244b76", fontname="DejaVu Sans", fontsize=12, margin=".16,.12"];
+  edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+  world [label="Existing simulator\nExact event time · ontology rules\nAuthoritative admission + resolution", fillcolor="#fff2cc"];
+  local [label="Local observation allowlist\nSelf · visible entities · signals\nDated private cache (128 records)"];
+  candidate [label="Neutral proposals\n29 action kinds · bounded parameters\n128 retained candidates + omission audit"];
+  encode [label="Shared entity MLPs\n4-head self-query attention\nCount / mean / max summaries"];
+  actor [label="Independent species actors\nHuman GRU 128 / Zombie GRU 128\nShared weights across roles"];
+  intents [label="Masked candidate distribution\nSupplied per-agent random stream\nTyped action intent"];
+  critic [label="Training-only critics\nOne recurrent state per species/world\nFaction head + individual head", fillcolor="#e5f4e9"];
+  disk [label="Complete frozen-policy worlds\nSQLite histories + decision trajectories\nNo live-world optimizer update", fillcolor="#e5f4e9"];
+  ppo [label="PPO with physical-time credit\nSeparate individual / faction timelines\nUpdates after all worlds finish", fillcolor="#e5f4e9"];
+  world -> local -> encode -> actor -> intents -> world;
+  local -> candidate -> intents;
+  actor -> disk;
+  world -> critic [label="current global state"];
+  world -> disk [label="events / outcomes"];
+  critic -> disk -> ppo;
+  ppo -> actor [label="between episodes", style=dashed];
+}

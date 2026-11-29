@@ -1,0 +1,7 @@
+{
+  "schema": "task3-normative-pins-v1",
+  "files": {
+    "ontology/zombie_game_ontology_v0.1.md": "20620b8f7f01a3b758fcbea0f0ca83ea3e65a5354071e6d7ef4dfa21a7ec9641"
+  },
+  "note": "Supplemental explicit authoritative ontology pin; semantic freeze remains immutable."
+}

@@ -358,6 +358,13 @@ class WorkspaceHTTPApplication:
         def configurations():
             return configurations_controller.metadata()
 
+        @app.post("/api/models/install")
+        def install_model(body: dict = Body(...)):
+            from .marl.registration import install_artifact
+            from .model_catalog import model_catalog
+            entry = install_artifact(body["artifact"], body.get("label"))
+            return {"installed": entry, "models": model_catalog()}
+
         @app.post("/api/config/validate")
         def validate(body: dict = Body(...)):
             return configurations_controller.validate(body)

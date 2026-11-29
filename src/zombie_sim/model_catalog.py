@@ -123,4 +123,6 @@ def register_model(name: str, factory: Callable, *, replace: bool = False,
 
 
 def model_catalog() -> dict:
+    from .marl.registration import bootstrap
+    bootstrap()
     return DEFAULT_MODEL_CATALOG.describe()

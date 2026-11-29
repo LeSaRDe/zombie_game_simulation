@@ -1,0 +1,23 @@
+digraph Pipeline {
+  graph [rankdir=TB, bgcolor="white", pad=.35, nodesep=.3, ranksep=.45, label="Reproducible learning and evaluation", labelloc=t, fontsize=22, fontname="DejaVu Sans"];
+  node [shape=box, style="rounded,filled", fillcolor="#edf4fc", color="#244b76", fontname="DejaVu Sans", fontsize=12, margin=".16,.12"];
+  edge [color="#526b83", fontname="DejaVu Sans", fontsize=10];
+  specification [label="Freeze objectives, architecture and acceptance specification"];
+  preparation [label="Prepare disjoint task instances\nSeparate train / validation / sealed files"];
+  train [label="Training worlds\nNeutral exploration + frozen opponents\nFull history retained"];
+  update [label="Completed-world PPO update\nSave actors, critics, optimizers, RNGs and league"];
+  validation [label="Validation-only comparison\nEqual family weights · fixed opponent mixture\nCohort score + individual survival guard"];
+  selection [label="Immutable selection receipt\nArtifact / configuration / split / analysis pins", fillcolor="#fff2cc"];
+  test [label="Sealed evaluation\nCross-play + lifecycle outcomes + uncertainty\nFailures retained; no retry selection"];
+  deployment [label="Install selected actor\nChoose in GUI or scenario config\nOrdinary simulation uses fixed weights"];
+  evidence [label="Capability and emergence evidence\nSeparate from software correctness", fillcolor="#e5f4e9"];
+  specification -> preparation;
+  preparation -> train [label="train partition"];
+  train -> update [label="complete every world"];
+  update -> train [label="next frozen policy\nor exact resume", style=dashed];
+  update -> validation;
+  preparation -> validation [label="validation partition"];
+  validation -> selection -> test -> evidence;
+  preparation -> test [label="sealed until selection"];
+  selection -> deployment;
+}

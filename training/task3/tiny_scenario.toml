@@ -1,0 +1,37 @@
+scenario = "task3_pipeline_smoke"
+seed = 10000
+horizon = 10
+incubation_duration = 5
+
+[world]
+length = 70
+width = 70
+
+[population]
+humans = 4
+zombies = 2
+infected = 1
+
+[population.human_roles]
+DOCTOR = 1
+WARRIOR = 1
+SCOUT = 1
+ENGINEER = 1
+
+[population.zombie_roles]
+RUNNER = 1
+SPITTER = 1
+
+[placement]
+sampler = "exact"
+max_attempts = 10000
+
+[[stockpiles]]
+id = "supplies"
+x = 35
+y = 35
+[stockpiles.inventory]
+FOOD = 12
+MEDICAL_SUPPLY = 12
+MATERIAL = 12
+

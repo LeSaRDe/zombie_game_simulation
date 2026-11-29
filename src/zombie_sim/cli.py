@@ -288,10 +288,16 @@ class SimulationCLI:
         analyze = sub.add_parser("analyze"); analyze.add_argument("run"); analyze.add_argument("--interval", default="1"); analyze.add_argument("--output")
         train = sub.add_parser("train"); train.add_argument("config"); train.add_argument("--output", default="training/model"); train.add_argument("--decisions", type=int)
         evaluate = sub.add_parser("evaluate"); evaluate.add_argument("model_artifact"); evaluate.add_argument("--experiment", required=True); evaluate.add_argument("--seeds", default="2000,2001,2002"); evaluate.add_argument("--output")
+        marl = sub.add_parser("marl", add_help=False, help="Recurrent multi-agent learning, artifacts and evaluation")
+        marl.add_argument("-h", "--help", action="store_true", dest="marl_help")
+        marl.add_argument("marl_args", nargs=argparse.REMAINDER)
         gui = sub.add_parser("gui"); gui.add_argument("--experiments-dir", dest="gui_root"); gui.add_argument("--port", type=int, default=8765); gui.add_argument("--host", default="127.0.0.1")
         args = parser.parse_args(argv)
         try:
-            if args.command == "validate":
+            if args.command == "marl":
+                from .marl.cli import main as marl_main
+                return marl_main(["--help"] if args.marl_help else args.marl_args)
+            elif args.command == "validate":
                 config = self.load_configuration(args.config)
                 result = {"valid": True, "fingerprint": config["fingerprint"], "resolved": config,
                           "validation_scope": "configuration", "initialization_status": "unchecked"}

@@ -1,0 +1,8 @@
+{
+  "schema": "zombie-sim/objective-profiles-v1",
+  "cohort_survival": {"alpha": 0.25, "eta": 0.5, "q_human": 0.0, "q_zombie": 0.0, "beta": 0.0, "tau": 120.0},
+  "individual_survival": {"alpha": 1.0, "eta": 0.5, "q_human": 0.0, "q_zombie": 0.0, "beta": 0.0, "tau": 120.0},
+  "team_only_control": {"alpha": 0.0, "eta": 0.5, "q_human": 0.0, "q_zombie": 0.0, "beta": 0.0, "tau": 120.0},
+  "adversarial": {"alpha": 0.25, "eta": 0.5, "q_human": 0.25, "q_zombie": 0.25, "beta": 0.0, "tau": 120.0},
+  "zombie_growth": {"alpha": 0.25, "eta": 0.5, "q_human": 0.0, "q_zombie": 0.0, "beta": 0.0, "tau": 120.0}
+}

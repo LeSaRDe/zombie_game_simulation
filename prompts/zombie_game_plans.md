@@ -57,12 +57,21 @@ A concrete Zombie Game Simulation Framework has been implemented in TASK 2. In t
 
 A proposal for developing decision-making models has been created, in the file: "prompts/task_3_decision_modeling_proposal.md"
 
-The current step is to develop a specific test suite for the decision-making models.
+A testing plan for the decision-making models to be developed has been created, in files: "prompts/task_3_testing_plan.md" and "prompts/task_3_test_case_matrix.md".
+
+The current step is to develop the decision-making models, as planned.
 
 **Requirements:**
-- To enforce the correctness of the decision-making models to be developed, you must create a comprehensive test suite for the models firts.
-- The test suite must be able to justify the correctness of the implementations of the models, the traing procedures, the hyperparameter tuning procedures, if any, the model testing procedures, and all related and subsequent steps. 
-- You must also explicitly provide a full testing plan for me to review before continuing.
+- You must follow the proposed development plan when developing the decision-making models.
+- The development of the models must be consistent with the problem formulation of the Zombie Game Simulation, the ontologies, and the existing implementaiton of the simulation framework. 
+- You must not look at any content in the test suite specific to the decision-making models during implementing the models. 
+- You must fully consider the efficiency of your implementations, especially the running time. If parallelism techniques, such as GPUs and multitasking, are applicable, you must carefully and rigorously introduce those techniques into the implementations to enhance the efficiency. 
+- The implemented models must be able to be integrated into the existing Zombie Game Simualtion Framework smoothly. And, you must explicitly enable choosing the models when running simulations in a friendly way. 
+- After the implementation of the models, you must rigorously and comprehensively test the models againts the test suite. Moreover, you must impose integration tests over the entire Zombie Game Simulation Framework with the decision-making models integrated in it.
+- You must organize all generated contents for the models reasonably in folders. 
+- You must put comments in the code in a reasonable yet concise way so that human reviewers can easily understand your implementation. 
+- You must explicitly provide a detailed and friendly explanation of your implementations, such as the architectures of the models, the pipelines for data preparation, modeling training, model testing, hyperparameter tuning, and all other steps, how the models are integrated into the existing Zombie Game Simulation Framework, how to save and load the models, and how to make the models evolve through continuing running simulations. Diagrams and other visualization methods are highly needed. 
+- You must summarize your work for this step at the end. 
 - If you have questions during the generation, you must ask me before continuing. 
 
 

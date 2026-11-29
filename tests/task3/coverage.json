@@ -1,0 +1,1367 @@
+{
+  "action_witnesses": [
+    "bite",
+    "build_barricade",
+    "claw",
+    "close_gate",
+    "dash",
+    "demolish",
+    "drop",
+    "eat",
+    "feed",
+    "first_aid",
+    "guard",
+    "mark_target",
+    "melee",
+    "move",
+    "open_gate",
+    "pickup",
+    "power_strike",
+    "prophylaxis",
+    "rally",
+    "recon",
+    "repair_barrier",
+    "rest",
+    "scream",
+    "signal",
+    "smash",
+    "spit",
+    "transfer",
+    "treat_infection",
+    "wait"
+  ],
+  "families": [
+    {
+      "approved_fixture_scope": "Valid minimal Human and Zombie configurations; each role plus absent role",
+      "approved_oracle_scope": "Resolve declared applicability, one species actor per agent, no fictitious persisted `NONE` role. I/O.",
+      "case_ids": [
+        "T3-SPEC-001.Human_None",
+        "T3-SPEC-001.Human_DOCTOR",
+        "T3-SPEC-001.Human_WARRIOR",
+        "T3-SPEC-001.Human_SCOUT",
+        "T3-SPEC-001.Human_ENGINEER",
+        "T3-SPEC-001.Zombie_None",
+        "T3-SPEC-001.Zombie_TYRANT",
+        "T3-SPEC-001.Zombie_RUNNER",
+        "T3-SPEC-001.Zombie_SPITTER",
+        "T3-SPEC-001.Zombie_SCREAMER"
+      ],
+      "family": "T3-SPEC-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Invalid weights, nonpositive horizon/population/trace timescale, NaN/Infinity, Boolean counts, unknown settings",
+      "approved_oracle_scope": "Reject before allocation or training with a field-specific error; no fallback to an undeclared configuration. I/O/process.",
+      "case_ids": [
+        "T3-SPEC-002.0",
+        "T3-SPEC-002.1",
+        "T3-SPEC-002.2",
+        "T3-SPEC-002.3",
+        "T3-SPEC-002.4",
+        "T3-SPEC-002.5",
+        "T3-SPEC-002.6",
+        "T3-SPEC-002.7",
+        "T3-SPEC-002.8",
+        "T3-SPEC-002.9",
+        "T3-SPEC-002.10",
+        "T3-SPEC-002.11"
+      ],
+      "family": "T3-SPEC-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Change objective, encoder cap, action grid, scenario physics or split contents",
+      "approved_oracle_scope": "Change the relevant experiment/semantic manifest hash; never retain a stale identity. Execution-only changes remain distinguished from semantic changes. Artifact.",
+      "case_ids": [
+        "T3-SPEC-003.objective",
+        "T3-SPEC-003.candidate_limit",
+        "T3-SPEC-003.action_grid",
+        "T3-SPEC-003.scenario",
+        "T3-SPEC-003.split"
+      ],
+      "family": "T3-SPEC-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Proposed scenario attempts births, revival, automatic role change or a new signal alphabet without extension",
+      "approved_oracle_scope": "Reject unsupported semantics; an encoder setting cannot change ontology rules. I/O.",
+      "case_ids": [
+        "T3-SPEC-004.births",
+        "T3-SPEC-004.revival",
+        "T3-SPEC-004.automatic_role_change",
+        "T3-SPEC-004.learned_signal_alphabet"
+      ],
+      "family": "T3-SPEC-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Literal self, neighbor, object and signal fields with known scales, missing fields and actual zeros",
+      "approved_oracle_scope": "Tensor positions, units, clipping and presence masks match the test-owned schema. I/O/math.",
+      "case_ids": [
+        "T3-OBS-001"
+      ],
+      "family": "T3-OBS-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Two authoritative worlds differ only in unseen agents/geometry and opponent private memory; supplied local observation equal",
+      "approved_oracle_scope": "Actor tensors, candidates and probabilities equal; no global-query call. Critic may differ. Trace/I/O.",
+      "case_ids": [
+        "T3-OBS-002.agents",
+        "T3-OBS-002.geometry",
+        "T3-OBS-002.opponent_memory"
+      ],
+      "family": "T3-OBS-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Inject model-assignment paths, raw IDs, utility scores and unrelated bookkeeping fields",
+      "approved_oracle_scope": "Excluded fields cannot affect neural features/probabilities; typed references still resolve correct targets. I/O.",
+      "case_ids": [
+        "T3-OBS-003"
+      ],
+      "family": "T3-OBS-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Shuffle entity dictionaries; consistently rename IDs without cap-distance ties",
+      "approved_oracle_scope": "Align by typed intent/entity correspondence; pooled actor representation and intent probabilities agree within declared tolerance. I/O.",
+      "case_ids": [
+        "T3-OBS-004"
+      ],
+      "family": "T3-OBS-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Empty inputs; exactly/above 64 agents, 64 surfaces, 32 objects, 32 signals and 128 cached records",
+      "approved_oracle_scope": "Valid empty encoding; documented cap selection; exact observed overflow diagnostics; no invisible count leakage. I/O.",
+      "case_ids": [
+        "T3-OBS-005.agents_0",
+        "T3-OBS-005.agents_1",
+        "T3-OBS-005.agents_64",
+        "T3-OBS-005.agents_65",
+        "T3-OBS-005.surfaces_0",
+        "T3-OBS-005.surfaces_1",
+        "T3-OBS-005.surfaces_64",
+        "T3-OBS-005.surfaces_65",
+        "T3-OBS-005.objects_0",
+        "T3-OBS-005.objects_1",
+        "T3-OBS-005.objects_32",
+        "T3-OBS-005.objects_33",
+        "T3-OBS-005.signals_0",
+        "T3-OBS-005.signals_1",
+        "T3-OBS-005.signals_32",
+        "T3-OBS-005.signals_33",
+        "T3-OBS-005.cache_0",
+        "T3-OBS-005.cache_1",
+        "T3-OBS-005.cache_128",
+        "T3-OBS-005.cache_129"
+      ],
+      "family": "T3-OBS-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Partial barrier surfaces, dated reports, expired signals and remembered moving targets",
+      "approved_oracle_scope": "Do not reconstruct unseen corners or treat stale coordinates as current visibility; ages/provenance preserved. I/O/trace.",
+      "case_ids": [
+        "T3-OBS-006"
+      ],
+      "family": "T3-OBS-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Fit normalizer on training values with mean 2; feed extreme validation/test values",
+      "approved_oracle_scope": "Fit state depends on training only; evaluation leaves its digest unchanged. I/O/artifact/access trace.",
+      "case_ids": [
+        "T3-OBS-007"
+      ],
+      "family": "T3-OBS-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Independent legal witnesses for all 29 action names across both absent-role and eight specialized-role cases",
+      "approved_oracle_scope": "Each action is representable when its witness permits it; decoded intent enters the real engine. Coverage and actual action trace.",
+      "case_ids": [
+        "T3-ACT-001.move",
+        "T3-ACT-001.wait",
+        "T3-ACT-001.rest",
+        "T3-ACT-001.signal",
+        "T3-ACT-001.melee",
+        "T3-ACT-001.pickup",
+        "T3-ACT-001.drop",
+        "T3-ACT-001.transfer",
+        "T3-ACT-001.eat",
+        "T3-ACT-001.first_aid",
+        "T3-ACT-001.open_gate",
+        "T3-ACT-001.close_gate",
+        "T3-ACT-001.claw",
+        "T3-ACT-001.bite",
+        "T3-ACT-001.feed",
+        "T3-ACT-001.smash",
+        "T3-ACT-001.treat_infection",
+        "T3-ACT-001.prophylaxis",
+        "T3-ACT-001.power_strike",
+        "T3-ACT-001.guard",
+        "T3-ACT-001.recon",
+        "T3-ACT-001.mark_target",
+        "T3-ACT-001.build_barricade",
+        "T3-ACT-001.repair_barrier",
+        "T3-ACT-001.rally",
+        "T3-ACT-001.demolish",
+        "T3-ACT-001.dash",
+        "T3-ACT-001.spit",
+        "T3-ACT-001.scream"
+      ],
+      "family": "T3-ACT-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "For applicable actions, vary wrong species/role, cooldown, stamina, inventory/charges and distance around legal bounds",
+      "approved_oracle_scope": "Mask only locally known impossibilities; exact boundary behavior follows ontology. Do not assert every failure dimension applies to every action. I/O/trace.",
+      "case_ids": [
+        "T3-ACT-002.treat_infection_role",
+        "T3-ACT-002.prophylaxis_role",
+        "T3-ACT-002.power_strike_role",
+        "T3-ACT-002.guard_role",
+        "T3-ACT-002.recon_role",
+        "T3-ACT-002.mark_target_role",
+        "T3-ACT-002.build_barricade_role",
+        "T3-ACT-002.repair_barrier_role",
+        "T3-ACT-002.rally_role",
+        "T3-ACT-002.demolish_role",
+        "T3-ACT-002.dash_role",
+        "T3-ACT-002.spit_role",
+        "T3-ACT-002.scream_role",
+        "T3-ACT-002.first_aid_resources",
+        "T3-ACT-002.treat_infection_resources",
+        "T3-ACT-002.prophylaxis_resources",
+        "T3-ACT-002.build_barricade_resources",
+        "T3-ACT-002.repair_barrier_resources",
+        "T3-ACT-002.eat_resources"
+      ],
+      "family": "T3-ACT-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Enumerate declared heading/duration, wait/rest, resource-quantity and construction-grid choices",
+      "approved_oracle_scope": "Exact allowed templates, deduplication and role-fixed durations; no undeclared tactical pruning. I/O with test-owned expected parameter sets.",
+      "case_ids": [
+        "T3-ACT-003"
+      ],
+      "family": "T3-ACT-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Identical observation, hidden gate/build occupancy changed",
+      "approved_oracle_scope": "Candidate remains locally identical; engine may reject authoritative admission. No hidden feasibility call. I/O/trace.",
+      "case_ids": [
+        "T3-ACT-004"
+      ],
+      "family": "T3-ACT-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "More than 128 candidates, several nonempty action kinds, extreme unused utility metadata",
+      "approved_oracle_scope": "Retain a representative of every nonempty supported kind and wait; report dropped candidates; no utility-ranked cap selection. I/O.",
+      "case_ids": [
+        "T3-ACT-005"
+      ],
+      "family": "T3-ACT-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Codec round-trip with rational times, paths, quantities, payload timestamps and distinct typed targets",
+      "approved_oracle_scope": "Decode exact original intents; float features are not used to reconstruct lossy authoritative parameters. I/O.",
+      "case_ids": [
+        "T3-ACT-006"
+      ],
+      "family": "T3-ACT-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Permute candidate order and alter padding; replay stored rollout candidates after the generator changes",
+      "approved_oracle_scope": "Probabilities align by intent; padding has zero probability; PPO uses the original recorded candidate set. Sampling equality requires canonical-order profile. I/O/trace.",
+      "case_ids": [
+        "T3-ACT-007"
+      ],
+      "family": "T3-ACT-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Healthy/infected humans, Warriors and non-Warriors observe comparable targets; trap tactical-generator calls",
+      "approved_oracle_scope": "Neutral proposals do not impose Doctor rendezvous, interception, flight or formation objectives. Capability differences remain legitimate. I/O/call trace.",
+      "case_ids": [
+        "T3-ACT-008"
+      ],
+      "family": "T3-ACT-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Rotate/reflect an axis-aligned compatible map and candidate fixture; separately run learned policy on transformed worlds",
+      "approved_oracle_scope": "Candidate geometry transforms correctly where the grid permits; learned policy robustness is measured, not required to be equivariant. I/O/report.",
+      "case_ids": [
+        "T3-ACT-009"
+      ],
+      "family": "T3-ACT-009",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Multiple roles/identities per species; update only Human actor parameters",
+      "approved_oracle_scope": "Within-species shared parameter storage; Human/Zombie storage disjoint; Zombie digest unchanged. Parameter/optimizer trace.",
+      "case_ids": [
+        "T3-NET-001"
+      ],
+      "family": "T3-NET-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Interleave two agents through one model instance, then compare isolated inference with identical inputs/RNGs",
+      "approved_oracle_scope": "Same per-agent outputs; no aliased/private-state leakage; caller input memory remains unchanged. I/O.",
+      "case_ids": [
+        "T3-NET-002"
+      ],
+      "family": "T3-NET-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Known recurrent-cell weights; sequence replay versus stepwise inference with burn-in and padding",
+      "approved_oracle_scope": "Matching valid-step outputs; padding/burn-in excluded from actor loss; no gradient across detached/true episode boundaries. Math/gradient trace.",
+      "case_ids": [
+        "T3-NET-003"
+      ],
+      "family": "T3-NET-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Several agents decide simultaneously, one later dies/converts",
+      "approved_oracle_scope": "Team GRU advances once per unique world/faction boundary, survives individual lifecycle changes; actor GRUs use their own timestamps. Trace.",
+      "case_ids": [
+        "T3-NET-004"
+      ],
+      "family": "T3-NET-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Critic-only backward pass with detached focal actor history; remove critic access at deployment",
+      "approved_oracle_scope": "Critic loss has no gradient into actor parameters/history; deployed actor uses no critic inputs/files. Parameter/gradient/data-flow trace.",
+      "case_ids": [
+        "T3-NET-005"
+      ],
+      "family": "T3-NET-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Batch and scalar inference with distinct supplied RNGs, roles and memories; swapped processing order",
+      "approved_oracle_scope": "Corresponding probabilities/memory agree; no extra RNG consumption or state aliasing. Exact-profile sampled intent equality tested separately. I/O/RNG trace.",
+      "case_ids": [
+        "T3-NET-006"
+      ],
+      "family": "T3-NET-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Wrong-species artifact, invalid hidden-state size, corrupt finite JSON envelope",
+      "approved_oracle_scope": "Reject incompatibility before altering state; fresh memory only at documented initialization/reset. I/O/artifact.",
+      "case_ids": [
+        "T3-NET-007.wrong_species",
+        "T3-NET-007.hidden_size",
+        "T3-NET-007.memory_envelope"
+      ],
+      "family": "T3-NET-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Ten-identity, 600 s conversion/death example from the testing plan",
+      "approved_oracle_scope": "`C_H=.80`, `C_Z=.625`; controller scores `.05/.10`; every interval and terminal term correct. Math/event trace.",
+      "case_ids": [
+        "T3-TIME-001.q0",
+        "T3-TIME-001.q0.25",
+        "T3-TIME-001.q1"
+      ],
+      "family": "T3-TIME-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Split/recombine intervals at action/lifecycle times; include a reward event exactly at a split",
+      "approved_oracle_scope": "Identical integrated outcome and each discrete event counted once using ledger identity/cursors. Math.",
+      "case_ids": [
+        "T3-TIME-002"
+      ],
+      "family": "T3-TIME-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Irregular `[1,2,1]` durations and the literal GAE fixture",
+      "approved_oracle_scope": "Residuals `[1.1,2.1,2.4]`, advantages `[2.45,2.7,2.4]`, targets `[2.85,3.2,3]`. Math.",
+      "case_ids": [
+        "T3-TIME-003.terminal",
+        "T3-TIME-003.cutoff"
+      ],
+      "family": "T3-TIME-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Positive-discount rate/event fixture and beta near zero",
+      "approved_oracle_scope": "Correct within-interval discount and stable undiscounted limit; fixed-per-decision discount mutant rejected. Math.",
+      "case_ids": [
+        "T3-TIME-004.beta0",
+        "T3-TIME-004.beta0.6931471805599453",
+        "T3-TIME-004.beta1e-12"
+      ],
+      "family": "T3-TIME-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "`N0=3,T=10`: 2 humans/1 zombie; Human A dies at 2; others survive; eta=.5",
+      "approved_oracle_scope": "`C_H=17/30`, `C_Z=1/2`, `S_A=1/15`; alpha=.25 zero-baseline combined full return for A at time 0 is `53/120`. Math.",
+      "case_ids": [
+        "T3-TIME-005"
+      ],
+      "family": "T3-TIME-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Controller death, conversion, horizon, external pause and collection-only chunk boundaries",
+      "approved_oracle_scope": "Correct distinct masks; no Zombie individual bootstrap into Human return; faction credit persists; bonus once. Math/trace.",
+      "case_ids": [
+        "T3-TIME-006.death",
+        "T3-TIME-006.conversion",
+        "T3-TIME-006.horizon",
+        "T3-TIME-006.cutoff"
+      ],
+      "family": "T3-TIME-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Same event stream represented with different simultaneous actor counts",
+      "approved_oracle_scope": "One faction reward event/value target per world boundary; actor reuse does not multiply the faction ledger. Math/trace.",
+      "case_ids": [
+        "T3-TIME-007"
+      ],
+      "family": "T3-TIME-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Cure, repeated exposure, failed attack, successful life-capped healing and starvation",
+      "approved_oracle_scope": "Principal outcome reward counts actual population/survival consequences, not attempts or invented cure/damage bonuses. Legacy shaped rewards remain separate. Math/trace.",
+      "case_ids": [
+        "T3-TIME-008.cure",
+        "T3-TIME-008.repeated_exposure",
+        "T3-TIME-008.miss",
+        "T3-TIME-008.healing",
+        "T3-TIME-008.starvation_damage"
+      ],
+      "family": "T3-TIME-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Scale population with replicated independent groups; compare alpha=0/1 and mixed weights",
+      "approved_oracle_scope": "Fixed `N0` scaling preserves declared marginal self/ally tradeoff; survivor-count denominator mutant rejected. Math.",
+      "case_ids": [
+        "T3-TIME-009"
+      ],
+      "family": "T3-TIME-009",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Reverse AEC ordering for a shared batch with contention and reciprocal attacks",
+      "approved_oracle_scope": "Observations frozen before submission; actual engine admission/arbitration preserved. World/decision trace.",
+      "case_ids": [
+        "T3-COLLECT-001"
+      ],
+      "family": "T3-COLLECT-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Multiple identities and every role; some become busy/idle or die",
+      "approved_oracle_scope": "Exactly eligible controlled actors contribute decisions; no first-identity-only selection; no dead-agent decisions. Roster/trace.",
+      "case_ids": [
+        "T3-COLLECT-002"
+      ],
+      "family": "T3-COLLECT-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Human converts while busy, in Human-learning and Zombie-learning rounds",
+      "approved_oracle_scope": "Old episode/action ends, reservations released, fresh role-free Zombie memory; correct frozen opponent/learner artifact for the round. Trace.",
+      "case_ids": [
+        "T3-COLLECT-003.Human",
+        "T3-COLLECT-003.Zombie"
+      ],
+      "family": "T3-COLLECT-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Last zombie dies while a living infected human will convert later",
+      "approved_oracle_scope": "World and Zombie faction timeline continue; later conversion enrolls a new controller and preserves earlier Zombie faction consequences. Trace.",
+      "case_ids": [
+        "T3-COLLECT-004"
+      ],
+      "family": "T3-COLLECT-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Treatment finishes just before/exactly at conversion; lethal bite and death-before-deadline",
+      "approved_oracle_scope": "Real ontology ordering governs cure/conversion/death; no revived or doubly enrolled identity. Event/RNG trace.",
+      "case_ids": [
+        "T3-COLLECT-005.2.9",
+        "T3-COLLECT-005.3",
+        "T3-COLLECT-005.3.1",
+        "T3-COLLECT-005.lethal"
+      ],
+      "family": "T3-COLLECT-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Worlds A/B yield 3/5 decisions; force `A1,B1,A2,B2` to reach target 4 before either finishes; pending long action",
+      "approved_oracle_scope": "Collect all 8 and overshoot 4; stop new worlds; no optimization/publication until both finish. Trace/counters.",
+      "case_ids": [
+        "T3-COLLECT-006"
+      ],
+      "family": "T3-COLLECT-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Pause/resume a live world; inject an old-policy shard into a later update",
+      "approved_oracle_scope": "Resume with original behavior version; reject mixed/stale ownership; no silent row deletion. Trace/artifact.",
+      "case_ids": [
+        "T3-COLLECT-007"
+      ],
+      "family": "T3-COLLECT-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Horizon during a long action; all dead; only one faction absent",
+      "approved_oracle_scope": "Correct world terminal reason, pending occurrence retention, reward masks and individual/faction timeline endpoints. Trace.",
+      "case_ids": [
+        "T3-COLLECT-008.horizon",
+        "T3-COLLECT-008.all_dead",
+        "T3-COLLECT-008.human_extinct",
+        "T3-COLLECT-008.zombie_extinct"
+      ],
+      "family": "T3-COLLECT-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Masked logits `[ln2,ln3,100]`; all-masked raw network input; eligible actor candidate generation",
+      "approved_oracle_scope": "`[.4,.6,0]`, correct log-prob/entropy; raw all-masked input raises typed error; generator retains wait; recorded engine fallback is not a learned success. Math/trace.",
+      "case_ids": [
+        "T3-OPT-001.masked",
+        "T3-OPT-001.all_masked"
+      ],
+      "family": "T3-OPT-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Four positive/negative-advantage clipping examples",
+      "approved_oracle_scope": "Correct surrogate branches and actor-loss sign; finite-difference gradients away from kinks. Math/gradients.",
+      "case_ids": [
+        "T3-OPT-002.0",
+        "T3-OPT-002.1",
+        "T3-OPT-002.2",
+        "T3-OPT-002.3"
+      ],
+      "family": "T3-OPT-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Identical old/new weights then controlled perturbation",
+      "approved_oracle_scope": "Ratio one initially, correct nonzero new-logit gradients; no gradient through old logits, old log probabilities or advantages. Math/gradient trace.",
+      "case_ids": [
+        "T3-OPT-003"
+      ],
+      "family": "T3-OPT-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Tiny scalar Adam update and large known gradient vector",
+      "approved_oracle_scope": "Correct moments/update direction, declared epsilon, norm clipping and finite resulting weights. Math/state trace.",
+      "case_ids": [
+        "T3-OPT-004.adam",
+        "T3-OPT-004.norm"
+      ],
+      "family": "T3-OPT-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Self/team advantages with deliberately unequal scales and nontrivial value normalization",
+      "approved_oracle_scope": "Restore reward units, mix first, normalize once; singleton/constant arrays finite. Separate-normalization mutant rejected. Math.",
+      "case_ids": [
+        "T3-OPT-005.mixed",
+        "T3-OPT-005.single",
+        "T3-OPT-005.constant"
+      ],
+      "family": "T3-OPT-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Sequences with padding, burn-in, unequal lengths and a final short minibatch",
+      "approved_oracle_scope": "Correct loss denominators; every valid row used as scheduled; tail retained; no cross-controller recurrence. Trace/math.",
+      "case_ids": [
+        "T3-OPT-006"
+      ],
+      "family": "T3-OPT-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Team boundary shared by many actors; individual value heads reference different times",
+      "approved_oracle_scope": "Team loss counted once and correct global embedding attached to each focal value target. Trace/math.",
+      "case_ids": [
+        "T3-OPT-007"
+      ],
+      "family": "T3-OPT-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Full old/current categorical distributions on recorded candidates; per-species epoch KL below/at/above .02",
+      "approved_oracle_scope": "Compute `KL(old",
+      "case_ids": [
+        "T3-OPT-008.same",
+        "T3-OPT-008.changed",
+        "T3-OPT-008.stop0.019",
+        "T3-OPT-008.stop0.02",
+        "T3-OPT-008.stop0.021"
+      ],
+      "family": "T3-OPT-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Different learned action durations with entropy on/off; inject NaN loss/gradient",
+      "approved_oracle_scope": "Outcome scores exclude entropy; diagnostics expose decision-frequency bias; nonfinite optimization stops before artifact publication. Trace/report.",
+      "case_ids": [
+        "T3-OPT-009.accounting",
+        "T3-OPT-009.loss",
+        "T3-OPT-009.gradient",
+        "T3-OPT-009.return"
+      ],
+      "family": "T3-OPT-009",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Real small-network training with controlled seeds and recorded optimizer inputs",
+      "approved_oracle_scope": "Actual forward/backward steps, finite losses and expected parameter changes; truthful decision/episode/update counts. I/O/trace/artifact.",
+      "case_ids": [
+        "T3-TRAIN-001"
+      ],
+      "family": "T3-TRAIN-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Curriculum RNG draws and deterministic stage/retained-task validation results",
+      "approved_oracle_scope": "Declared mixture and promotion guard obeyed; a retained-task regression blocks promotion; no test-data lookup. Trace.",
+      "case_ids": [
+        "T3-TRAIN-002"
+      ],
+      "family": "T3-TRAIN-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Principal emergence arm with teacher/heuristic APIs trapped",
+      "approved_oracle_scope": "Random initialization provenance; no imitation labels/checkpoint or tactical-score input. Utility opponents are still allowed. Access/call trace.",
+      "case_ids": [
+        "T3-TRAIN-003"
+      ],
+      "family": "T3-TRAIN-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "League draws just below/at/above .5 and .8; archive empty",
+      "approved_oracle_scope": "Exact 50/30/20 selection; declared startup 80/20 fallback; no unrecorded opponent substitution. Trace.",
+      "case_ids": [
+        "T3-TRAIN-004.False",
+        "T3-TRAIN-004.True"
+      ],
+      "family": "T3-TRAIN-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Publish a new opponent mid-episode; alter archived checkpoint bytes",
+      "approved_oracle_scope": "Existing world retains its original opponent; tampering fails hash validation; future-world assignment explicit. Artifact/trace.",
+      "case_ids": [
+        "T3-TRAIN-005"
+      ],
+      "family": "T3-TRAIN-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Different operator/worker completion order and seeded sampler streams",
+      "approved_oracle_scope": "Reproducible declared trial ordering and provenance; no unintended RNG-stream collisions; concurrency differences qualified by profile. Trace.",
+      "case_ids": [
+        "T3-TRAIN-006"
+      ],
+      "family": "T3-TRAIN-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "IPPO and centralized counterpart on identical complete-world trajectories including deceased controllers",
+      "approved_oracle_scope": "Identical Monte Carlo targets and actor/candidate representation; only allowed critic information differs. I/O/trace.",
+      "case_ids": [
+        "T3-TRAIN-007"
+      ],
+      "family": "T3-TRAIN-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Event/decision/opponent/burn-in/epoch counters intentionally differ",
+      "approved_oracle_scope": "Budget counts learning-faction decisions; all other quantities reported separately; no inflated sample claim. Trace/report.",
+      "case_ids": [
+        "T3-TRAIN-008"
+      ],
+      "family": "T3-TRAIN-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Fixed-default no-search path and finite 2\u00d72 grid; duplicate/unknown parameters",
+      "approved_oracle_scope": "Exactly declared trials/seed replications; canonical IDs; invalid search rejected before allocation. Manifest/trace.",
+      "case_ids": [
+        "T3-TUNE-001"
+      ],
+      "family": "T3-TUNE-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Synthetic A/B/C ranking table, plus unequal-family-size aggregation fixture from the testing plan",
+      "approved_oracle_scope": "Select B under both specified fixtures; changing test scores/completion order has no effect; frozen family weights respected. I/O/access trace.",
+      "case_ids": [
+        "T3-TUNE-002.ranking",
+        "T3-TUNE-002.aggregation"
+      ],
+      "family": "T3-TUNE-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Earlier checkpoint has better validation than latest; exact ties",
+      "approved_oracle_scope": "Use frozen checkpoint-selection rule and deterministic tie resolution, not training reward or filesystem order. Trace/artifact.",
+      "case_ids": [
+        "T3-TUNE-003"
+      ],
+      "family": "T3-TUNE-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Best cohort candidate violates individual-survival guard",
+      "approved_oracle_scope": "Select an admissible candidate or report no winner; do not ignore guard to ensure selection. I/O/report.",
+      "case_ids": [
+        "T3-TUNE-004"
+      ],
+      "family": "T3-TUNE-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Trainer, normalizer, curriculum and archive request forbidden split information",
+      "approved_oracle_scope": "Access fails before data is returned; rejected request recorded; changing unopened test data leaves selection unchanged. Access trace.",
+      "case_ids": [
+        "T3-TUNE-005.trainer",
+        "T3-TUNE-005.normalizer",
+        "T3-TUNE-005.curriculum",
+        "T3-TUNE-005.archive",
+        "T3-TUNE-005.tuner"
+      ],
+      "family": "T3-TUNE-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Different seed/path labels hide same canonical layout/scenario content; published smoke test reused as \u201cunseen\u201d",
+      "approved_oracle_scope": "Detect split overlap or label reuse honestly; no unseen-instance claim based solely on distinct integers. Manifest/report.",
+      "case_ids": [
+        "T3-TUNE-006"
+      ],
+      "family": "T3-TUNE-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Trial crashes, times out, gives NaN or misses a required seed; allowed infrastructure retry",
+      "approved_oracle_scope": "Preserve all attempts/costs; incomplete candidate ineligible; no favorable-seed replacement. Trace/report.",
+      "case_ids": [
+        "T3-TUNE-007.crash",
+        "T3-TUNE-007.timeout",
+        "T3-TUNE-007.nan_score",
+        "T3-TUNE-007.missing_seed"
+      ],
+      "family": "T3-TUNE-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Budget exhausted before next launch; in-flight complete episodes exceed soft decision target",
+      "approved_oracle_scope": "Stop launches, retain actual overshoot, obey hard resource stop with incomplete verdict if necessary. Counters/trace.",
+      "case_ids": [
+        "T3-TUNE-008"
+      ],
+      "family": "T3-TUNE-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Resume tuner at supported boundary",
+      "approved_oracle_scope": "Same remaining trial schedule, incumbent and final selection; no duplicate completed trial or lost failed attempt. Artifact/trace.",
+      "case_ids": [
+        "T3-TUNE-009"
+      ],
+      "family": "T3-TUNE-009",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Change objective, validation set, baseline, analysis code or selected artifact after selection freeze",
+      "approved_oracle_scope": "Invalidate/reissue selection identity; no old sealed-evaluation claim survives changed inputs. Artifact/report.",
+      "case_ids": [
+        "T3-TUNE-010.objective",
+        "T3-TUNE-010.validation",
+        "T3-TUNE-010.baseline",
+        "T3-TUNE-010.analysis_code",
+        "T3-TUNE-010.selected_weights"
+      ],
+      "family": "T3-TUNE-010",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Select baseline using validation; hidden-test ordering favors a different comparator",
+      "approved_oracle_scope": "Baseline fixed or preregistered simultaneous set retained; no post-test comparator selection. Access/selection trace.",
+      "case_ids": [
+        "T3-TUNE-011"
+      ],
+      "family": "T3-TUNE-011",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Evaluation with optimizer/normalizer mutation traps and selected artifact digests",
+      "approved_oracle_scope": "No optimizer step or actor/critic weight/normalizer mutation; simulator world and episode-private memory evolve normally; memory resets between episodes. I/O/artifact/trace.",
+      "case_ids": [
+        "T3-EVAL-001"
+      ],
+      "family": "T3-EVAL-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Human conversion followed by Zombie death; horizon survivor; incomplete run",
+      "approved_oracle_scope": "Correct distinct identity/species/controller metrics and causes/censoring; failure never silently becomes survival. Math/report.",
+      "case_ids": [
+        "T3-EVAL-002"
+      ],
+      "family": "T3-EVAL-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Raw ledger with known populations, successful/failed cures, actual healing and rejected actions",
+      "approved_oracle_scope": "Independent metric totals agree; full outcome components remain available, not only reward. Math/trace/report.",
+      "case_ids": [
+        "T3-EVAL-003"
+      ],
+      "family": "T3-EVAL-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Paired runs, missing/duplicate IDs and literal bootstrap indices for shared-scenario and independent-scenario designs",
+      "approved_oracle_scope": "Preserve crossed/shared scenario blocks or nested independent draws as appropriate; correct quantiles/missing-data policy; no per-agent pseudoreplication. Math/report.",
+      "case_ids": [
+        "T3-EVAL-004.shared",
+        "T3-EVAL-004.nested",
+        "T3-EVAL-004.quantiles"
+      ],
+      "family": "T3-EVAL-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Permute rows, duplicate agent records within one world, swap model labels",
+      "approved_oracle_scope": "Order invariant aggregates; experimental sample count unchanged by agent duplication; paired difference reverses sign. Math/report.",
+      "case_ids": [
+        "T3-EVAL-005"
+      ],
+      "family": "T3-EVAL-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Boundary results around Delta C=.05, CI lower bound zero and survival decline=.05",
+      "approved_oracle_scope": "Separate practical effect, confidence and guard verdicts; equality rules explicit; no false capability pass. Math/report.",
+      "case_ids": [
+        "T3-EVAL-006.0",
+        "T3-EVAL-006.1",
+        "T3-EVAL-006.2",
+        "T3-EVAL-006.3",
+        "T3-EVAL-006.4"
+      ],
+      "family": "T3-EVAL-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Synthetic cyclic cross-play matrix; missing matchup",
+      "approved_oracle_scope": "Preserve directed matchup IDs and outcomes; missing cell visible; no unsupported total ranking/dominance claim. Report.",
+      "case_ids": [
+        "T3-EVAL-007"
+      ],
+      "family": "T3-EVAL-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Failed episodes, multiple endpoints and attractive replay",
+      "approved_oracle_scope": "Retain failures/seeds; preregistered multiplicity/primary labels; representative replay follows declared selection rule. Report/provenance.",
+      "case_ids": [
+        "T3-EVAL-008"
+      ],
+      "family": "T3-EVAL-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "New seeds on old maps versus held-out layouts; fixed-density scale versus crowding",
+      "approved_oracle_scope": "Correct generalization labels; separate population and density conditions; no unsupported distribution claims. Manifest/report.",
+      "case_ids": [
+        "T3-EVAL-009"
+      ],
+      "family": "T3-EVAL-009",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Alter a raw result, normalizer, metric definition or analysis code after report generation",
+      "approved_oracle_scope": "Provenance invalidates cached conclusions; reanalysis produces a new record. Artifact/report.",
+      "case_ids": [
+        "T3-EVAL-010"
+      ],
+      "family": "T3-EVAL-010",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Three connected members at samples 0 through 10 s; 9 s variant; exactly 10 m distance",
+      "approved_oracle_scope": "Duration 10 s, not 11; threshold/size inclusivity correct; short variant rejected as persistent. Math/report.",
+      "case_ids": [
+        "T3-EMERGE-001.9",
+        "T3-EMERGE-001.10",
+        "T3-EMERGE-001.11"
+      ],
+      "family": "T3-EMERGE-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Chain component, membership split/merge, death, conversion and re-entry",
+      "approved_oracle_scope": "Correct components, Jaccard tracking/ties and lifespan; no duplicated lifetime or retained wrong-species membership. Report.",
+      "case_ids": [
+        "T3-EMERGE-002"
+      ],
+      "family": "T3-EMERGE-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Known role composition including absent role; local role availability changes",
+      "approved_oracle_scope": "Hand-calculated entropy and conditional comparison; descriptive relabeling not confused with physical-role intervention. Math/report.",
+      "case_ids": [
+        "T3-EMERGE-003"
+      ],
+      "family": "T3-EMERGE-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Successful treatment/first aid/transfer/rally versus failed or cancelled attempts",
+      "approved_oracle_scope": "Correct causal action/outcome linkage; cure not counted as healing; no benefit for attempts alone. Trace/report.",
+      "case_ids": [
+        "T3-EMERGE-004"
+      ],
+      "family": "T3-EMERGE-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Stockpile clustering without helpful interactions; null retaining density/resource attraction",
+      "approved_oracle_scope": "Proximity reported separately; no automatic functional-cooperation conclusion; null constraints verified. Report.",
+      "case_ids": [
+        "T3-EMERGE-005"
+      ],
+      "family": "T3-EMERGE-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Signal ablation from episode start with remembered report-navigation opportunity",
+      "approved_oracle_scope": "Remove live/cached/candidate signal information while preserving raw engine ledger; bypass mutant rejected. Trace/I/O.",
+      "case_ids": [
+        "T3-EMERGE-006"
+      ],
+      "family": "T3-EMERGE-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "GRU-only, cache-only and combined memory ablations; cross-seed partner shuffle",
+      "approved_oracle_scope": "Intervention scope accurate and versioned; unablated information not claimed removed. Trace/report.",
+      "case_ids": [
+        "T3-EMERGE-007.gru",
+        "T3-EMERGE-007.cache",
+        "T3-EMERGE-007.both"
+      ],
+      "family": "T3-EMERGE-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Unsupported/inconclusive hypothesis with valid pipeline; sensitivity grid missing cells",
+      "approved_oracle_scope": "Correct scientific verdict without software-test failure for absent emergence; missing required analysis is a procedural failure. Report.",
+      "case_ids": [
+        "T3-EMERGE-008"
+      ],
+      "family": "T3-EMERGE-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Save/load actor through ordinary registry and simulation checkpoint, not just tensor loader",
+      "approved_oracle_scope": "Full manifest/memory/source pin contract works; no hidden critic dependency. Artifact/real run trace.",
+      "case_ids": [
+        "T3-ARTIFACT-001"
+      ],
+      "family": "T3-ARTIFACT-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Tamper weights, normalizer, encoder cap, dependencies, species metadata or a required shard",
+      "approved_oracle_scope": "Reject incompatible artifact; no silent fallback reported as learned-model success. Artifact/I/O.",
+      "case_ids": [
+        "T3-ARTIFACT-002.weights",
+        "T3-ARTIFACT-002.normalizer",
+        "T3-ARTIFACT-002.encoder",
+        "T3-ARTIFACT-002.dependencies",
+        "T3-ARTIFACT-002.species",
+        "T3-ARTIFACT-002.shard"
+      ],
+      "family": "T3-ARTIFACT-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Simulation checkpoints before/after conversion and during actions; uninterrupted reference",
+      "approved_oracle_scope": "Same qualified CPU continuation, RNG/state/memory/event semantics; no Human-memory inheritance. Trace/artifact.",
+      "case_ids": [
+        "T3-ARTIFACT-003.before_conversion_memory",
+        "T3-ARTIFACT-003.before_conversion_sqlite",
+        "T3-ARTIFACT-003.after_conversion_memory",
+        "T3-ARTIFACT-003.after_conversion_sqlite",
+        "T3-ARTIFACT-003.during_move_memory",
+        "T3-ARTIFACT-003.during_move_sqlite",
+        "T3-ARTIFACT-003.during_treatment_memory",
+        "T3-ARTIFACT-003.during_treatment_sqlite"
+      ],
+      "family": "T3-ARTIFACT-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Training save/restore at completed update versus uninterrupted reference",
+      "approved_oracle_scope": "Actors/critics, optimizers, normalization, RNGs, counters, curriculum/league and offsets restored; same subsequent schedule/results. Artifact/trace.",
+      "case_ids": [
+        "T3-ARTIFACT-004"
+      ],
+      "family": "T3-ARTIFACT-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Interrupt partial collection under minimum resume profile",
+      "approved_oracle_scope": "Clearly incomplete segment; recover last supported checkpoint; abandoned rows not optimized; both attempts/cost retained. Artifact/report.",
+      "case_ids": [
+        "T3-ARTIFACT-005"
+      ],
+      "family": "T3-ARTIFACT-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Optional full mid-collection resume with busy actors, team histories and unfinished shards",
+      "approved_oracle_scope": "Qualify only if advertised: exact pending world/controller/faction/shard continuation; no duplicate rewards or updates. Trace/artifact.",
+      "case_ids": [
+        "T3-ARTIFACT-006"
+      ],
+      "family": "T3-ARTIFACT-006",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Crash before/after atomic publication and corrupt a partial write",
+      "approved_oracle_scope": "Restore a valid committed bundle or fail explicitly; never combine files from different generations. Artifact/process.",
+      "case_ids": [
+        "T3-ARTIFACT-007.before_write",
+        "T3-ARTIFACT-007.after_write",
+        "T3-ARTIFACT-007.after_rename",
+        "T3-ARTIFACT-007.after_register"
+      ],
+      "family": "T3-ARTIFACT-007",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Separate variants: legacy PPO manifest reproducer, supported same-build continuation, changed-build runtime-v2 artifact",
+      "approved_oracle_scope": "Legacy reproducer is diagnostic/unqualified if repair is outside scope, not a compatibility PASS. Supported continuation must succeed; incompatible build must reject. I/O/artifact.",
+      "case_ids": [
+        "T3-ARTIFACT-008.changed_build",
+        "T3-ARTIFACT-008.same_build"
+      ],
+      "family": "T3-ARTIFACT-008",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Human/Zombie defaults, per-agent override and conversion assignment",
+      "approved_oracle_scope": "Correct registered artifact/species/version selected; friendly metadata accurate. I/O/trace.",
+      "case_ids": [
+        "T3-SERVE-001.Human",
+        "T3-SERVE-001.Zombie"
+      ],
+      "family": "T3-SERVE-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Fresh worker process without incidental parent registrations",
+      "approved_oracle_scope": "Explicit plugin startup registration works; missing artifact/dependency gives actionable failure. Process/trace.",
+      "case_ids": [
+        "T3-SERVE-002"
+      ],
+      "family": "T3-SERVE-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "CLI/API and GUI model selections on a small real run",
+      "approved_oracle_scope": "Saved/reopened configuration preserves assignments; ordinary engine executes them; UI validation shows genuine failures. I/O/browser evidence.",
+      "case_ids": [
+        "T3-SERVE-003"
+      ],
+      "family": "T3-SERVE-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Optional artifact-grouped batch inference, policy exception and preparation cancellation",
+      "approved_oracle_scope": "Frozen observations/per-agent RNG/memory isolation; no partial publication; existing fallback/cancellation contracts preserved. Trace/process.",
+      "case_ids": [
+        "T3-SERVE-004"
+      ],
+      "family": "T3-SERVE-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "New models absent; rerun legacy default-model and extension/restart contracts",
+      "approved_oracle_scope": "Existing behavior remains qualified under preserved tests; new implementation cannot redefine legacy expectations. Regression report.",
+      "case_ids": [
+        "T3-SERVE-005"
+      ],
+      "family": "T3-SERVE-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "CPU preflight with missing PyTorch; optional GPU explicitly selected without availability",
+      "approved_oracle_scope": "Correct nonpassing readiness result; no silent skip or success attributed to historical training. Environment/process.",
+      "case_ids": [
+        "T3-RESOURCE-001.cpu",
+        "T3-RESOURCE-001.cuda"
+      ],
+      "family": "T3-RESOURCE-001",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Increase total recorded decisions with fixed active buffer/worker limits",
+      "approved_oracle_scope": "Bounded resident buffers and audited memory counters; retained disk rows/events complete; no silent history sampling. Resource/ledger trace.",
+      "case_ids": [
+        "T3-RESOURCE-002"
+      ],
+      "family": "T3-RESOURCE-002",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Inject low-space and ENOSPC at storage boundaries; quota forecast below reserve",
+      "approved_oracle_scope": "Do not launch an unaffordable job; clean failure/recovery and retained committed evidence; do not fill the real disk. Trace/process.",
+      "case_ids": [
+        "T3-RESOURCE-003.preflight",
+        "T3-RESOURCE-003.write"
+      ],
+      "family": "T3-RESOURCE-003",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Compare 1/2/4 environment workers and nested-pool settings",
+      "approved_oracle_scope": "Report controlled decisions/s, wall/simulated time, learner cost and bytes correctly; detect oversubscription/miscounting. Profile report.",
+      "case_ids": [
+        "T3-RESOURCE-004"
+      ],
+      "family": "T3-RESOURCE-004",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Tiny reference and separately budgeted 128/256/1,000-agent runs",
+      "approved_oracle_scope": "Scope and scale explicit; short prefix never labeled full baseline; no hardware-independent speed claim. Profile/report/artifact.",
+      "case_ids": [
+        "T3-RESOURCE-005.prefix",
+        "T3-RESOURCE-005.full"
+      ],
+      "family": "T3-RESOURCE-005",
+      "harness_test": null,
+      "status": "EXECUTABLE_PRODUCT_NOT_RUN"
+    },
+    {
+      "approved_fixture_scope": "Duplicate IDs, unknown requirements, missing assertions, source drift and empty filters",
+      "approved_oracle_scope": "Audit/selection error; no empty-suite pass; no automatic source refresh. I/O/report.",
+      "case_ids": [],
+      "family": "T3-HARNESS-001",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_001",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Missing parent arrays, vacuous wildcards, NaN, Boolean numeric values and malformed artifact references",
+      "approved_oracle_scope": "Independent assertions/schema reject bad evidence. Math/I/O.",
+      "case_ids": [],
+      "family": "T3-HARNESS-002",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_002",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "No adapter, malformed/unimportable factory, connected missing operation, runner fake as product",
+      "approved_oracle_scope": "Absent/unloadable adapter gives `NOT_RUN`/exit 2 with startup error retained; loaded unsupported execution gives nonpassing exit 1; fake rejected. Process/report.",
+      "case_ids": [],
+      "family": "T3-HARNESS-003",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_003",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Timeout, child exception, worker leak, cleanup exception and pass-flag-only response",
+      "approved_oracle_scope": "Nonpassing status, process containment and retained diagnostics. Process/I/O.",
+      "case_ids": [],
+      "family": "T3-HARNESS-004",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_004",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Mutate each named defect in testing-plan section 10 and the mathematical/lifecycle fixtures",
+      "approved_oracle_scope": "At least one mapped oracle rejects each mutant; report individual detection and gaps, not only aggregate percentage. Mutation report.",
+      "case_ids": [],
+      "family": "T3-HARNESS-005",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_005",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Inspect child request; trap production imports from oracle modules",
+      "approved_oracle_scope": "Expected answers withheld; oracle boundary respected; integration still calls the real engine. Trace/import audit.",
+      "case_ids": [],
+      "family": "T3-HARNESS-006",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_006",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Remove raw evidence file, corrupt hash, reuse output directory or leave uncommitted prefix",
+      "approved_oracle_scope": "Evidence integrity fails; no overwritten run or dangling success link; partial artifacts labeled. Artifact/report.",
+      "case_ids": [],
+      "family": "T3-HARNESS-007",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_007",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    },
+    {
+      "approved_fixture_scope": "Partial CPU success with absent scientific/full-scale gates",
+      "approved_oracle_scope": "Report exact selected scope and omitted gates; no full product/research qualification claim. Report.",
+      "case_ids": [],
+      "family": "T3-HARNESS-008",
+      "harness_test": "tests.task3.harness.test_harness.Harness.test_harness_008",
+      "status": "EXECUTABLE_HARNESS_QUALIFIED"
+    }
+  ],
+  "matrix_sha256": "8de7999cd343ceb781b132493a1b86a36cbc106c3602aec84ca6da65af1e5f31",
+  "metadata": {
+    "harness_families": 8,
+    "matrix_families": 116,
+    "product_cases": 280,
+    "product_families": 108,
+    "profiles": {
+      "browser": 1,
+      "cpu-core": 244,
+      "cpu-training": 6,
+      "integration": 27,
+      "optional-mid-resume": 1,
+      "scale": 1
+    }
+  },
+  "schema": "task3-coverage-v1"
+}

@@ -3,6 +3,11 @@ from .build_identity import LOADED_BUILD_DIGEST as _loaded_build_digest
 
 __version__ = "0.1.0"
 
+# Lazy factories make optional learned policies available in spawned workers too.
+# This imports neither PyTorch nor model weights.
+from .marl.registration import bootstrap as _register_marl
+_register_marl()
+
 
 def __getattr__(name):
     modules = {
