@@ -54,6 +54,10 @@ This task has been done. The ontology specifications are stored in the folder "o
 
 ### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework
 In this side task, you must create a set of themed slides for presenting the entire work of developing the Zombie Game Simulation Framework from top to bottom. 
+
+An initial version of the slides has been created, and is in the folder "presentation".
+
+**Requirements:**
 - The theme must follow the theme of Misericordia University (MU). A few themed logos for MU can be found in the folder "presentation/images". In general, the color pattern of MU is the combination of blue, gold, and white. You can find those colors from the aforementioned images. You must propose the theme to be implemented.
 - We also need to add the Mathematical Science Department into the theme explicitly. You will proposed how to implement this part. 
 - The presentation is planned to be around 15-30 minutes. You will determine the number of slides.
@@ -73,4 +77,10 @@ In this side task, you must create a set of themed slides for presenting the ent
     - AI and Human will create the documents, visualizations, interpretations, and other items in helping humans understand the development and the deliverables, interactively.
   - You may also explain how modern AI models, like you, work in and are trained for software development, in a brief, intuitive, and super friendly way. 
   - If there are other relevant topics you believe should be introduced, if any, you must propose. 
-- You must provide a full proposal for the slides first for me to review before continuing. 
+- You must implement the slides using LaTex.
+- You must explain a bit more (but not verbose) about how modern AI models are trained and how they work in general.
+- You must explain a bit about why AI-driven software development is actully needed in the near future, especially on the point that many tasks become addressable now with AI compared with traditional software development, and why humans cannot be and will not be replaced by AI during software development, especially on the point that Computer Science and related areas are becoming even more important than ever before rather than fading out.
+
+**Issues:**
+- The current theme does not look elegant or high-end enough. Rather, it looks mediocre to me. You must refine the theme, including colors, backgrounds, fonts, and layouts. 
+- The screenshots of the simulation GUI look rather weirdly outstanding. People could get confused about what those screenshots are supposed to express. You need to make them look more informative and intuitive.

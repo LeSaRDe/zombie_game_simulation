@@ -1,0 +1,326 @@
+[
+  {
+    "number": 1,
+    "title": "Responsible AI-Driven Software Development",
+    "duration_seconds": 30,
+    "notes": "This project asks how we can use AI to develop complex software while keeping its meaning, quality and direction under human control. Our case is the Zombie Game Simulation Framework. We will follow the requirements, review decisions, implementation and evidence that made the result inspectable. The aim is a working method that students and researchers can adapt to their own projects.",
+    "sources": [
+      "prompts/zombie_game_plans.md"
+    ],
+    "section": "A CASE STUDY IN RESPONSIBLE DEVELOPMENT"
+  },
+  {
+    "number": 2,
+    "title": "Why AI-assisted development matters",
+    "duration_seconds": 60,
+    "notes": "AI-assisted development matters because more domain questions can become candidates for working software. A researcher may need a specialized simulator, a small team may need a data tool, or a maintainer may need help understanding an unfamiliar system. AI can assist with the first code, tests and explanations, potentially changing what is practical to attempt. The benefit still depends on the task and the effort required to review the result. METR's February 2026 update reports that selection effects make its newer productivity estimates unreliable as a general measure. We should therefore learn and evaluate these methods without promising a universal speedup. This project demonstrates delivered capabilities, not a controlled productivity comparison.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "README.md",
+      "https://metr.org/blog/2026-02-24-uplift-update/"
+    ],
+    "section": "MOTIVATION"
+  },
+  {
+    "number": 3,
+    "title": "A world of agents, decisions and consequences",
+    "duration_seconds": 60,
+    "notes": "The world contains individual agents with identities, positions, life values and changing states. Humans and zombies can have specialized roles, such as Doctor and Tyrant, which grant different capabilities. Agents choose actions from local observations, and the simulation records what happens over time. This creates several connected engineering problems: timing, geometry, resources, decision models, persistent history and a usable interface. The implemented framework includes 29 action contracts and eight roles. It also supports research workflows such as comparing policies, replaying a run and studying population dynamics. These are capabilities of the framework; their presence alone does not establish a scientific finding.",
+    "sources": [
+      "README.md",
+      "ontology/zombie_game_ontology_v0.1.md",
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md"
+    ],
+    "section": "THE PROJECT"
+  },
+  {
+    "number": 4,
+    "title": "How language models learn",
+    "duration_seconds": 90,
+    "notes": "For language models, training starts with many examples of text and code. A common task is predicting the next token, which is a small piece of text. Training adjusts numerical parameters so the predictions improve, allowing the model to learn useful patterns. Further training can use worked examples and feedback. InstructGPT is one published example: human demonstrations and comparisons helped shape instruction-following behavior. Some reasoning-model training also uses rewards from checkable answers. DeepSeek-R1 describes code-related feedback based on predefined tests. These are examples of methods, not a claim that every model follows the same recipe. Finally, separate evaluations measure what a trained model can and cannot do. A good training score or plausible explanation does not guarantee that a new program is correct.",
+    "sources": [
+      "https://arxiv.org/html/2203.02155v1",
+      "https://arxiv.org/html/2501.12948v1"
+    ],
+    "section": "AI FOUNDATIONS"
+  },
+  {
+    "number": 5,
+    "title": "How a coding agent works during a task",
+    "duration_seconds": 75,
+    "notes": "During a task, a coding agent combines a trained model with tools and a control loop. The model generates its response one token at a time, conditioned on the available context and the tokens already generated. Tokens are small pieces of text. In Transformer models, attention computes weights for relationships among token representations, helping relevant context influence the next prediction. This is a learned computation, not a guarantee of understanding or correctness.\n\nThe response may include a proposed tool request. External software then inspects files, edits code or runs checks, and returns fresh evidence for the next step. SWE-agent is a published example of this interaction. The agent revises its next action, stops or asks when needed. Files and test results normally update task context rather than retraining the model's parameters during the session. Human-defined goals and meaningful acceptance criteria guide the loop.",
+    "sources": [
+      "https://arxiv.org/abs/2405.15793",
+      "https://developers.openai.com/blog/codex-as-a-platform",
+      "https://arxiv.org/html/1706.03762v7"
+    ],
+    "section": "AI FOUNDATIONS"
+  },
+  {
+    "number": 6,
+    "title": "Human judgment at the decision points",
+    "duration_seconds": 60,
+    "notes": "The process assigns decisions and work explicitly. The human proposes the project and reviews the problem formulation. AI proposes the ontology plan, implementation plan and testing plan, and the human reviews each before the next stage proceeds. AI then creates artifacts and supplies evidence for review. Human evaluation also continues after the first working version, when practical use reveals gaps that automated checks may miss. A proposed change begins with an assessment of its impact on the agreed concepts and rules. If those meanings change, the ontology and relevant tests must change through review before implementation follows. This makes approval a decision about concrete, inspectable work.",
+    "sources": [
+      "prompts/zombie_game_plans.md"
+    ],
+    "section": "THE DEVELOPMENT CONTRACT"
+  },
+  {
+    "number": 7,
+    "title": "Turn a project description into shared meaning",
+    "duration_seconds": 75,
+    "notes": "The initial description gives us agents, roles, interactions, decision models and research goals. Formulation turns that description into questions whose answers affect the software. What can an agent observe? What changes when a human becomes a zombie? Does a cure restore life as well as remove infection? What history must survive a restart? The human supplies the intent, AI drafts a precise formulation, and the human checks whether the interpretation matches that intent. A useful example is the word healthy. In this ontology, HEALTHY means an uninfected living human, who may still be injured or hungry. Resolving that distinction early prevents different components from implementing different meanings.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "ontology/zombie_game_ontology_v0.1.md"
+    ],
+    "section": "01 / PROBLEM FORMULATION"
+  },
+  {
+    "number": 8,
+    "title": "Identity persists while state changes",
+    "duration_seconds": 90,
+    "notes": "An ontology gives the project a shared vocabulary and explicit relationships. Here, an Agent has a persistent identity, while a dated AgentState records its current biological type, condition and other properties. A human who converts retains that identity, so the history remains connected. A role grants capabilities, but having a capability does not make every attempted action legal. An action still needs the right target, distance, resources and timing. An InfectionEpisode connects infection onset, its deadline and its outcome. These distinctions prevent convenient implementation shortcuts from silently changing the model. The diagram is deliberately small: it shows the concepts needed to understand the later treatment example. A role, active action or infection episode is present only when the corresponding conditions apply; the simplified diagram does not say every agent has all three.",
+    "sources": [
+      "ontology/formal_v0.1/README.md",
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md"
+    ],
+    "section": "02 / ONTOLOGY FORMALIZATION"
+  },
+  {
+    "number": 9,
+    "title": "Generate a bounded model, then check it",
+    "duration_seconds": 75,
+    "notes": "The sequence is an AI formalization proposal, human review, then generation and validation. The repository contains a readable Markdown specification, an OWL vocabulary and catalog, SHACL constraints, examples and validation reports. These artifacts answer related but different questions. OWL checks logical structure and consistency. SHACL checks whether supplied records satisfy explicit constraints. Positive and negative examples test expected outcomes, including whether failures identify the intended constraint. The package formalizes selected aspects of the game; it does not completely formalize every action's behavior. Its formal checks therefore provide useful evidence about the specification and example records. Executable trajectories, visibility, timing and recovery still require implementation-level tests. The slide also summarizes twenty-nine actions, eight roles, twenty-five invariants and sixteen GUI requirements across the project specifications and acceptance scope. These counts do not mean every behavior has a complete formal proof.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "ontology/formal_v0.1/README.md",
+      "ontology/formal_v0.1/VALIDATION_REPORT.md"
+    ],
+    "section": "02 / ONTOLOGY FORMALIZATION"
+  },
+  {
+    "number": 10,
+    "title": "Assign responsibilities before writing components",
+    "duration_seconds": 60,
+    "notes": "Once the meaning is sufficiently clear, implementation planning explains how the system will realize it. AI proposes the plan, the human reviews its decisions and tradeoffs, and AI finalizes the agreed version. The plan connects domain state, exact event timing, action handling, decision models, storage, research tools and the interface. Milestones make each part reviewable through working behavior and relevant checks. One important decision separates the simulation's semantic time from browser display speed. Another preserves a single owner of committed state while using parallel workers for suitable work. The plan also states limitations and proposed acceptance budgets, which must later be measured rather than presented as achieved performance.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "prompts/task_2_implementation_plan.md",
+      "prompts/task_2_action_and_validation_matrix.md"
+    ],
+    "section": "03 / IMPLEMENTATION PLANNING"
+  },
+  {
+    "number": 11,
+    "title": "Define the checks before implementation",
+    "duration_seconds": 90,
+    "notes": "The agreed workflow creates the acceptance suite before implementation. AI proposes a testing plan, the human reviews it, and AI implements tests from the formulation and ontology. A case specifies inputs, operations and observable expectations. Coverage includes successful actions, rejected actions, lifecycle boundaries, geometry, persistence, browser workflows and other requirements. The test runner and its assertions also need checks; an unreliable measuring instrument cannot establish reliable results. The suite distinguishes listing cases from executing them against the real simulator. Its expected results do not come from the production reducer. This separation helps expose mismatches between the rules and the implementation, while leaving open the possibility that both share an overlooked assumption.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "tests/README.md",
+      "tests/COVERAGE.md"
+    ],
+    "section": "04 / TEST SUITE"
+  },
+  {
+    "number": 12,
+    "title": "Treatment must finish strictly before conversion",
+    "duration_seconds": 90,
+    "notes": "The Doctor treatment contract requires completion strictly before the conversion deadline. The schematic starts treatment at zero and places its scheduled completion at four seconds. The two tested deadlines differ by a tiny amount. With a deadline of 4.000000001 seconds, treatment can cure the human at four if all other conditions hold. At a deadline of four, conversion takes precedence and treatment fails. The timeline is not drawn to scale. This connects a precise sentence to formal constraints, boundary tests, a handler and the recorded outcome.\n\nFor the related case of an earlier deadline at three, a separate Doctor's pending treatment fails target revalidation at scheduled completion. Conversion cancels the converting agent's own action; it does not immediately cancel every other agent's treatment attempt. A failed attempt releases reserved medicine. A successful cure consumes it.",
+    "sources": [
+      "ontology/zombie_game_ontology_v0.1.md",
+      "ontology/formal_v0.1/README.md",
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md",
+      "tests/spec/lifecycle_geometry.py",
+      "src/zombie_sim/game_rules/action_lifecycle.py"
+    ],
+    "section": "ONE REQUIREMENT, END TO END"
+  },
+  {
+    "number": 13,
+    "title": "Build, evaluate, repair, then invite human testing",
+    "duration_seconds": 75,
+    "notes": "The documented workflow asks AI to implement from the formulation, ontology and approved plan without inspecting the supplied acceptance suite during the initial implementation phase. It then opens the evaluation phase: run the suite, investigate failures, repair defects and deliver a first version. The repository preserves separate implementation checks and later acceptance evidence. This is a process boundary, not a proof that every source of shared bias disappears. A failed test also requires diagnosis. The implementation may be wrong, a requirement may be unclear, or a fixture may be incomplete. Changes to specification or test expectations need explicit justification and review. Simply weakening a failing check would remove useful evidence.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "docs/IMPLEMENTATION.md",
+      "docs/TESTING_REFINEMENT.md",
+      "docs/GATE_FIXTURE_REVIEW.md",
+      "docs/APPLICATION_VALIDATION.md"
+    ],
+    "section": "05 / IMPLEMENTATION"
+  },
+  {
+    "number": 14,
+    "title": "Publish a new state only after durable commit",
+    "duration_seconds": 60,
+    "notes": "The architecture keeps responsibilities understandable. Domain objects represent the world. Decision models receive local observations and propose actions. Game rules decide whether those actions are legal and what they change. The scheduler orders events, and the state coordinator commits world and runtime changes together with their history. Storage supports replay and continuation, while the application and GUI provide controls and views. This separation matters when extending the system: a new policy should choose among allowed actions without directly rewriting the world. Likewise, drawing a scene should not advance the simulation or generate fresh outcomes. The detailed class atlas supports developers, while this overview shows the main ownership boundaries.\n\nPublication follows a successful atomic commit of world state, runtime state and history. The diagram separates transition validation from that persistence boundary.",
+    "sources": [
+      "docs/ARCHITECTURE.md",
+      "docs/DEEP_OOP_REFACTOR.md",
+      "docs/CLASS_DIAGRAM.md"
+    ],
+    "section": "THE DELIVERED FRAMEWORK"
+  },
+  {
+    "number": 15,
+    "title": "What does a population curve tell us?",
+    "duration_seconds": 90,
+    "notes": "This population plot answers a specific question: how many identities belong to each population over the first six simulated seconds? Read the axes first. Time runs horizontally, and the vertical axis counts identities. In this recorded small-world example, the healthy-human count stays at sixteen, the zombie count stays at four, and infected and dead counts stay at zero. The source label associates the view with approximately six seconds and revision fifty-four. Flat curves do not mean nothing happened. Agents can decide, move or signal without changing population totals; the source capture separately records thirty-nine action completions. These are sampled population observations, so use event history to investigate what happened between samples. The image is retained interface evidence, not a live demonstration or a long-run population result.",
+    "sources": [
+      "docs/USER_GUIDE.md",
+      "docs/GUI.md",
+      "docs/images/user-guide/04-statistics.png"
+    ],
+    "section": "READING THE INTERFACE"
+  },
+  {
+    "number": 16,
+    "title": "Valid fields did not mean a ready simulation",
+    "duration_seconds": 90,
+    "notes": "Human use exposed a gap in initialization. The old interface could validate configuration fields while actual placement failed later, and preview and launch could sample separately. Review identified the causes, assessed ontology impact and obtained approval for a concrete correction. The failure shown here concerns the original twenty-by-twenty-metre configuration with twenty humans and twenty zombies. The corrected experience reports that its exact sampler exhausted the attempt budget, before admitting a run. The explanation of the reviewed correction describes the successful path: prepare the actual initial state, verify it and reuse it at launch. It does not claim this failed configuration became ready. Counts, distances, seed and sampler remain unchanged. No ontology redefinition was required. New regression evidence verifies the implementation correction, while the preserved diagnostic remains honest about the experiment.",
+    "sources": [
+      "docs/EXACT_PLACEMENT_ISSUE_REVIEW.md",
+      "docs/EXACT_PLACEMENT_FIXES.md",
+      "prompts/zombie_game_plans.md",
+      "artifacts/issue32-fix/gui/browser-freeze3/chromium-reported-failure.png"
+    ],
+    "section": "HUMAN EVALUATION / ISSUE I32"
+  },
+  {
+    "number": 17,
+    "title": "Evidence is strongest when its limits are visible",
+    "duration_seconds": 60,
+    "notes": "The latest I32 report records 543 passing selected acceptance cases and 62 passing formal checks. The qualification deliberately excludes rerunning the complete 1,000-agent, 1,800-second trajectory for that change, so earlier full-run evidence remains separate. Counts should always travel with their scope, source version and retained reports. Passing tests supports confidence in the exercised behavior; it cannot prove every possible execution correct. Formal validation and runtime testing also answer different questions. Scientific validation asks another question: whether the modeled assumptions and resulting conclusions are appropriate for the research purpose. Working learning adapters and a smoke-trained policy do not establish policy superiority or a realistic account of human behavior.\n\nThese are recorded release results dated 28 November 2026. They apply to the source freezes and verification scopes identified in the retained reports.",
+    "sources": [
+      "docs/EXACT_PLACEMENT_FIXES.md",
+      "artifacts/issue32-fix/verification.json",
+      "ontology/formal_v0.1/README.md",
+      "docs/TRAINING.md"
+    ],
+    "section": "VERIFICATION"
+  },
+  {
+    "number": 18,
+    "title": "Make the work understandable and reusable",
+    "duration_seconds": 60,
+    "notes": "Documentation makes the work usable and open to inspection. The user guide explains ordinary operation. Architecture and class diagrams explain ownership and extension points. The ontology-to-code map connects requirements with implementation and tests, while verification reports preserve what ran and what remains limited. Human and AI can improve these materials together as questions arise. For research, the history supports population measurements, event analysis, replay and branching from a recorded state. Reproducibility requires more than a seed: configuration, code and model versions, random outcomes and relevant runtime state also matter. Research claims then need suitable experimental design, comparison conditions and uncertainty analysis beyond the framework's software acceptance checks.",
+    "sources": [
+      "docs/USER_GUIDE.md",
+      "docs/ARCHITECTURE.md",
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md",
+      "docs/STORAGE.md",
+      "docs/TRAINING.md"
+    ],
+    "section": "06 / DOCUMENTATION AND OTHER DELIVERABLES"
+  },
+  {
+    "number": 19,
+    "title": "More tasks become practical to attempt",
+    "duration_seconds": 60,
+    "notes": "The opportunity includes tasks that were already technically possible but too costly, specialized or time-consuming for a particular team to attempt. Examples include a custom research simulator, a small analysis interface and maintenance work in an unfamiliar codebase. AI can help draft components, explain code and explore alternatives; people still define the modeling assumptions, data meaning and compatibility requirements. There are also research examples of evaluating many candidate programs. AlphaEvolve combines model-generated proposals with automated program evaluation and selection for problems with measurable outcomes. That illustrates an expanded search workflow, not unrestricted autonomous discovery. These possibilities motivate learning the tools. Whether they improve a given project's total cost or quality must be assessed in its own setting.",
+    "sources": [
+      "README.md",
+      "docs/ARCHITECTURE.md",
+      "https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/",
+      "https://metr.org/blog/2026-02-24-uplift-update/"
+    ],
+    "section": "THE NEAR-TERM OPPORTUNITY"
+  },
+  {
+    "number": 20,
+    "title": "Computer science gives us the means to judge",
+    "duration_seconds": 90,
+    "notes": "The case shows why human judgment and computer science knowledge remain central as AI produces more software. People choose the question, negotiate tradeoffs and accept responsibility for using the result. Technical expertise makes the result assessable. Semantics determines why treatment at the deadline cannot cure. Algorithms and probability explain why a failed placement search does not prove the world impossible. Systems knowledge explains state ownership, concurrency and recovery. Testing expertise asks whether the oracle or fixture is itself wrong. AI can assist with these activities, but assistance does not settle the human choices or remove accountability. My conclusion is that broader generation makes informed review increasingly valuable. Individual tasks and jobs may change; this is a practical argument for strong CS education and responsible collaboration, not an absolute forecast of employment.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md",
+      "docs/EXACT_PLACEMENT_ISSUE_REVIEW.md",
+      "docs/GATE_FIXTURE_REVIEW.md",
+      "docs/STORAGE.md"
+    ],
+    "section": "HUMAN EXPERTISE"
+  },
+  {
+    "number": 21,
+    "title": "Carry decisions and evidence through the project",
+    "duration_seconds": 45,
+    "notes": "For another project, begin with its intended users and questions. Make the important concepts and constraints explicit, then review a bounded scope. Connect that meaning to a plan and independent acceptance checks. Let AI execute defined work while humans retain decisions about consequential changes and delivery. When a request changes the meaning, review the affected specification and tests before implementation follows. Preserve original evidence and state uncertainty. The necessary amount of formalization varies by project, but clear responsibility and traceability remain useful.",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "prompts/task_2_implementation_plan.md",
+      "tests/README.md"
+    ],
+    "section": "A REUSABLE PRACTICE"
+  },
+  {
+    "number": 22,
+    "title": "Greater capability calls for stronger judgment",
+    "duration_seconds": 30,
+    "notes": "The lessons are to make meaning explicit, review consequential decisions and keep evidence that others can inspect. AI broadens what we can attempt. Human judgment and technical knowledge help determine which results deserve trust. For your next project, which ambiguous requirement would be most valuable to clarify first, and what observation would convince you that its implementation behaves correctly?",
+    "sources": [
+      "prompts/zombie_game_plans.md",
+      "docs/EXACT_PLACEMENT_FIXES.md"
+    ],
+    "section": "LESSONS AND DISCUSSION"
+  },
+  {
+    "number": 23,
+    "title": "Follow one claim across every artifact",
+    "duration_seconds": 0,
+    "notes": "The traceability map provides a route from a requirement to its owners and evidence. For treatment, V05 requires one active infection episode for an infected human, V06 specifies its deadline and closure, and V22 governs time and precedence. The map identifies the enforcing rules and representative independent cases, including cure-deadline boundaries. Its action table links treat_infection to TreatInfectionHandler and its success case. The map is a navigation aid for review and change impact; listing links does not prove complete coverage or a passing execution.\n\nV07 additionally governs conversion identity and state preservation. The exact boundary pair in the table varies the conversion deadline while keeping treatment scheduled to complete at four seconds.",
+    "sources": [
+      "docs/ONTOLOGY_IMPLEMENTATION_MAP.md",
+      "tests/coverage.json",
+      "ontology/zombie_game_ontology_v0.1.md"
+    ],
+    "section": "APPENDIX A / TRACEABILITY"
+  },
+  {
+    "number": 24,
+    "title": "Keep release evidence separate",
+    "duration_seconds": 0,
+    "notes": "Read the I32 verification receipt together with its report and source freeze. It records 543 selected acceptance cases, additional architecture and focused checks, both-browser workflows, formal validation and packaging evidence. Its scope excludes a fresh full-duration baseline trajectory. Earlier qualification reports remain evidence for their identified builds and procedures. The I32 report also preserves failed and interrupted attempts, explains later corrections and distinguishes current evidence from earlier history. This is why a single green number is insufficient: an assessor needs to know what ran, against which source, with which omissions and retained artifacts. The authored catalog contains 544 cases. The earlier I28–I31 qualification reports 544 passing cases including the full-duration baseline, whereas I32 selects 543 and excludes that trajectory. The dedicated I32 browser workflows are twelve Chromium and twelve Firefox flows, separate from the original thirty-eight browser acceptance cases.",
+    "sources": [
+      "docs/EXACT_PLACEMENT_FIXES.md",
+      "artifacts/issue32-fix/verification.json",
+      "artifacts/issue32-fix/production-freeze.json",
+      "docs/TESTING_REFINEMENT.md",
+      "docs/RESPONSIVENESS_FIXES.md",
+      "tests/COVERAGE.md",
+      "ontology/formal_v0.1/VALIDATION_REPORT.md",
+      "artifacts/issue32-fix/gui/browser-freeze3/chromium.json",
+      "artifacts/issue32-fix/gui/browser-freeze3/firefox.json"
+    ],
+    "section": "APPENDIX B / QUALIFICATION RECORDS"
+  },
+  {
+    "number": 25,
+    "title": "A feasible configuration can be hard to sample",
+    "duration_seconds": 0,
+    "notes": "The reported configuration used 20 humans and 20 zombies in a 20 by 20 metre world, with two-metre minimum spacing and fifteen-metre separation between types. Review found a legal arrangement, so the geometry was feasible. Exact whole-configuration rejection was nevertheless extremely unlikely to find a valid sample within its 10,000-attempt budget. Exhaustion therefore means that this search did not find a sample within its budget. A hand-built arrangement or a different sampler could change the distribution, and resizing the world changes the experiment. Those choices require explicit justification rather than a silent fallback.\n\nA conservative bound for one disjoint human–zombie pair is q ≤ 0.21998921204763977 after accounting for legal static areas. Every valid configuration must satisfy 20 independent disjoint-pair constraints, so its one-attempt probability is at most q^20. The union bound across 10,000 whole-configuration attempts is at most 7.047379899832438 × 10^-10, rounded upward to 7.05 × 10^-10 on the slide. This is an analytical upper bound under ideal independent uniform proposals, not a measured success rate. The fixed seed gives a deterministic outcome. A separately constructed witness has minimum overall separation 2.1 m and cross-type separation 15.4 m.",
+    "sources": [
+      "docs/EXACT_PLACEMENT_ISSUE_REVIEW.md",
+      "docs/EXACT_PLACEMENT_FIXES.md",
+      "prompts/task_2_implementation_plan.md",
+      "artifacts/issue32-review/placement/actual_user40_probability_bound.json",
+      "artifacts/issue32-review/ontology/feasibility_witness.json"
+    ],
+    "section": "APPENDIX C / FEASIBILITY AND SAMPLING"
+  },
+  {
+    "number": 26,
+    "title": "Preserve more than the random seed",
+    "duration_seconds": 0,
+    "notes": "A reproducible experiment records its resolved configuration, source and model identities, seed, sampler and relevant execution conditions. The framework stores semantic events and continuation state, including pending work and private model memory. Replay reads recorded history, while continuation resumes execution and branching records a new run with its parent revision. These operations have different purposes and guarantees. Comparisons should declare seeds, interventions, metrics and uncertainty. Learned-policy evaluation uses separate data splits, and a successful smoke run verifies mechanics rather than convergence. Approximate initialization must retain its disclosed assumptions and diagnostics in the experiment record.\n\nExact continuation requires supported model-memory serialization and compatible runtime/source versions. A branch may specify interventions or other declared experiment changes; it retains parent lineage and does not overwrite the parent.",
+    "sources": [
+      "docs/STORAGE.md",
+      "docs/TRAINING.md",
+      "docs/INITIALIZATION.md",
+      "prompts/task_2_implementation_plan.md"
+    ],
+    "section": "APPENDIX D / REPRODUCIBLE RESEARCH"
+  }
+]

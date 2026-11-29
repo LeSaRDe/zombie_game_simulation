@@ -1,0 +1,346 @@
+\documentclass[aspectratio=169]{beamer}
+\input{mu-theme.tex}
+\begin{document}
+
+% 01 / 00:30
+\begin{frame}[plain]\StartSlide{A CASE STUDY IN RESPONSIBLE DEVELOPMENT}{}
+\draw[MUGold,line width=3bp] (54,105)--(154,105);
+\Display{54}{137}{610}{48}{Responsible\par AI-Driven Software\par Development}
+\T{57}{326}{565}{24}{The Zombie Game Simulation Framework}
+\T{57}{405}{565}{17}{Human judgment. Explicit models.\par Inspectable evidence.}
+\node[anchor=north west,inner sep=0] at (702,160) {\includegraphics[width=200bp]{assets/mu-logo.png}};
+\T{701}{310}{205}{16}{\color{MUBlue}Mathematical Science\par Department}
+\EndSlide\end{frame}
+
+% 02 / 01:00
+\begin{frame}[plain]\StartSlide{MOTIVATION}{Why AI-assisted development matters}
+\Display{54}{157}{430}{39}{More domain questions\par can become\par working tools.}
+\draw[MUGold,line width=2bp] (510,157)--(510,416);
+\T{550}{158}{350}{23}{\textbf{Lower the cost of a first draft}\par Code, tests, interfaces and explanations.}
+\T{550}{272}{350}{23}{\textbf{Expand what a team can attempt}\par Specialized tools and more candidate solutions.}
+\T{54}{424}{850}{19}{The practical gain depends on the task, review effort and quality of evaluation.}
+\Src{Context: METR, 2026 follow-up on developer productivity. This case is not a measured speedup study.}
+\EndSlide\end{frame}
+
+% 03 / 01:00
+\begin{frame}[plain]\StartSlide{THE PROJECT}{A world of agents, decisions and consequences}
+\T{54}{146}{340}{23}{A research framework for asking how individual rules produce collective behavior.}
+\T{54}{277}{340}{20}{Agents move, interact, become infected, receive treatment and change state.}
+\T{54}{383}{340}{19}{The framework retains the history needed to inspect what happened.}
+\draw[Rule,line width=1bp] (448,153) rectangle(904,420);
+\T{469}{169}{410}{12}{\color{Muted}\bfseries CONCEPTUAL WORLD — NOT A SIMULATION RESULT}
+\fill[PaleBlue] (475,287) rectangle(556,395);
+\T{480}{367}{84}{13}{Shelter}
+\foreach \x/\y in {500/230,601/250,575/330,680/208}{\fill[MUBlue] (\x,\y) circle(7bp);}
+\foreach \x/\y in {760/310,840/235,797/365}{\draw[MUGold,line width=2.5bp] (\x-6,\y-6)--(\x+6,\y+6) (\x-6,\y+6)--(\x+6,\y-6);}
+\draw[MUBlue,dashed,-{Stealth},line width=1bp] (610,254) to[bend right=15] (740,304);
+\T{616}{327}{180}{15}{Action / interaction}
+\fill[MUBlue] (474,448) circle(5bp);\T{488}{440}{130}{15}{Human state}
+\draw[MUGold,line width=2bp] (655,443)--(665,453) (655,453)--(665,443);\T{674}{440}{160}{15}{Zombie state}
+\Src{Model vocabulary: ontology/zombie\_game\_ontology\_v0.1.md. Development AI and agent policies are separate.}
+\EndSlide\end{frame}
+
+% 04 / 01:30
+\begin{frame}[plain]\StartSlide{AI FOUNDATIONS}{How language models learn}
+\foreach \x/\n in {54/01,350/02,646/03}{\Display{\x}{146}{245}{42}{\color{MUGold}\n}}
+\T{54}{211}{249}{24}{\textbf{Pretraining}}
+\T{54}{256}{247}{22}{Predict pieces of text and code; adjust many numerical parameters to learn useful patterns.}
+\T{350}{211}{249}{24}{\textbf{Further training}}
+\T{350}{256}{249}{22}{Examples and feedback shape behavior. Some methods reward answers that pass graded checks.}
+\T{646}{211}{249}{24}{\textbf{Evaluation}}
+\T{646}{256}{249}{22}{Separate tasks measure capability and reveal failures. Passing them is evidence with a scope.}
+\RuleAt{54}{410}{906}
+\T{54}{429}{850}{19}{Training changes the model. A useful pattern is still not a guarantee of correct software.}
+\Src{Examples of training methods: Ouyang et al., InstructGPT (2022); DeepSeek-R1 (2025). General account.}
+\EndSlide\end{frame}
+
+% 05 / 01:15
+\begin{frame}[plain]\StartSlide{AI FOUNDATIONS}{How a coding agent works during a task}
+\Display{54}{152}{268}{32}{The model proposes.\par Tools act.\par Evidence returns.}
+\T{54}{327}{270}{20}{Files and test results become new task context; they normally do not retrain the model.}
+\foreach \x/\y/\n/\title in {397/159/1/Read context,687/159/2/Propose a step,687/332/3/Use tools,397/332/4/Inspect results}{\N{\x}{\y}{\n}\T{\x+23}{\y-12}{190}{22}{\textbf{\title}}}
+\T{420}{193}{190}{18}{Request, project files, constraints}
+\T{710}{193}{190}{18}{Generate text or a tool request}
+\T{710}{366}{190}{18}{Inspect, edit, execute checks}
+\T{420}{366}{190}{18}{Revise; stop or ask when needed}
+\Arrow{611}{166}{665}{166}\Arrow{794}{256}{794}{301}\Arrow{673}{338}{630}{338}
+\draw[-{Stealth[length=6bp]},MUBlue,line width=1.4bp] (382,335)--(360,335)--(360,166)--(374,166);
+\Src{Coding-agent loop: Yang et al., SWE-agent (2024). Human-defined goals and acceptance criteria guide the loop.}
+\EndSlide\end{frame}
+
+% 06 / 01:00
+\begin{frame}[plain]\StartDark{THE DEVELOPMENT CONTRACT}{Human judgment at the decision points}
+\T{54}{153}{370}{14}{\color{MUGold}\bfseries HUMAN RESPONSIBILITY}
+\Display{54}{188}{380}{32}{Choose the purpose.\par Resolve meaning.\par Accept the evidence.}
+\T{516}{153}{390}{14}{\color{MUGold}\bfseries AI CONTRIBUTION}
+\Display{516}{188}{390}{32}{Propose bounded work.\par Execute the plan.\par Expose results for review.}
+\draw[white,opacity=.3,line width=.8bp] (54,350)--(906,350);
+\T{54}{378}{852}{20}{Formulate\quad $\rightarrow$\quad Formalize\quad $\rightarrow$\quad Plan\quad $\rightarrow$\quad Test\quad $\rightarrow$\quad Implement}
+\T{54}{432}{852}{20}{Human review between commitments; documentation throughout.}
+\EndDark\end{frame}
+
+% 07 / 01:15
+\begin{frame}[plain]\StartSlide{01 / PROBLEM FORMULATION}{Turn a project description into shared meaning}
+\T{54}{147}{852}{20}{Human description\quad $\rightarrow$\quad AI formulation\quad $\rightarrow$\quad Human review}
+\Display{54}{222}{400}{36}{“A Doctor can treat\par an infected Human.”}
+\T{54}{350}{385}{19}{A plausible sentence still leaves important behavior undecided.}
+\T{525}{221}{360}{23}{When does treatment complete?}
+\RuleAt{525}{268}{906}
+\T{525}{288}{360}{23}{What if conversion happens first?}
+\RuleAt{525}{335}{906}
+\T{525}{355}{360}{23}{When is medicine consumed?}
+\Src{Project description and reviewed semantics: plan; ontology §§13.1, 14.1 and treatment worked cases.}
+\EndSlide\end{frame}
+
+% 08 / 01:30
+\begin{frame}[plain]\StartSlide{02 / ONTOLOGY FORMALIZATION}{Identity persists while state changes}
+\fill[PaleBlue] (54,153) rectangle(300,405);
+\Display{75}{179}{205}{33}{Agent}
+\T{75}{236}{200}{20}{One persistent identity across the recorded history.}
+\T{75}{345}{200}{17}{Conversion preserves the agent ID.}
+\Arrow{302}{270}{365}{270}
+\T{376}{158}{500}{14}{\color{Muted}\bfseries STATE AT A TIME / REVISION}
+\Display{376}{207}{220}{29}{Human state}
+\Display{666}{207}{220}{29}{Zombie state}
+\draw[-{Stealth},MUGold,line width=1.6bp] (555,275)--(705,275);
+\T{572}{294}{160}{16}{Conversion}
+\T{376}{343}{200}{19}{A role can authorize particular actions.}
+\T{666}{343}{224}{19}{The human role is retired on conversion.}
+\T{54}{431}{850}{18}{Actions, infection episodes and events are separate records linked to this identity.}
+\Src{Ontology §§2, 4, 6.4; formal representation decisions. HumanState and ZombieState are mutually exclusive.}
+\EndSlide\end{frame}
+
+% 09 / 01:15
+\begin{frame}[plain]\StartSlide{02 / ONTOLOGY FORMALIZATION}{Generate a bounded model, then check it}
+\T{54}{145}{852}{20}{AI formalization plan\quad $\rightarrow$\quad Human review\quad $\rightarrow$\quad AI generation and validation}
+\Display{54}{221}{120}{62}{29}\Display{181}{221}{120}{62}{8}
+\T{55}{300}{120}{18}{actions}\T{181}{300}{120}{18}{roles}
+\T{54}{367}{300}{21}{25 invariants\par 16 GUI requirements}
+\T{426}{218}{470}{23}{\textbf{Readable semantics}\par What entities and actions mean.}
+\T{426}{301}{470}{23}{\textbf{OWL + SHACL checks}\par Logical relations and recorded data constraints.}
+\T{426}{395}{470}{20}{Formal coverage is partial; it is not a proof of all behavior.}
+\Src{ontology/formal\_v0.1/: manifest, COVERAGE and VALIDATION\_REPORT; tests/COVERAGE.md.}
+\EndSlide\end{frame}
+
+% 10 / 01:00
+\begin{frame}[plain]\StartSlide{03 / IMPLEMENTATION PLANNING}{Assign responsibilities before writing components}
+\T{54}{145}{852}{20}{AI implementation plan\quad $\rightarrow$\quad Human review\quad $\rightarrow$\quad AI finalization}
+\T{54}{219}{270}{14}{\color{MUBlue}\bfseries DOMAIN MEANING}
+\Display{54}{259}{270}{30}{Rules and\par action lifecycle}
+\T{54}{351}{270}{20}{Keep valid behavior independent of the policy choosing an action.}
+\T{360}{219}{270}{14}{\color{MUBlue}\bfseries SYSTEM OWNERSHIP}
+\Display{360}{259}{270}{30}{Time, state\par and history}
+\T{360}{351}{270}{20}{Make ordering, persistence and failure handling explicit.}
+\T{666}{219}{240}{14}{\color{MUBlue}\bfseries DELIVERY MILESTONES}
+\Display{666}{259}{240}{30}{Engine, models\par and interface}
+\T{666}{351}{240}{20}{Define interfaces and checks for each increment.}
+\Src{prompts/task\_2\_implementation\_plan.md; task\_2\_action\_and\_validation\_matrix.md.}
+\EndSlide\end{frame}
+
+% 11 / 01:30
+\begin{frame}[plain]\StartSlide{04 / TEST SUITE}{Define the checks before implementation}
+\T{54}{145}{852}{20}{AI testing plan\quad $\rightarrow$\quad Human review\quad $\rightarrow$\quad AI test-suite implementation}
+\Display{54}{218}{350}{38}{What would\par convince us\par this is correct?}
+\T{468}{222}{210}{21}{\textbf{Normal cases}}\T{689}{222}{215}{20}{Intended behavior}
+\RuleAt{468}{266}{906}
+\T{468}{286}{210}{21}{\textbf{Boundary cases}}\T{689}{286}{215}{20}{Exact deadlines}
+\RuleAt{468}{330}{906}
+\T{468}{350}{210}{21}{\textbf{Failure cases}}\T{689}{350}{215}{20}{Rejected transitions}
+\T{54}{428}{850}{19}{The test harness owns expected results; the production adapter receives case requests.}
+\Src{tests/ADAPTER\_CONTRACT.md; tests/VALIDATION\_REPORT.md. Tests-first is the documented process.}
+\EndSlide\end{frame}
+
+% 12 / 01:30
+\begin{frame}[plain]\StartSlide{ONE REQUIREMENT, END TO END}{Treatment must finish strictly before conversion}
+\Display{54}{145}{850}{30}{$t_{\mathrm{completion}} < t_{\mathrm{conversion}}$}
+\T{54}{206}{217}{19}{Treatment starts at 0; scheduled finish is 4~s.}
+\draw[Ink,line width=1.2bp] (303,234)--(884,234);
+\foreach \x/\lab in {303/0,540/4,845/4.000000001}{\draw[Ink,line width=1bp] (\x,226)--(\x,242);\node[anchor=north,inner sep=0,font=\sffamily\fontsize{19bp}{22bp}\selectfont] at (\x,250) {\lab\ s};}
+\fill[MUBlue] (540,234) circle(6bp);
+\T{452}{195}{180}{16}{Scheduled completion}
+\T{54}{309}{195}{18}{Two tested deadlines:}
+\T{303}{312}{250}{23}{\textbf{Deadline = 4 s}\par Conversion wins.\par Treatment fails.}
+\T{624}{312}{280}{23}{\textbf{Deadline = 4.000000001 s}\par Treatment succeeds.}
+\T{54}{431}{850}{18}{Meaning\quad $\rightarrow$\quad formal constraint\quad $\rightarrow$\quad boundary tests\quad $\rightarrow$\quad handler\quad $\rightarrow$\quad recorded event}
+\Src{Ontology §§13.1, 14.1; tests/spec/lifecycle\_geometry.py. Timeline is schematic, not to scale.}
+\EndSlide\end{frame}
+
+% 13 / 01:15
+\begin{frame}[plain]\StartSlide{05 / IMPLEMENTATION}{Build, evaluate, repair, then invite human testing}
+\foreach \x/\n in {54/01,350/02,646/03}{\Display{\x}{151}{245}{42}{\color{MUGold}\n}}
+\T{54}{218}{250}{24}{\textbf{Initial build}}
+\T{54}{264}{250}{22}{Follow the formulation, ontology and plan without inspecting the supplied test suite.}
+\T{350}{218}{250}{24}{\textbf{Acceptance loop}}
+\T{350}{264}{250}{22}{Run the suite, diagnose failures, fix the implementation and deliver the first version.}
+\T{646}{218}{250}{24}{\textbf{Human iteration}}
+\T{646}{264}{250}{22}{Try real workflows. Review issues and proposed changes; refine with AI.}
+\T{54}{430}{850}{18}{The initial isolation is documented in the implementation record; Git history alone does not prove it.}
+\Src{docs/APPLICATION\_VALIDATION.md; IMPLEMENTATION.md; TESTING\_REFINEMENT.md.}
+\EndSlide\end{frame}
+
+% 14 / 01:00
+\begin{frame}[plain]\StartSlide{THE DELIVERED FRAMEWORK}{Publish a new state only after durable commit}
+\T{54}{149}{852}{21}{Policies propose actions. Rules validate their meaning. The scheduler orders what resolves.}
+\foreach \x/\w/\title/\body in {54/225/Propose/Model or user action,366/225/Validate/Rules and invariants,678/225/Commit/World + runtime + history}{\fill[PaleBlue] (\x,224) rectangle(\x+\w,329);\T{\x+18}{243}{\w-36}{25}{\textbf{\title}}\T{\x+18}{291}{\w-36}{16}{\body}}
+\Arrow{282}{276}{353}{276}\Arrow{594}{276}{665}{276}
+\draw[-{Stealth[length=6bp]},MUBlue,line width=1.4bp] (790,334)--(790,391)--(530,391);
+\Display{54}{365}{458}{30}{Then expose the committed state.}
+\T{54}{432}{850}{18}{The coordinator confirms durability before publishing the new world to readers.}
+\Src{docs/ARCHITECTURE.md; src/zombie\_sim/state\_management/coordinator.py. Simplified ownership diagram.}
+\EndSlide\end{frame}
+
+% 15 / 01:30
+\begin{frame}[plain]\StartSlide{READING THE INTERFACE}{What does a population curve tell us?}
+\fill[Ink] (48,155) rectangle(620,431);
+\node[anchor=north west,inner sep=0] at (58,173) {\includegraphics[width=552bp,trim=20bp 551bp 22bp 325bp,clip]{assets/population.png}};
+\N{651}{179}{1}\T{677}{166}{223}{22}{\textbf{Read the counts}\par 16 healthy humans, 4 zombies and 0 dead.}
+\N{651}{319}{2}\T{677}{306}{223}{22}{\textbf{Interpret the scope}\par Counts stay flat over these six seconds. Agents may still act.}
+\draw[MUGold,line width=1bp] (630,180)--(615,180);
+\draw[MUGold,line width=1bp] (630,320)--(615,320);
+\T{58}{443}{558}{14}{Recorded 20-agent guide example; first six simulated seconds.}
+\Src{Authentic GUI detail: docs/images/user-guide/04-statistics.png. This short view is not a policy comparison.}
+\EndSlide\end{frame}
+
+% 16 / 01:30
+\begin{frame}[plain]\StartSlide{HUMAN EVALUATION / ISSUE I32}{Valid fields did not mean a ready simulation}
+\T{54}{149}{390}{21}{\textbf{The gap}\par Validation passed; placement could fail later, and preview could sample again.}
+\T{54}{264}{390}{21}{\textbf{The reviewed correction}\par Prepare the actual initial state. Launch reuses it; a failed search stays in the editor.}
+\T{54}{399}{390}{18}{Counts, geometry, seed and sampler choice stay explicit.}
+\fill[Ink] (476,152) rectangle(909,379);
+\node[anchor=north west,inner sep=0] at (485,165) {\includegraphics[width=416bp,trim=170bp 33bp 170bp 545bp,clip]{assets/placement-failure.png}};
+\draw[MUGold,line width=1.3bp] (485,313) rectangle(901,337);
+\draw[MUGold,line width=1.1bp] (878,337)--(878,387)--(855,387);
+\T{481}{397}{423}{20}{No sample within the budget\par does not prove infeasibility.}
+\Src{Corrected failure UI, original 20×20 m / 40-agent case; docs/EXACT\_PLACEMENT\_FIXES.md.}
+\EndSlide\end{frame}
+
+% 17 / 01:00
+\begin{frame}[plain]\StartSlide{VERIFICATION}{Evidence is strongest when its limits are visible}
+\Display{54}{151}{400}{70}{543 / 543}
+\T{58}{246}{370}{23}{Selected acceptance cases passed in the recorded I32 qualification.}
+\Display{532}{151}{374}{70}{62 / 62}
+\T{536}{246}{370}{23}{Formal checks produced their expected outcomes, including negative fixtures.}
+\RuleAt{54}{354}{906}
+\T{54}{376}{850}{21}{The I32 rerun excluded the full 1,000-agent / 1,800-second baseline.\par Formal coverage remains partial. Software conformance is not scientific validity.}
+\Src{Recorded 28 Nov 2026: artifacts/issue32-fix/verification.json; ontology/formal\_v0.1/VALIDATION\_REPORT.md.}
+\EndSlide\end{frame}
+
+% 18 / 01:00
+\begin{frame}[plain]\StartSlide{06 / DOCUMENTATION AND OTHER DELIVERABLES}{Make the work understandable and reusable}
+\Display{54}{155}{350}{37}{A working program\par is one part\par of the deliverable.}
+\T{478}{157}{420}{22}{\textbf{For users}\par Start/stop guidance and a visual walkthrough.}
+\RuleAt{478}{247}{906}
+\T{478}{267}{420}{22}{\textbf{For developers}\par Architecture, ownership and requirement traceability.}
+\RuleAt{478}{357}{906}
+\T{478}{377}{420}{22}{\textbf{For researchers}\par Recorded events, replay, exports and training guidance.}
+\T{54}{386}{350}{19}{Human questions and AI explanations improve these artifacts interactively.}
+\Src{docs/: USER\_GUIDE, ARCHITECTURE, ONTOLOGY\_IMPLEMENTATION\_MAP, STORAGE and TRAINING.}
+\EndSlide\end{frame}
+
+% 19 / 01:00
+\begin{frame}[plain]\StartSlide{THE NEAR-TERM OPPORTUNITY}{More tasks become practical to attempt}
+\T{54}{149}{250}{14}{\color{MUBlue}\bfseries DOMAIN TOOLS}
+\Display{54}{191}{250}{30}{A simulator\par for one research\par question}
+\T{54}{320}{250}{21}{AI drafts the scaffolding; domain experts define the model and useful observations.}
+\T{357}{149}{250}{14}{\color{MUBlue}\bfseries BROADER EXPLORATION}
+\Display{357}{191}{250}{30}{More algorithms,\par experiments\par and test cases}
+\T{357}{320}{250}{21}{AI proposes candidates; a reliable evaluator makes the search useful.}
+\T{661}{149}{245}{14}{\color{MUBlue}\bfseries SMALL-SCALE SOFTWARE}
+\Display{661}{191}{245}{30}{An adapter,\par analysis tool\par or interface}
+\T{661}{320}{245}{21}{Lower drafting effort may make a narrow task worth the engineering investment.}
+\Src{These tasks were technically possible before. Example of evaluated algorithm search: AlphaEvolve, DeepMind (2025).}
+\EndSlide\end{frame}
+
+% 20 / 01:30
+\begin{frame}[plain]\StartSlide{HUMAN EXPERTISE}{Computer science gives us the means to judge}
+\T{54}{149}{852}{22}{People define the purpose, resolve tradeoffs and remain accountable for using the result.}
+\T{54}{224}{190}{22}{\textbf{Semantics}}
+\T{269}{224}{625}{22}{Does “before conversion” include equality?}
+\RuleAt{54}{266}{906}
+\T{54}{284}{190}{22}{\textbf{Algorithms}}
+\T{269}{284}{625}{22}{Is the world impossible, or is sampling ineffective?}
+\RuleAt{54}{326}{906}
+\T{54}{344}{190}{22}{\textbf{Systems}}
+\T{269}{344}{625}{22}{What survives a failed commit or a restart?}
+\RuleAt{54}{386}{906}
+\T{54}{404}{190}{22}{\textbf{Verification}}
+\T{269}{404}{625}{22}{Is the test expectation itself correct?}
+\Src{Automation can change tasks and jobs. It does not replace the need for human goals, expertise and accountability.}
+\EndSlide\end{frame}
+
+% 21 / 00:45
+\begin{frame}[plain]\StartSlide{A REUSABLE PRACTICE}{Carry decisions and evidence through the project}
+\foreach \x/\num/\name in {54/01/Agree on meaning,350/02/Review the plans,646/03/Establish the checks}{\Display{\x}{153}{240}{38}{\color{MUGold}\num}\T{\x}{210}{240}{24}{\name}}
+\foreach \x/\num/\name in {54/04/Implement to the model,350/05/Inspect human workflows,646/06/Preserve the evidence}{\Display{\x}{307}{240}{38}{\color{MUGold}\num}\T{\x}{364}{240}{24}{\name}}
+\Src{The reusable result is a disciplined development process, alongside the software it produces.}
+\EndSlide\end{frame}
+
+% 22 / 00:30
+\begin{frame}[plain]\StartDark{LESSONS AND DISCUSSION}{Greater capability calls for stronger judgment}
+\Display{54}{168}{825}{44}{AI expands what we can attempt.\par Human expertise makes the result\par meaningful, testable and accountable.}
+\draw[MUGold,line width=2bp] (54,367)--(154,367);
+\T{54}{403}{850}{23}{Which requirement in your next project needs a boundary test\par before anyone writes the implementation?}
+\EndDark\end{frame}
+
+% APPENDICES: not included in the 25:15 main talk.
+\begin{frame}[plain]\StartSlide{APPENDIX A / TRACEABILITY}{Follow one claim across every artifact}
+\T{54}{149}{852}{22}{Example: a cure must complete strictly before conversion.}
+\T{54}{211}{185}{18}{\color{MUBlue}\bfseries MEANING}
+\T{264}{211}{632}{20}{Ontology §§13.1 and 14.1; same-time ordering.}
+\RuleAt{54}{252}{906}
+\T{54}{270}{185}{18}{\color{MUBlue}\bfseries FORMAL CHECK}
+\T{264}{270}{632}{20}{TreatmentDeadline; equality cannot be recorded as success.}
+\RuleAt{54}{311}{906}
+\T{54}{329}{185}{18}{\color{MUBlue}\bfseries ACCEPTANCE}
+\T{264}{329}{632}{20}{Deadline 4 fails; deadline 4.000000001 permits completion at 4.}
+\RuleAt{54}{370}{906}
+\T{54}{388}{185}{18}{\color{MUBlue}\bfseries IMPLEMENTATION}
+\T{264}{388}{632}{20}{Treatment handler, conversion rules and recorded transition.}
+\Src{docs/ONTOLOGY\_IMPLEMENTATION\_MAP.md; tests/spec/lifecycle\_geometry.py; formal examples.}
+\EndSlide\end{frame}
+
+\begin{frame}[plain]\StartSlide{APPENDIX B / QUALIFICATION RECORDS}{Keep release evidence separate}
+\T{54}{149}{300}{14}{\color{MUBlue}\bfseries RECORD}
+\T{378}{149}{250}{14}{\color{MUBlue}\bfseries RESULT}
+\T{674}{149}{230}{14}{\color{MUBlue}\bfseries SCOPE}
+\RuleAt{54}{180}{906}
+\T{54}{204}{275}{23}{I32 acceptance}
+\T{378}{204}{240}{23}{543 / 543 selected}
+\T{674}{204}{230}{19}{Full baseline excluded}
+\RuleAt{54}{254}{906}
+\T{54}{278}{275}{23}{I32 formal validation}
+\T{378}{278}{240}{23}{62 / 62 expected}
+\T{674}{278}{230}{19}{Partial formalization}
+\RuleAt{54}{328}{906}
+\T{54}{352}{275}{23}{Earlier I28–I31 qualification}
+\T{378}{352}{240}{23}{544 / 544}
+\T{674}{352}{230}{19}{Includes full baseline}
+\T{54}{430}{850}{18}{These are retained development records, not test runs performed to make this presentation.}
+\Src{artifacts/issue32-fix/verification.json; formal VALIDATION\_REPORT; docs/RESPONSIVENESS\_FIXES.md.}
+\EndSlide\end{frame}
+
+\begin{frame}[plain]\StartSlide{APPENDIX C / FEASIBILITY AND SAMPLING}{A feasible configuration can be hard to sample}
+\T{54}{150}{365}{22}{20 humans + 20 zombies\par 20×20 m world\par 2 m minimum spacing\par 15 m cross-type separation}
+\T{54}{304}{365}{21}{A constructed witness is valid:\par minimum distances 2.1 m\par and 15.4 m, respectively.}
+\Display{485}{153}{420}{30}{A conservative bound}
+\T{485}{214}{420}{21}{With uniform proposals within legal regions, every valid world satisfies 20 independent pair constraints.}
+\Display{485}{311}{420}{30}{$P(\text{success in }10{,}000\text{ attempts})$}
+\Display{485}{360}{420}{35}{$\leq 10{,}000q^{20} \leq 7.05\times10^{-10}$}
+\T{485}{415}{420}{16}{$q\leq0.21998921204763977$: the chance that one human–zombie pair is at least 15 m apart.}
+\Src{Source: EXACT\_PLACEMENT\_ISSUE\_REVIEW.md and retained witness. Ideal probability bound; fixed seed is deterministic.}
+\EndSlide\end{frame}
+
+\begin{frame}[plain]\StartSlide{APPENDIX D / REPRODUCIBLE RESEARCH}{Preserve more than the random seed}
+\T{54}{153}{248}{14}{\color{MUBlue}\bfseries REPLAY}
+\Display{54}{199}{248}{30}{Reconstruct\par recorded facts}
+\T{54}{296}{248}{21}{Read committed states and events without rerunning policy randomness.}
+\T{356}{153}{248}{14}{\color{MUBlue}\bfseries CONTINUE}
+\Display{356}{199}{248}{30}{Resume a\par compatible run}
+\T{356}{296}{248}{21}{Restore scheduler, counters and model memory as well as the world state.}
+\T{658}{153}{248}{14}{\color{MUBlue}\bfseries BRANCH}
+\Display{658}{199}{248}{30}{Create a\par new experiment}
+\T{658}{296}{248}{21}{Record parent lineage and explicit changes; preserve the original history.}
+\T{54}{428}{850}{18}{Retain scenario, code/model versions, seed, time/revision, outcomes and runtime state.}
+\Src{docs/STORAGE.md; docs/TRAINING.md. PPO smoke validation demonstrates mechanics, not policy superiority.}
+\EndSlide\end{frame}
+\end{document}

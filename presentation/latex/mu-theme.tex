@@ -1,0 +1,39 @@
+% Editorial theme: original MU blue/gold; supporting ink/paper colors.
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage{unicode-math}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmathfont{TeX Gyre Pagella Math}
+\newfontfamily\displayfont{TeX Gyre Pagella}
+\definecolor{MUBlue}{HTML}{0068B3}
+\definecolor{MUGold}{HTML}{C59429}
+\definecolor{Ink}{HTML}{11334A}
+\definecolor{Paper}{HTML}{F7F6F2}
+\definecolor{Muted}{HTML}{536875}
+\definecolor{Rule}{HTML}{CDD5D8}
+\definecolor{PaleBlue}{HTML}{E9F0F5}
+\geometry{paperwidth=960bp,paperheight=540bp}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\setbeamerfont{normal text}{family=\sffamily}
+\usefonttheme{professionalfonts}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\title{Responsible AI-Driven Software Development}
+\hypersetup{pdftitle={Responsible AI-Driven Software Development},pdfauthor={Misericordia University | Mathematical Science Department},pdfsubject={Zombie Game Simulation Framework},colorlinks=true,urlcolor=MUBlue}
+\newcommand{\T}[5]{\node[anchor=north west,inner sep=0,align=left,text width=#3bp,font=\sffamily\fontsize{#4bp}{#4bp}\selectfont] at (#1,#2) {\baselineskip=1.24\baselineskip\raggedright\rightskip=0bp plus 1fil #5\par};}
+\newcommand{\Display}[5]{\node[anchor=north west,inner sep=0,align=left,text width=#3bp,font=\displayfont\fontsize{#4bp}{#4bp}\selectfont] at (#1,#2) {\baselineskip=1.13\baselineskip\raggedright\rightskip=0bp plus 1fil #5\par};}
+\newcommand{\RuleAt}[3]{\draw[Rule,line width=.7bp] (#1,#2)--(#3,#2);}
+\newcommand{\Arrow}[4]{\draw[-{Stealth[length=6bp,width=5bp]},MUBlue,line width=1.4bp] (#1,#2)--(#3,#4);}
+\newcommand{\N}[3]{\node[circle,fill=MUGold,text=white,minimum size=23bp,inner sep=0,font=\sffamily\bfseries\fontsize{12bp}{12bp}\selectfont] at (#1,#2) {#3};}
+\newcommand{\Src}[1]{\T{54}{478}{852}{11}{\color{Muted}#1}}
+\newcommand{\Head}[2]{\T{54}{30}{852}{12}{\color{MUBlue}\bfseries #1}\Display{54}{61}{852}{34}{#2}}
+
+\newcommand{\StartSlide}[2]{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]\fill[Paper] (0,0) rectangle(960,540);\Head{#1}{#2}}
+\newcommand{\EndSlide}{\RuleAt{54}{505}{906}\T{54}{516}{780}{10.5}{\color{Muted}MISERICORDIA UNIVERSITY\quad /\quad Mathematical Science Department}\T{870}{513}{36}{13}{\color{Muted}\hfill\insertframenumber}\end{scope}\end{tikzpicture}}
+\newcommand{\StartDark}[2]{\begin{tikzpicture}[remember picture,overlay]\begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]\fill[Ink] (0,0) rectangle(960,540);\color{white}\T{54}{30}{852}{12}{\color{MUGold}\bfseries #1}\Display{54}{61}{852}{34}{#2}}
+\newcommand{\EndDark}{\draw[white,opacity=.25,line width=.6bp] (54,505)--(906,505);\T{54}{516}{780}{10.5}{MISERICORDIA UNIVERSITY\quad /\quad Mathematical Science Department}\T{870}{513}{36}{13}{\hfill\insertframenumber}\end{scope}\end{tikzpicture}}
