@@ -55,21 +55,15 @@ This task has been done. The ontology specifications are stored in the folder "o
 ### TASK 3: Decision-Making Modeling for Humans and Zombies
 A concrete Zombie Game Simulation Framework has been implemented in TASK 2. In this task, we concentrate on create decision-making models for humans and zombies respectively.
 
+A proposal for developing decision-making models has been created, in the file: "prompts/task_3_decision_modeling_proposal.md"
 
-
-The current step is to provide a comprehensive proposal for the decision-making modeling.
+The current step is to develop a specific test suite for the decision-making models.
 
 **Requirements:**
-- We need to decide how many models we need. For example, we can have one unified model for both humans and zombies, or we can have a model for humans and another model for zombies. Other options may also be considered, if any. You must propose for this decision, and you must justify your decision.
-- Based on my experience, the decision-models may need to be state-of-the-art reinforecement models. If so, you must propose appropriate models perfect for our Zombie Game, and you must justify your proposals.
-- The main objectives of the models are to keep the corresponding individuals and/or cohorts surviving, and/or to increase the population of the same cohort, and/or to decrease the population of the adversarial cohorts.
-- We also want to study emergent behaviors of agents, e.g., humans of different roles may form groups in a self-organizing way even without hard-coded rules in the program explicilty enabling this behavior. The proposed models must enable this type of studies.
-- The proposed models must be very concrete. 
-- You must explain how to train and test the models concretely. To do so, you also must fully consider the feasibility and potential limitations (in software and/or hardware). All details in the training and testing must be carefully and rigorously considered and justified. 
-- The resulting models must be able to be integrated into the Zombie Game Simulation Framework smoothly. If the framework implementation needs to be modified to fulfill this, you must propose a modification plan, show it to me, and wait for my approval before continuing. 
-- You must explain the expected abilities of the resulting models, if the training and testing go well.  
-- You must explicitly provide a comprehensive proposal for the modeling first for me to review.
-- If you have questions during the generation, you must ask me before continuing.   
+- To enforce the correctness of the decision-making models to be developed, you must create a comprehensive test suite for the models firts.
+- The test suite must be able to justify the correctness of the implementations of the models, the traing procedures, the hyperparameter tuning procedures, if any, the model testing procedures, and all related and subsequent steps. 
+- You must also explicitly provide a full testing plan for me to review before continuing.
+- If you have questions during the generation, you must ask me before continuing. 
 
 
 ### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework
