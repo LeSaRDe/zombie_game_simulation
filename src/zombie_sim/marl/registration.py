@@ -64,13 +64,22 @@ def _factory(species, model_id, artifact=None, pin=None):
 def _register(model_id, species, label, version, description, artifact=None, pin=None, visible=True):
     from ..model_catalog import register_model
     identity = (species, artifact, pin, label, version, visible)
+    replace = False
     if model_id in _registered:
-        if _registered[model_id] != identity:
+        previous = _registered[model_id]
+        if previous == identity:
+            return
+        # Switching study catalogs can relocate a byte-identical artifact. The
+        # immutable ID binds its digest, not a process-global absolute path.
+        # Still reject changed species, weights, version or picker metadata.
+        if (not artifact or not isinstance(previous, tuple) or len(previous) != 6
+                or (previous[0], *previous[2:]) != (identity[0], *identity[2:])
+                or file_digest(Path(artifact) / "manifest.json") != pin):
             raise ValueError("An installed model identity cannot be rebound")
-        return
+        replace = True
     register_model(model_id, _factory(species, model_id, artifact, pin), metadata={
         "model_id": model_id, "label": label, "version": version,
-        "applicable_types": [species], "description": description} if visible else None)
+        "applicable_types": [species], "description": description} if visible else None, replace=replace)
     _registered[model_id] = identity
 
 
@@ -83,10 +92,14 @@ def _register_configured(entry):
             raise ValueError("A configured behavior identity cannot be rebound")
         return
     def factory(parameters=None):
+        from copy import copy
         from ..policies import create_model
         if parameters and parameters != entry["parameters"]:
             raise ValueError("A frozen behavior cannot override its parameters")
-        model = create_model(entry["base_model_id"], entry["parameters"])
+        # Registered MARL factories cache immutable weights. Alias the wrapper,
+        # not that cache entry's identity; otherwise each subsequent collection
+        # can accidentally configure the previous alias again.
+        model = copy(create_model(entry["base_model_id"], entry["parameters"]))
         model.model_id = name
         return model
     register_model(name, factory)

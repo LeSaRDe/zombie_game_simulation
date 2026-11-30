@@ -37,33 +37,87 @@ def rank_trials(trials, baselines, species, *, opponent_weights=None, tolerance=
             "rule": "validation cohort score; equal family weights; fixed opponent mixture; ID then earlier checkpoint ties"}
 
 
-def freeze_selection(path, *, artifacts, split_manifest, settings, validation, baselines, ranking=None):
+def freeze_selection(path, *, artifacts, split_manifest, settings, validation, baselines, ranking=None,
+                     policies=None, opponent=None):
+    """Freeze legacy artifact selection or a complete v2 evaluation condition.
+
+    Explicit ``policies`` (including an empty mapping for utility-only worlds)
+    opts into v2: both factions, runtime settings and full partition coverage
+    are bound to the actual validation reports.
+    """
+    from .evaluation import verify_report, policy_from_spec, policy_identity, execution_profile
     splits = ScenarioSplits(split_manifest)
+    settings = MARLConfig.from_dict(settings)
+    validation = list(validation)
     if any(report.get("split") != "validation" for report in validation):
         raise ValueError("Selection cannot use held-out or training outcomes")
-    from .evaluation import verify_report
-    from .model import MARLModel
     for report in validation:
         verify_report(report)
-    models = {s: MARLModel.load(p) for s, p in artifacts.items()}
-    if any(s not in m.applicable_types for s, m in models.items()):
-        raise ValueError("Selected artifact species mismatch")
-    manifest = {"schema": "zombie-sim/selected-marl-v1", "selection_split": "validation",
-                "split_manifest_sha256": splits.sha256, "settings": MARLConfig.from_dict(settings).to_dict(),
+    if set(artifacts) - {"Human", "Zombie"}:
+        raise ValueError("Selected artifact keys must be Human or Zombie")
+    strict = policies is not None
+    if strict:
+        if not validation:
+            raise ValueError("A condition requires completed validation evidence")
+        if not isinstance(policies, dict) or set(policies) - {"Human", "Zombie"}:
+            raise ValueError("Condition policy keys must be Human or Zombie")
+        for species, artifact in artifacts.items():
+            spec = policies.get(species)
+            if not isinstance(spec, dict) or not spec.get("artifact") or Path(spec["artifact"]).resolve() != Path(artifact).resolve():
+                raise ValueError("Selected artifacts differ from the declared condition policies")
+        policy_artifacts = {species for species, spec in policies.items() if isinstance(spec, dict) and spec.get("artifact")}
+        if policy_artifacts != set(artifacts):
+            raise ValueError("Every condition actor artifact must be explicitly pinned")
+        models = {species: policy_from_spec(policies.get(species, species + "DefaultModel"), species,
+                                            device=settings.device)
+                  for species in ("Human", "Zombie")}
+    else:
+        models = {species: policy_from_spec({"artifact": str(artifact)}, species, device=settings.device)
+                  for species, artifact in artifacts.items()}
+    pins = {species: model.manifest() for species, model in models.items()}
+    manifest = {"schema": "zombie-sim/selected-marl-v2" if strict else "zombie-sim/selected-marl-v1",
+                "selection_split": "validation", "split_manifest_sha256": splits.sha256,
+                "settings": settings.to_dict(),
                 "artifacts": {s: file_digest(Path(p) / "manifest.json") for s, p in artifacts.items()},
                 "artifact_paths": {s: str(Path(p).resolve()) for s, p in artifacts.items()},
-                "model_manifests": {s: m.manifest() for s, m in models.items()},
+                "model_manifests": pins,
                 "validation_outcomes": [r["outcomes_sha256"] for r in validation],
                 "baselines": deepcopy(baselines), "ranking": ranking,
                 "normalization": "fixed physical scales; no fitted held-out statistics",
                 "thresholds": {"cohort_effect": .05, "initial_survival_decline": .05},
                 "analysis_sources": {name: file_digest(Path(__file__).with_name(name)) for name in ("evaluation.py", "statistics.py", "tuning.py")}}
+    if strict:
+        opponent = validation[0].get("opponent", "fixed") if opponent is None else opponent
+        if not isinstance(opponent, str) or not opponent:
+            raise ValueError("A nonempty condition label is required")
+        identities = {species: policy_identity(pin) for species, pin in pins.items()}
+        profile = execution_profile(settings)
+        expected = splits.load("validation", purpose="selection")
+        case_keys = [(case["instance_id"], case["scenario"]["seed"], case["family"]) for case in expected]
+        for report in validation:
+            if report.get("opponent", "fixed") != opponent:
+                raise ValueError("Validation opponent label differs from the condition")
+            if execution_profile(report["settings"]) != profile:
+                raise ValueError("Validation execution profile differs from the condition")
+            reported = {species: policy_identity(pin) for species, pin in report.get("policy_manifests", {}).items()}
+            if reported != identities:
+                raise ValueError("Validation policies differ from the condition")
+            observed = [(row["scenario_id"], row["scenario_seed"], row["family"]) for row in report["rows"]]
+            if observed != case_keys:
+                raise ValueError("Validation must cover the complete declared partition in order")
+        manifest["split_manifest_path"] = str(splits.path)
+        manifest["condition"] = {"opponent": opponent, "policy_identities": identities,
+                                 "execution_profile": profile,
+                                 "partitions": {name: deepcopy(splits.manifest["partitions"][name])
+                                                for name in ("validation", "test")}}
     manifest["sha256"] = digest(manifest)
-    path=Path(path)
+    path = Path(path)
     if path.exists():
         from ._io import read_json
-        if digest(read_json(path))!=digest(manifest):raise ValueError('Existing selection differs from the resumed decision')
-    else:write_json(path, manifest, exclusive=True)
+        if digest(read_json(path)) != digest(manifest):
+            raise ValueError("Existing selection differs from the resumed decision")
+    else:
+        write_json(path, manifest, exclusive=True)
     return manifest
 
 
@@ -256,4 +310,19 @@ def verify_selection(selection, *, verify_artifacts=True):
     if verify_artifacts:
         for species,pin in value.get('artifacts',{}).items():
             if file_digest(Path(value['artifact_paths'][species])/'manifest.json')!=pin:raise ValueError('Selected artifact changed')
+    if value.get("schema") == "zombie-sim/selected-marl-v2":
+        from .evaluation import execution_profile, policy_identity
+        condition = value.get("condition", {})
+        if set(condition.get("policy_identities", {})) != {"Human", "Zombie"}:
+            raise ValueError("A frozen condition must bind both faction policies")
+        if condition["execution_profile"] != execution_profile(value["settings"]):
+            raise ValueError("Selection execution profile is inconsistent")
+        identities = {species: policy_identity(pin) for species, pin in value["model_manifests"].items()}
+        if identities != condition["policy_identities"]:
+            raise ValueError("Selection policy identity is inconsistent")
+        splits = ScenarioSplits(value["split_manifest_path"])
+        if splits.sha256 != value["split_manifest_sha256"]:
+            raise ValueError("Selected split manifest changed")
+        if condition["partitions"] != {name: splits.manifest["partitions"][name] for name in ("validation", "test")}:
+            raise ValueError("Selected partition metadata changed")
     return value

@@ -10,14 +10,33 @@ from ._io import digest, file_digest, read_json, write_json
 from .config import MARLConfig
 
 
-def policy_from_spec(spec, species):
+def _canonical_device(device):
+    import torch
+    parsed = torch.device(device)
+    return "cuda:0" if parsed.type == "cuda" and parsed.index is None else str(parsed)
+
+
+def execution_profile(settings):
+    """Execution and outcome semantics that a sealed condition must preserve."""
+    settings = MARLConfig.from_dict(settings)
+    names = ("env_workers", "cpu_threads", "alpha", "eta", "q_human", "q_zombie", "beta", "tau")
+    return {"device": _canonical_device(settings.device), **{name: getattr(settings, name) for name in names}}
+
+
+def policy_from_spec(spec, species, *, device=None):
     from ..policies import create_model
     if isinstance(spec, dict):
-        parameters = spec.get("parameters", {})
+        parameters = deepcopy(spec.get("parameters", {}))
         name = spec.get("model_id")
         artifact = spec.get("artifact")
     else:
         parameters, name, artifact = {}, str(spec), None
+    neural = bool(artifact) or bool(name and name.startswith("marl"))
+    if device is not None and neural:
+        device = _canonical_device(device)
+        if "device" in parameters and _canonical_device(parameters["device"]) != device:
+            raise ValueError("Policy device conflicts with the evaluation execution profile")
+        parameters["device"] = device
     if artifact:
         from .model import MARLModel
         model = MARLModel.load(artifact, parameters=parameters)
@@ -34,24 +53,113 @@ def policy_from_spec(spec, species):
     return model
 
 
-def evaluate(cases, policies, output, *, settings=None, split="development", selection=None, opponent="fixed"):
-    """Evaluate the complete declared case list once, recording every failure.
+def policy_identity(manifest):
+    """Bind effective behavior, independent of an actor's filesystem location."""
+    if "tensor_checksum" not in manifest:
+        return deepcopy(manifest)
+    return {"kind": "marl", "variant": _inference_variant(manifest),
+            **{name: deepcopy(manifest.get(name)) for name in (
+                "model_id", "model_version", "artifact_manifest_sha256", "architecture",
+                "dependencies", "normalization", "torch_version")}}
 
-    Sealed scenarios must come from ScenarioSplits.load with a verified selection.
-    This entry point additionally pins the chosen actors to that selection.
-    """
+
+def _case_row(case, index, split, opponent):
+    return {"case_index": index, "scenario_id": case["instance_id"],
+            "family": case.get("family", "declared"), "scenario_seed": case["scenario"]["seed"],
+            "split": split, "opponent": opponent}
+
+
+def _evaluate_case(arguments):
+    """Spawn entry point. Only JSON specifications cross the process boundary."""
     from .collector import collect_episode
+    from .execution import configure_execution
+    case, index = arguments["case"], arguments["index"]
+    row = _case_row(case, index, arguments["split"], arguments["opponent"])
+    directory = Path(arguments["output"]) / f"episode-{index:05d}"
+    try:
+        settings = MARLConfig.from_dict(arguments["settings"])
+        settings.device = configure_execution(settings.device, settings.cpu_threads)
+        models = {species: policy_from_spec(arguments["policies"].get(species, species + "DefaultModel"),
+                                            species, device=settings.device)
+                  for species in ("Human", "Zombie")}
+        identities = {species: policy_identity(model.manifest()) for species, model in models.items()}
+        if identities != arguments["policy_identities"]:
+            raise ValueError("Worker policy differs from the frozen evaluation policy")
+        row["policy_identity_sha256"] = digest(identities)
+        rollout = collect_episode(deepcopy(case["scenario"]), {}, output_dir=directory,
+                                  seed=case["scenario"]["seed"], settings=settings, opponents=models,
+                                  metadata=deepcopy(row))
+        row.update(status="PASS", metrics=rollout.metrics, history_path=rollout.history_path,
+                   rollout_path=rollout.path)
+        from ..storage import History
+        from .emergence import interaction_metrics
+        history = History(rollout.history_path, read_only=True)
+        try:
+            row["interactions"] = interaction_metrics(history.events(), history.state_at().get("occurrences", {}))
+        finally:
+            history.close()
+        with rollout.open() as store:
+            controllers = [{"agent": r[0], "species": r[1], "start": r[2], "end": r[3], "reason": r[4]}
+                           for r in store.rows("SELECT agent,species,start,end,reason FROM controllers")]
+        row["controller_lifetimes"] = controller_metrics(controllers, rollout.metrics["horizon"])
+        from .resources import run_scope
+        living = sum(rollout.metrics["final_counts"][key] for key in ("humans", "zombies"))
+        row["scope"] = run_scope(rollout.metrics["n0"], rollout.metrics["simulated_seconds"],
+                                 rollout.metrics["horizon"],
+                                 terminal_reason="HORIZON" if living else "NO_LIVING_AGENTS",
+                                 final_population=living, history_complete=True)
+    except Exception as error:
+        row.update(status="FAIL", error={"type": type(error).__name__, "message": str(error)})
+    directory.mkdir(parents=True, exist_ok=True)
+    write_json(directory / "evaluation.json", row)
+    return row
+
+
+def _verify_condition(selection, cases, pins, settings, opponent):
+    """A v2 receipt binds the complete condition and authorized test partition."""
+    from .experiments import ScenarioSplits
+    condition = selection["condition"]
+    identities = {species: policy_identity(manifest) for species, manifest in pins.items()}
+    if identities != condition["policy_identities"]:
+        raise ValueError("Test policy or opponent differs from the validation condition")
+    if opponent != condition["opponent"]:
+        raise ValueError("Test opponent condition label differs from validation")
+    if execution_profile(settings) != condition["execution_profile"]:
+        raise ValueError("Test execution profile differs from validation")
+    splits = ScenarioSplits(selection["split_manifest_path"])
+    if splits.sha256 != selection["split_manifest_sha256"]:
+        raise ValueError("Selected split manifest changed")
+    expected = splits.load("test", selection, purpose="evaluation")
+    if digest(cases) != digest(expected):
+        raise ValueError("Test cases differ from the complete declared sealed partition")
+
+
+def evaluate(cases, policies, output, *, settings=None, split="development", selection=None, opponent="fixed"):
+    """Evaluate every declared case, retaining failures and stable input order.
+
+    CUDA execution is explicit and verified by the collector. Parallel workers
+    own independent worlds and reload immutable policy specifications.
+    """
+    from .execution import configure_execution
     if split not in {"development", "validation", "test"}:
         raise ValueError("Evaluation cannot access training partitions")
+    if set(policies) - {"Human", "Zombie"}:
+        raise ValueError("Evaluation policy keys must be Human or Zombie")
     settings = MARLConfig.from_dict(settings or {})
-    models = {species: policy_from_spec(policies.get(species, species + "DefaultModel"), species) for species in ("Human", "Zombie")}
+    settings.device = configure_execution(settings.device, settings.cpu_threads)
+    cases = list(cases)
+    if not cases or len({case["instance_id"] for case in cases}) != len(cases):
+        raise ValueError("Evaluation requires distinct declared cases")
+    if any(case.get("split", split) != split for case in cases):
+        raise ValueError("Case split differs from requested evaluation scope")
+    models = {species: policy_from_spec(policies.get(species, species + "DefaultModel"), species,
+                                        device=settings.device) for species in ("Human", "Zombie")}
     pins = {species: model.manifest() for species, model in models.items()}
     if split == "test":
         if selection is None:
             raise ValueError("Test evaluation requires a frozen selection")
-        selection = read_json(selection) if isinstance(selection, (str, Path)) else selection
-        if selection.get("sha256") != digest({k: v for k, v in selection.items() if k != "sha256"}) or selection.get("selection_split") != "validation":
-            raise ValueError("Invalid selection receipt")
+        from .tuning import verify_selection
+        selection = verify_selection(selection)
         for species, artifact_pin in selection["artifacts"].items():
             supplied = policies.get(species)
             if not isinstance(supplied, dict) or not supplied.get("artifact") or file_digest(Path(supplied["artifact"]) / "manifest.json") != artifact_pin:
@@ -59,43 +167,58 @@ def evaluate(cases, policies, output, *, settings=None, split="development", sel
             selected_manifest = selection.get("model_manifests", {}).get(species)
             if selected_manifest is None or _inference_variant(selected_manifest) != _inference_variant(pins[species]):
                 raise ValueError("Test inference settings differ from the validation-selected policy")
-    cases = list(cases)
-    if not cases or len({c["instance_id"] for c in cases}) != len(cases):
-        raise ValueError("Evaluation requires distinct declared cases")
-    if any(c.get("split", split) != split for c in cases):
-        raise ValueError("Case split differs from requested evaluation scope")
+        if selection.get("schema") == "zombie-sim/selected-marl-v2":
+            _verify_condition(selection, cases, pins, settings, opponent)
+    identities = {species: policy_identity(manifest) for species, manifest in pins.items()}
+    del models
+    if settings.device.startswith("cuda"):
+        import torch
+        torch.cuda.empty_cache()
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     report = {"schema": "zombie-sim/marl-evaluation-v1", "split": split, "status": "RUNNING",
               "policy_manifests": pins, "selection": selection, "opponent": opponent, "rows": [],
-              "settings": settings.to_dict(), "expected_cases": len(cases), "started_unix": time.time()}
+              "settings": settings.to_dict(), "execution_profile": execution_profile(settings),
+              "expected_cases": len(cases), "started_unix": time.time()}
     write_json(output / "report.json", report)
-    for index, case in enumerate(cases):
-        row = {"scenario_id": case["instance_id"], "family": case.get("family", "declared"),
-               "scenario_seed": case["scenario"]["seed"], "split": split, "opponent": opponent}
-        try:
-            rollout = collect_episode(deepcopy(case["scenario"]), {}, output_dir=output / f"episode-{index:05d}",
-                                      seed=case["scenario"]["seed"], settings=settings, opponents=models,
-                                      metadata={k: v for k, v in row.items()})
-            row.update(status="PASS", metrics=rollout.metrics, history_path=rollout.history_path,
-                       rollout_path=rollout.path)
-            from ..storage import History
-            from .emergence import interaction_metrics
-            history=History(rollout.history_path,read_only=True)
-            try:row['interactions']=interaction_metrics(history.events(),history.state_at().get('occurrences',{}))
-            finally:history.close()
-            with rollout.open() as store:
-                controllers=[{'agent':r[0],'species':r[1],'start':r[2],'end':r[3],'reason':r[4]} for r in store.rows('SELECT agent,species,start,end,reason FROM controllers')]
-            row['controller_lifetimes']=controller_metrics(controllers,rollout.metrics['horizon'])
-            from .resources import run_scope
-            row['scope']=run_scope(rollout.metrics['n0'],rollout.metrics['simulated_seconds'],rollout.metrics['horizon'],terminal_reason='NO_LIVING_AGENTS' if not sum(rollout.metrics['final_counts'][k] for k in ['humans','zombies']) else 'HORIZON',final_population=sum(rollout.metrics['final_counts'][k] for k in ['humans','zombies']),history_complete=True)
-        except Exception as error:
-            row.update(status="FAIL", error={"type": type(error).__name__, "message": str(error)})
-        report["rows"].append(row)
+    tasks = [{"case": case, "index": index, "split": split, "opponent": opponent,
+              "output": str(output), "settings": settings.to_dict(), "policies": deepcopy(policies),
+              "policy_identities": identities} for index, case in enumerate(cases)]
+    completed = {}
+
+    def retain(index, row):
+        completed[index] = row
+        report["rows"] = [completed[key] for key in sorted(completed)]
         write_json(output / "report.json", report)
-    report["status"] = "PASS" if all(row["status"] == "PASS" for row in report["rows"]) else "FAIL"
-    report["completion"]=completion_summary(report["rows"],[c["scenario"]["seed"] for c in cases],primary=["C_H","C_Z"],exploratory=["groups"])
-    report["distribution"]=distribution_labels([], [c["instance_id"] for c in cases])
+
+    if settings.env_workers == 1:
+        for task in tasks:
+            retain(task["index"], _evaluate_case(task))
+    else:
+        from concurrent.futures import ProcessPoolExecutor, as_completed
+        import multiprocessing
+        with ProcessPoolExecutor(max_workers=settings.env_workers,
+                                 mp_context=multiprocessing.get_context("spawn")) as pool:
+            futures = {}
+            for task in tasks:
+                try:
+                    futures[pool.submit(_evaluate_case, task)] = task
+                except Exception as error:
+                    row = _case_row(task["case"], task["index"], split, opponent)
+                    row.update(status="FAIL", error={"type": type(error).__name__, "message": str(error)})
+                    retain(task["index"], row)
+            for future in as_completed(futures):
+                task = futures[future]
+                try:
+                    row = future.result()
+                except Exception as error:
+                    row = _case_row(task["case"], task["index"], split, opponent)
+                    row.update(status="FAIL", error={"type": type(error).__name__, "message": str(error)})
+                retain(task["index"], row)
+    report["status"] = "PASS" if len(completed) == len(cases) and all(row["status"] == "PASS" for row in report["rows"]) else "FAIL"
+    report["completion"] = completion_summary(report["rows"], [case["scenario"]["seed"] for case in cases],
+                                               primary=["C_H", "C_Z"], exploratory=["groups"])
+    report["distribution"] = distribution_labels([], [case["instance_id"] for case in cases])
     report["wall_seconds"] = time.time() - report["started_unix"]
     report["outcomes_sha256"] = digest(report["rows"])
     write_json(output / "report.json", report)

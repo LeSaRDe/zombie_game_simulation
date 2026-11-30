@@ -46,8 +46,10 @@ TRUSTED_PLANS = (
      "d6db68d504f8829ba5514a2d99eb0a099c63bc13f1882191526fbadca480ebca"),
     ("artifacts/task3/differential-provenance-review/plan-7a4375.md",
      "7a43757cf2ea701ee67a1c8d6463e10be0d746c5e4a8f263ef1ec97742abdb6f"),
-    ("prompts/zombie_game_plans.md",
+    ("artifacts/task3/gpu-regression-provenance/prior-plan-8a9447.md",
      "8a9447da1c4d88e866f791699f1532ff0c642ef208c1ad323f5a142fd9904c3f"),
+    ("prompts/zombie_game_plans.md",
+     "73535ac0ff1ee825e9d5f1130583cba09417985f0cdd79d71b32df8626ece668"),
 )
 
 

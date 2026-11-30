@@ -57,6 +57,10 @@ def main(argv=None):
     evaluation.add_argument("--partition", choices=("validation", "test"), default="validation")
     evaluation.add_argument("--selection")
     evaluation.add_argument("--output", required=True)
+    evaluation.add_argument("--device", help="Neural inference device; defaults to CPU or the frozen selection profile")
+    evaluation.add_argument("--env-workers", type=int, help="Independent spawned evaluation worlds")
+    evaluation.add_argument("--cpu-threads", type=int, help="Tensor-library threads per worker")
+    evaluation.add_argument("--opponent", help="Declared condition label; defaults to the frozen selection label")
     evaluation.add_argument("--no-signals", action="store_true")
     evaluation.add_argument("--no-memory", action="store_true")
     tuning = commands.add_parser("tune", help="Run a preregistered bounded grid or one fixed configuration")
@@ -124,7 +128,14 @@ def main(argv=None):
                     for s in ("Human", "Zombie") if getattr(args, s.lower())}
         if split == "test" and (args.no_signals or args.no_memory):
             raise ValueError("Sealed ablations require a separately frozen selection recipe")
-        result = evaluate(cases, policies, args.output, split=split, selection=args.selection)
+        selection = read_json(args.selection) if args.selection else None
+        options = deepcopy(selection["settings"]) if selection else MARLConfig().to_dict()
+        for name in ("device", "env_workers", "cpu_threads"):
+            if getattr(args, name) is not None:
+                options[name] = getattr(args, name)
+        opponent = args.opponent or (selection or {}).get("condition", {}).get("opponent", "fixed")
+        result = evaluate(cases, policies, args.output, settings=options, split=split,
+                          selection=selection, opponent=opponent)
     elif args.command == "tune":
         from .tuning import tune
         _, settings, _ = _recipe(args.recipe)

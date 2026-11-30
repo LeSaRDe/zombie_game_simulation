@@ -23,14 +23,20 @@ def _disk_guard(directory, minimum):
 
 
 def _world(sim):
-    """Current critic inputs, excluding historical occurrences and future randomness."""
-    agents = {aid: sim._view_agent(aid) for aid in sim.state["agents"]}
+    """Read current critic inputs without materializing archived world records."""
+    view = sim.world_view
+    agents = {aid: sim._view_agent(aid) for aid in view["agents"]}
     active = {a.get("active_action") for a in agents.values() if a.get("active_action")}
-    return {"time": str(sim.time), "horizon": str(sim.horizon), "world": sim.state["world"],
-            "agents": agents, "barriers": sim.state["barriers"], "stockpiles": sim.state["stockpiles"],
-            "remains": sim.state["remains"], "signals": sim.state["signals"],
-            "episodes": {key: value for key, value in sim.state["episodes"].items() if value.get("outcome") == "ONGOING"},
-            "occurrences": {key: sim.occurrences[key] for key in active if key in sim.occurrences}}
+    occurrences = view["occurrences"]
+    # A dated read view encodes only each requested collection. The engine does
+    # not advance while this helper runs; its projected agents retain the same
+    # exact-time semantics as the previous whole-world record reads.
+    return {"time": str(sim.time), "horizon": str(sim.horizon), "world": view["world"],
+            "agents": agents, "barriers": dict(view["barriers"].items()),
+            "stockpiles": dict(view["stockpiles"].items()), "remains": dict(view["remains"].items()),
+            "signals": dict(view["signals"].items()),
+            "episodes": {key: value for key, value in view["episodes"].items() if value.get("outcome") == "ONGOING"},
+            "occurrences": {key: occurrences[key] for key in active if key in occurrences}}
 
 
 def _draw(log_probs, rng):
@@ -56,11 +62,15 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
     from .config import MARLConfig
     from .candidates import NeutralCandidateGenerator
     from .encoding import LocalEncoder, GlobalEncoder, collate, collate_global, update_dated_memory
+    from .execution import configure_execution, prepare_network, ExecutionProbe
 
     settings = settings if isinstance(settings, MARLConfig) else MARLConfig.from_dict(settings or {})
+    device = configure_execution(settings.device, settings.cpu_threads)
     critics, opponents = critics or {}, dict(opponents or {})
     input_actors = dict(actors)
     actors = {species: getattr(actor, "actor", actor) for species, actor in actors.items() if actor is not None}
+    actors = {species: prepare_network(actor, device) for species, actor in actors.items()}
+    critics = {species: prepare_network(critic, device) for species, critic in critics.items()}
     for actor in actors.values():
         actor.eval()
     for critic in critics.values():
@@ -77,6 +87,7 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
     config["decision_mode"] = "scripted"
     sim = None
     metrics = {}
+    execution = ExecutionProbe(device, directory, "collection")
     try:
         # A behavior snapshot must precede collection: post-update weights cannot
         # explain the old probabilities or restart the recorded private memory.
@@ -111,8 +122,14 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
                     entry = install_artifact(destination, visible=False)
             else:
                 entry = install_behavior_model(supplied, species)
-            assignments[species] = entry["model_id"]
+            if isinstance(supplied, MARLModel) and device.startswith("cuda"):
+                # Keep the actor export portable, but bind runtime placement in
+                # the configured behavior ID. Conversion and history replay use
+                # this same assignment, rather than a CPU-default reload.
+                pinned = create_model(entry["model_id"], {"device": device})
+                entry = install_behavior_model(pinned, species)
             pinned = create_model(entry["model_id"])
+            assignments[species] = entry["model_id"]
             if species in actors:
                 behavior_models[species] = pinned
             else:
@@ -121,11 +138,18 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
             for agent in config.get("agents", []):
                 if agent.get("type", "Human") == species:
                     agent["model_assignment"] = {"model_id": entry["model_id"]}
+        for species, actor in actors.items():
+            execution.register("actor/" + species, actor)
+        for species, critic in critics.items():
+            execution.register("critic/" + species, critic)
+        for species, model in opponents.items():
+            if isinstance(model, MARLModel):
+                execution.register("opponent/" + species, model.actor)
         store.set_meta("behavior_assignments", assignments)
         store.set_meta("behavior_catalog", str(catalog_path()))
         sim = Simulation(config, decision_mode="scripted", workers=1, backend="memory", history_path=str(directory / "history.sqlite"),
                          run_id=f"marl-{seed}-{policy_version}")
-        horizon, n0 = number(sim.horizon), len(sim.state["agents"])
+        horizon, n0 = number(sim.horizon), len(sim.world_view["agents"])
         if horizon <= 0 or n0 <= 0:
             raise ValueError("Training episodes require a positive finite horizon and initial population")
         versions = {species: str(policy_version) if species in actors else "utility" for species in ("Human", "Zombie")}
@@ -151,8 +175,14 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
         prior_event = 0
 
         def synchronize(at, terminal=False):
+            # Synchronization changes collector state only. Reuse one detached
+            # agent collection from this committed revision, rather than encode
+            # the entire world (including all past actions) for every identity.
+            view = sim.world_view
+            agents = dict(view["agents"].items())
+            run_id = view["run_id"]
             for aid, current in list(controllers.items()):
-                agent = sim.state["agents"][aid]
+                agent = agents[aid]
                 reason = "death" if agent["life"] <= 0 else "conversion" if agent["type"] != current["species"] else "horizon" if terminal else None
                 if reason:
                     if aid in pending:
@@ -165,12 +195,12 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
                     local_critic_hidden.pop(aid, None)
             if terminal:
                 return
-            for aid, agent in sim.state["agents"].items():
+            for aid, agent in agents.items():
                 if agent["life"] <= 0 or aid in controllers:
                     continue
                 generation = generations.get(aid, -1) + 1
                 generations[aid] = generation
-                key = ControllerKey(sim.state["run_id"], aid, generation, agent["type"], versions[agent["type"]])
+                key = ControllerKey(run_id, aid, generation, agent["type"], versions[agent["type"]])
                 controllers[aid] = {"key": store.add_controller(key, at), "species": agent["type"], "generation": generation}
                 policy_rngs[aid] = random.Random(stable_seed(seed, "policy", aid, generation))
                 candidate_rngs[aid] = random.Random(stable_seed(seed, "candidate", aid, generation))
@@ -213,9 +243,9 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
 
         if sim.next_event_time() <= sim.time:
             sim.advance_until(sim.time, return_snapshot=False)
-        store.population(number(sim.time), sim.state["agents"])
+        store.population(number(sim.time), sim.world_view["agents"])
         synchronize(number(sim.time))
-        while sim.time < sim.horizon and any(a["life"] > 0 for a in sim.state["agents"].values()):
+        while sim.time < sim.horizon and any(a["life"] > 0 for a in sim.world_view["agents"].values()):
             at = number(sim.time)
             observations = sim.next_decision_batch()
             if observations:
@@ -341,14 +371,14 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
                 sim.advance_until(sim.horizon, return_snapshot=False)
             record_events()
             at = number(sim.time)
-            store.population(at, sim.state["agents"])
+            store.population(at, sim.world_view["agents"])
             synchronize(at)
         at = number(sim.time)
         synchronize(at, terminal=True)
         record_events()
         # A final boundary is retained even when the last acting controller died.
         boundary(at)
-        final_counts = store.population(at, sim.state["agents"])
+        final_counts = store.population(at, sim.world_view["agents"])
         store.set_meta("end_time", at)
         store.set_meta("termination_reason", "HORIZON" if sim.time >= sim.horizon else "NO_LIVING_AGENTS")
         store.set_meta("status", "complete")
@@ -376,6 +406,7 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
             "human_integral": human["integrated_population_fraction"], "zombie_integral": zombie["integrated_population_fraction"],
             "human_terminal": settings.eta * human["final_population_fraction"], "zombie_terminal": settings.eta * zombie["final_population_fraction"],
             "final_humans": final_counts["humans"], "final_zombies": final_counts["zombies"], "N0": n0, "T": horizon}
+        metrics["execution"] = execution.close()
         store.set_meta("metrics", metrics)
         store.flush()
         sim.checkpoint(str(directory / "final.runtime.json"))
@@ -388,6 +419,7 @@ def collect_episode(scenario, actors, critics=None, output_dir=None, seed=0, set
             pass
         raise
     finally:
+        execution.close()
         if sim is not None:
             sim.close()
         store.close()
@@ -406,8 +438,8 @@ def collect_worker(arguments):
     from .config import MARLConfig
     arguments = dict(arguments)
     arguments["settings"] = MARLConfig.from_dict(arguments["settings"])
-    torch.set_num_threads(arguments["settings"].cpu_threads)
-    torch.use_deterministic_algorithms(True)
+    from .execution import configure_execution, prepare_network
+    device = configure_execution(arguments["settings"].device, arguments["settings"].cpu_threads)
     if "network_path" in arguments:
         from .networks import RecurrentActor, CentralizedCritic, LocalCritic
         payload = torch.load(arguments.pop("network_path"), map_location="cpu", weights_only=True)
@@ -418,6 +450,7 @@ def collect_worker(arguments):
         for key in ("actors", "critics"):
             for species, model in arguments[key].items():
                 model.load_state_dict(payload[key][species])
+                arguments[key][species] = prepare_network(model, device)
     return collect_episode(**arguments)
 
 

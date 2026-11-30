@@ -1,0 +1,27 @@
+{
+  "schema": "zombie-sim/task3-gpu-suite-freeze-v1",
+  "created_utc": "2026-11-29T22:04:47.821493+00:00",
+  "production_implementation_started": false,
+  "case_count": 11,
+  "cases": [
+    "tests.task3_gpu.suite.CPUContract.test_cpu_parallel_preserves_order_and_failed_units",
+    "tests.task3_gpu.suite.CPUContract.test_evaluation_cli_exposes_execution_controls",
+    "tests.task3_gpu.suite.CPUContract.test_strict_utility_condition_binds_opponent_and_workers",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_actor_numerics_and_portable_reload",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_collection_observes_kernels_and_frozen_weights",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_critic_preserves_spatial_values_and_gradients",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_evaluation_preserves_runtime_placement",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_parallel_equal_work_and_overlap",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_strict_selection_accepts_exact_condition_only",
+    "tests.task3_gpu.suite.GPUContract.test_cuda_two_factions_update_and_exact_resume",
+    "tests.task3_gpu.suite.GPUContract.test_invalid_cuda_request_never_passes"
+  ],
+  "files": {
+    "__init__.py": "56daf3aca5859a2c50699ea657d9e8ec8a3c8b07e525bc8c5a3005443abe800d",
+    "CONTRACT.md": "dcd8e004434d1e0c0fc75c602c4a19a3af6b5df8c3add055cecf74b1fd61082d",
+    "suite.py": "846fc4bf6b23bf6e8ba0317cf4b961393d3a0d50d69282de962131cfb9777140",
+    "run.py": "3798331b7c2412f783fcdbcbb6a66225942284c53be675a6ff30f0da8db7d67a"
+  },
+  "normative_plan_sha256": "690136c33119fda18566e096d1c2b59351d52511cf662da4df0c722d6e9f11c7",
+  "note": "Independent GPU supplement; retain original Task 3 suite. Assertions frozen before production GPU edits."
+}

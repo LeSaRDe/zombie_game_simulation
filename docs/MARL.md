@@ -6,6 +6,8 @@ The initial objective is **cohort survival, balanced with individual survival**.
 
 Software correctness, learned competence and evidence of emergence are different claims. A short training run demonstrates that collection, optimization, export and replay work. It does not demonstrate that the actors outperform utility policies or have discovered cooperation. See [the qualification record](marl/QUALIFICATION.md) for measured results and limitations.
 
+The [GPU and parallel training guide](marl/GPU_TRAINING_GUIDE.md) documents the isolated CUDA environment, measured hardware checks, moderate-study procedure, and current execution status. The [GPU qualification record](marl/GPU_QUALIFICATION.md) records the final build's passing CUDA supplement and CPU regressions, retained failures, and limits of the evidence. The original CPU qualification below remains a historical record of its declared build and scope.
+
 ## Start with a small local run
 
 The provisioned CPU environment is `.venv-training/bin/python` (Python 3.12, PyTorch CPU). Set `PYTHONPATH=src` when running from the checkout. No GPU or cloud account is required. A separate installation can use the project's `learning` and `gui` extras.
@@ -111,7 +113,7 @@ Defaults use learning rate `3e-4`, PPO clip `.2`, up to four epochs, entropy coe
 
 Sequence replay starts from the stored behavior hidden state and replays the available burn-in under current weights. This is the declared recurrent PPO approximation: a short burn-in does not reconstruct an arbitrarily long history under the updated network. Full-history comparisons belong in small controlled experiments before interpreting memory ablations.
 
-CPU execution defaults to one environment worker and one tensor-library thread. `--env-workers 2` allows independent complete-world collection; frozen tensors are transported through artifacts. Keep environment workers, engine workers and BLAS/PyTorch threads from multiplying into oversubscription. GPU is optional via `--device cuda` when a working CUDA environment exists; it requires separate numerical and throughput qualification. This machine currently has a working CPU PyTorch installation and no verified usable CUDA device.
+CPU execution defaults to one environment worker and one tensor-library thread. `--env-workers 2` allows independent complete-world collection; frozen tensors are transported through artifacts. Keep environment workers, engine workers and BLAS/PyTorch threads from multiplying into oversubscription. GPU execution supports `--device cuda:0` with spawned environment workers. The isolated `.venv-training-gpu` environment has verified CUDA computation on this machine's RTX A5500; the unchanged eleven-case GPU supplement passed numerical, parallel-execution, and continuation checks. End-to-end throughput and learned competence remain separate measurements. See the [GPU guide](marl/GPU_TRAINING_GUIDE.md) for the current moderate-study results and host-device access requirements.
 
 Local entity/candidate caps, minibatches, SQLite streaming and complete-world storage checks bound the working set. Complete worlds can exceed the nominal decision budget, but must not require materializing the entire episode as one neural tensor. Full histories are retained. Inspect wall time, decisions/second, simulated seconds, bytes/decision, free disk and actual worker count before increasing population, horizon or concurrency.
 

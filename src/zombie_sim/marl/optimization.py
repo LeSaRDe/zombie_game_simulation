@@ -1,7 +1,7 @@
 """Recurrent PPO over controller sequences and separate global critic sequences."""
 from __future__ import annotations
 
-from contextlib import ExitStack
+from contextlib import ExitStack, nullcontext
 import json
 import math
 from pathlib import Path
@@ -117,7 +117,7 @@ def _sequence_order(episodes, species, kind, rng):
         Path(name).unlink(missing_ok=True)
 
 
-def _actor_update(actor, optimizer, episodes, species, settings, rng, statistics):
+def _actor_update(actor, optimizer, episodes, species, settings, rng, statistics, execution=None):
     import torch
     actor.train()
     totals = {"policy_loss": 0., "entropy": 0., "kl": 0., "clip_fraction": 0., "gradient_norm": 0.,
@@ -152,7 +152,8 @@ def _actor_update(actor, optimizer, episodes, species, settings, rng, statistics
             norm = float(torch.nn.utils.clip_grad_norm_(actor.parameters(), settings.max_grad_norm))
             if not math.isfinite(norm):
                 raise FloatingPointError("Nonfinite actor gradients")
-            optimizer.step()
+            with execution.window("optimizer/actor/" + species) if execution else nullcontext():
+                optimizer.step()
             # Check the full masked KL after the actual update as well as before it.
             post_kl = sum(_actor_sequence(actor, sequence, rows, settings, statistics, gradients=False)["kl"] for sequence, rows in minibatch) / count
             totals["actor_steps"] += 1
@@ -259,7 +260,7 @@ def _local_critic_sequence(critic, sequence, rows, settings):
     return loss, count, count, team_error, individual_error
 
 
-def _critic_update(critic, optimizer, episodes, species, settings, rng):
+def _critic_update(critic, optimizer, episodes, species, settings, rng, execution=None):
     import torch
     critic.train()
     result = {"critic_steps": 0, "team_value_targets": 0, "individual_value_targets": 0,
@@ -287,7 +288,8 @@ def _critic_update(critic, optimizer, episodes, species, settings, rng):
                 norm = float(torch.nn.utils.clip_grad_norm_(critic.parameters(), settings.max_grad_norm))
                 if not math.isfinite(norm):
                     raise FloatingPointError("Nonfinite critic gradients")
-                optimizer.step()
+                with execution.window("optimizer/critic/" + species) if execution else nullcontext():
+                    optimizer.step()
                 optimizer.zero_grad(set_to_none=True)
                 result["critic_steps"] += 1
                 result["critic_gradient_norm"] += norm
@@ -299,7 +301,8 @@ def _critic_update(critic, optimizer, episodes, species, settings, rng):
             norm = float(torch.nn.utils.clip_grad_norm_(critic.parameters(), settings.max_grad_norm))
             if not math.isfinite(norm):
                 raise FloatingPointError("Nonfinite critic gradients")
-            optimizer.step()
+            with execution.window("optimizer/critic/" + species) if execution else nullcontext():
+                optimizer.step()
             result["critic_steps"] += 1
             result["critic_gradient_norm"] += norm
     result["team_value_mse"] /= max(1, result["team_value_targets"])
@@ -308,7 +311,7 @@ def _critic_update(critic, optimizer, episodes, species, settings, rng):
     return result
 
 
-def recurrent_ppo_update(actors, critics, optimizers, episodes, settings, species, rng, *, policy_version=None):
+def recurrent_ppo_update(actors, critics, optimizers, episodes, settings, species, rng, *, policy_version=None, execution=None):
     """Real gradient updates; no heuristic teacher or fixed action preference."""
     for episode in episodes:
         episode.verify()
@@ -327,8 +330,8 @@ def recurrent_ppo_update(actors, critics, optimizers, episodes, settings, specie
     statistics = advantage_statistics(episodes, species)
     if not statistics["count"]:
         raise ValueError(f"Completed worlds contain no {species} learning decisions")
-    actor_result = _actor_update(actors[species], optimizers[species + "_actor"], episodes, species, settings, rng, statistics)
-    critic_result = _critic_update(critics[species], optimizers[species + "_critic"], episodes, species, settings, rng)
+    actor_result = _actor_update(actors[species], optimizers[species + "_actor"], episodes, species, settings, rng, statistics, execution)
+    critic_result = _critic_update(critics[species], optimizers[species + "_critic"], episodes, species, settings, rng, execution)
     result = {"species": species, "advantage_normalization": statistics, **actor_result, **critic_result}
     if not all(math.isfinite(value) for value in result.values() if isinstance(value, float)):
         raise FloatingPointError("Nonfinite PPO diagnostics")

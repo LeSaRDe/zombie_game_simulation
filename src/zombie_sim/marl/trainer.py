@@ -69,6 +69,7 @@ class Trainer:
         from .networks import RecurrentActor, CentralizedCritic, LocalCritic
         from .league import OpponentLeague
         from .checkpoint import load_checkpoint
+        from .execution import configure_execution, prepare_network
 
         self.settings = settings if isinstance(settings, MARLConfig) else MARLConfig.from_dict(settings or {})
         self.scenario = _scenario(scenario)
@@ -76,18 +77,13 @@ class Trainer:
             raise TypeError("A scenario must be a configuration record or JSON/TOML path")
         self.output = Path(output).resolve()
         self.output.mkdir(parents=True, exist_ok=True)
-        torch.set_num_threads(self.settings.cpu_threads)
-        torch.use_deterministic_algorithms(True)
+        self.settings.device = configure_execution(self.settings.device, self.settings.cpu_threads)
         random.seed(stable_seed(self.settings.seed, "python"))
         np.random.seed(stable_seed(self.settings.seed, "numpy") % (2**32))
         torch.manual_seed(stable_seed(self.settings.seed, "network"))
-        if self.settings.device.startswith("cuda") and not torch.cuda.is_available():
-            raise RuntimeError("CUDA was requested but is unavailable")
-        if self.settings.env_workers > 1 and self.settings.device != "cpu":
-            raise ValueError("Subprocess environment inference currently supports CPU actors; use one worker for CUDA")
-        self.actors = {species: RecurrentActor(species, hidden_size=self.settings.hidden_size).to(self.settings.device) for species in ("Human", "Zombie")}
+        self.actors = {species: prepare_network(RecurrentActor(species, hidden_size=self.settings.hidden_size), self.settings.device) for species in ("Human", "Zombie")}
         critic_type = LocalCritic if self.settings.algorithm == "ippo" else CentralizedCritic
-        self.critics = {species: critic_type(species, hidden_size=self.settings.hidden_size).to(self.settings.device) for species in ("Human", "Zombie")}
+        self.critics = {species: prepare_network(critic_type(species, hidden_size=self.settings.hidden_size), self.settings.device) for species in ("Human", "Zombie")}
         self.optimizers = {}
         for species in self.actors:
             self.optimizers[species + "_actor"] = torch.optim.Adam(self.actors[species].parameters(), lr=self.settings.learning_rate)
@@ -162,7 +158,7 @@ class Trainer:
                         directory = Path(task["output_dir"])
                         directory.mkdir(parents=True, exist_ok=True)
                         network_path = directory / "frozen_collection.pt"
-                        torch.save({key: {name: model.state_dict() for name, model in task[key].items()}
+                        torch.save({key: {name: {k: v.detach().cpu() for k, v in model.state_dict().items()} for name, model in task[key].items()}
                                     for key in ("actors", "critics")}, network_path)
                         portable.append({**{key: value for key, value in task.items() if key not in {"actors", "critics", "settings"}},
                                          "settings": self.settings.to_dict(), "network_path": str(network_path)})
@@ -218,8 +214,13 @@ class Trainer:
             episodes, count = self._collect(species, target)
             collection_seconds = time.monotonic() - collection_started
             optimization_started = time.monotonic()
-            diagnostics = recurrent_ppo_update(self.actors, self.critics, self.optimizers, episodes, self.settings, species,
-                                               self.minibatch_rng, policy_version=f"update-{self.state['updates']}")
+            from .execution import ExecutionProbe
+            with ExecutionProbe(self.settings.device, self.output / "updates" / f"update-{self.state['updates'] + 1:06d}", "optimization") as execution:
+                execution.register("actor/" + species, self.actors[species])
+                execution.register("critic/" + species, self.critics[species])
+                diagnostics = recurrent_ppo_update(self.actors, self.critics, self.optimizers, episodes, self.settings, species,
+                                                   self.minibatch_rng, policy_version=f"update-{self.state['updates']}", execution=execution)
+            diagnostics["execution"] = execution.result
             self.state["decisions"] += count
             self.state["updates"] += 1
             self.state["next_species"] = "Zombie" if species == "Human" else "Human"

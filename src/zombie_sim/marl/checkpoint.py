@@ -30,19 +30,32 @@ def fingerprint(value):
 def source_pins():
     from zombie_sim.build_identity import current_build_digest
     root = Path(__file__).parent
-    names = ("_io", "config", "rewards", "league", "experiments", "registration", "baselines", "candidates", "encoding", "networks", "model", "collector", "trajectories", "optimization", "trainer", "checkpoint")
+    names = ("_io", "config", "rewards", "league", "experiments", "registration", "baselines", "candidates", "encoding", "networks", "model", "collector", "trajectories", "optimization", "trainer", "checkpoint", "execution")
     result = {name + ".py": checksum(root / (name + ".py")) for name in names}
     result["ontology"] = checksum(root.parent / "spec" / "zombie_game_ontology_v0.1.md")
     result["framework_build"] = current_build_digest()
     return result
 
 
-def environment():
+def environment(device="cpu"):
     import numpy
     import torch
-    return {"python": platform.python_version(), "torch": str(torch.__version__), "numpy": str(numpy.__version__),
+    result = {"python": platform.python_version(), "torch": str(torch.__version__), "numpy": str(numpy.__version__),
             "platform": sys.platform, "machine": platform.machine(),
             "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(), "torch_threads": torch.get_num_threads()}
+    if str(device).startswith("cuda"):
+        properties = torch.cuda.get_device_properties(device)
+        driver = Path("/proc/driver/nvidia/version")
+        result["cuda_execution_v1"] = {"device": str(device), "name": properties.name,
+            "capability": [properties.major, properties.minor], "total_memory": properties.total_memory,
+            "runtime": torch.version.cuda, "cudnn": torch.backends.cudnn.version(),
+            "driver": driver.read_text().splitlines()[0] if driver.exists() else None,
+            "cublas_workspace": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+            "matmul_tf32": torch.backends.cuda.matmul.allow_tf32,
+            "cudnn_tf32": torch.backends.cudnn.allow_tf32,
+            "cudnn_deterministic": torch.backends.cudnn.deterministic,
+            "cudnn_benchmark": torch.backends.cudnn.benchmark}
+    return result
 
 
 def capture_rng():
@@ -83,7 +96,7 @@ def save_checkpoint(path, *, actors, critics, optimizers, state, settings, scena
                    "rng": capture_rng(), "league": league.state_dict() if league is not None else None}
         torch.save(payload, temporary / "training.pt")
         manifest = {"schema": SCHEMA, "resume_scope": "completed-update-only", "weights": "training.pt",
-                    "sha256": checksum(temporary / "training.pt"), "sources": source_pins(), "environment": environment(),
+                    "sha256": checksum(temporary / "training.pt"), "sources": source_pins(), "environment": environment(settings.device if hasattr(settings, "device") else settings.get("device", "cpu")),
                     "settings": settings.to_dict() if hasattr(settings, "to_dict") else settings,
                     "scenario_sha256": fingerprint(scenario), "scenario": scenario,
                     "update": state.get("updates", 0), "decisions": state.get("decisions", 0),
@@ -114,7 +127,8 @@ def load_checkpoint(path, *, actors=None, critics=None, optimizers=None, expecte
         raise ValueError("Training checkpoint tensor checksum mismatch")
     if manifest["sources"] != source_pins():
         raise ValueError("Training checkpoint source/encoder/ontology dependency mismatch")
-    if manifest["environment"] != environment():
+    execution_device = (settings.device if hasattr(settings, "device") else settings.get("device", "cpu")) if settings is not None else manifest["settings"].get("device", "cpu")
+    if manifest["environment"] != environment(execution_device):
         raise ValueError("Exact training resume requires the recorded Python/ML/device environment")
     if expected_scenario is not None and fingerprint(expected_scenario) != manifest["scenario_sha256"]:
         raise ValueError("Training checkpoint scenario differs")
