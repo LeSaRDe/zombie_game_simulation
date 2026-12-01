@@ -1,8 +1,8 @@
 # Task 3 GPU study: measured resource decision
 
-Status: proposed for user review on November 30, 2026. **Neither option below is approved or running.** The original eight-hour/150-GiB allocation remains in force. All observed study processes have exited.
+Status: **Option B, the smaller local pilot, was approved by the user on November 30, 2026** with the reply “Smaller local pilot.” The pilot executes under total limits of 22 active experiment hours and 213 GiB, including prior usage, while preserving at least 100 GiB free disk. Option A is not approved. Candidates 01–03 retain their original receipts and resource limits. The [authorization receipt](../artifacts/task3/gpu-study-v1/pilot-authorization-v2.json) binds the preserved proposal and exact selected scope. Candidate 04 completed all four training updates, 32 final evaluation worlds, installation and core summary. Saved-tensor and CUDA checkpoint checks, retained runtime verification and the first GUI demonstration also passed. Final recorded costs are approximately 12.93 active hours/108.77 GiB, with 271.68 GiB free, within the selected limits. See the current handoff and training guide for delivery evidence and behavioral limitations.
 
-The approved study has completed software qualification, moderate collection and both GPU optimizer profiles, and eight inference-cost worlds. Its main training, validation, sealed testing, final actor exports, and final-actor runtime/GUI demonstrations have **not started**. The [admission receipt](../artifacts/task3/gpu-study-v1/candidate-03/admission.json) is `REFUSED`; the coordinator stopped there as designed.
+At the time of the proposal below, candidate 03 had completed software qualification, moderate collection and both GPU optimizer profiles, and eight inference-cost worlds. Its original eight-update main training and final evaluations had **not started**. The [admission receipt](../artifacts/task3/gpu-study-v1/candidate-03/admission.json) is `REFUSED`; the coordinator stopped there as designed.
 
 ## Why a decision is necessary
 
@@ -25,7 +25,7 @@ Each condition used the same two training-origin cases, 32 initial agents, the f
 
 Both earlier four-epoch PPO profiles completed on CUDA with actor and critic changes recorded by the frozen driver's in-process digest checks. Human profiling took 3,694.27 seconds on 19,298 distinct decisions; Zombie profiling took 1,841.16 seconds on 9,732. Their updated profiling tensors were not exported as trained deliverables. See the [qualification record](../docs/marl/GPU_QUALIFICATION.md) for the evidence and limitations.
 
-## Two concrete options
+## Reviewed options and selected scope
 
 All allocations in this table are **totals including the 4.7734 hours and 40.8901 GiB already consumed**, rather than additional allowances.
 
@@ -54,7 +54,7 @@ Both options retain 32-agent/600-second worlds, 300-second incubation, all eight
 
 The same reviewed estimation method is used for both columns: whole two-worker waves, observed focal minima/maxima, per-species PPO rates, worst measured raw retained-world sizes, measured per-condition inference costs, a 1.5 safety factor, and 256 MiB/60 seconds per checkpoint. Option B uses four checkpoint reserves instead of eight. Final audit, installation, and GUI/runtime demonstrations are required but lack separately measured cost line items. The padding and rounding are not proof that they or future policies fit; actual resource guards remain active, and another shortfall must be reported before extending limits. No compression saving is credited.
 
-## Execution after approval
+## Execution under approved option B
 
 1. Record the selected option and exact approved limits. Recheck available disk; option A additionally requires the stated physical space to be made available. Do not remove unrelated files or assume that an approval alone creates space.
 2. Preserve candidate 03, its `REFUSED` admission, all original failures, and the closed ledger unchanged. Prepare a new immutable study candidate that carries all prior usage and explicitly reuses the verified split, profile, cost, source, and environment evidence. Do not rerun completed profiling or relabel its initial actors as trained models.

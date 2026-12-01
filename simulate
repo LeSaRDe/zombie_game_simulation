@@ -4,6 +4,8 @@ set -euo pipefail
 SIM_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 if [[ -n "${ZOMBIE_SIM_PYTHON:-}" ]]; then
   SIM_PYTHON="$ZOMBIE_SIM_PYTHON"
+elif [[ -x "$SIM_ROOT/.venv-training-gpu/bin/python" ]]; then
+  SIM_PYTHON="$SIM_ROOT/.venv-training-gpu/bin/python"
 elif [[ -x "$SIM_ROOT/.runtimeenv/bin/python" ]]; then
   SIM_PYTHON="$SIM_ROOT/.runtimeenv/bin/python"
 elif [[ -x "$SIM_ROOT/.venv/bin/python" ]]; then

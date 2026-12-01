@@ -1,55 +1,47 @@
-# Task 3 GPU study: stopped at measured resource admission
+# Task 3 GPU study: approved smaller pilot completed
 
-Updated November 30, 2026. **Awaiting the user's resource/scope decision; no study jobs are running.** This supersedes the older pause handoff as the current operational state, while preserving that historical record.
+Updated December 1, 2026. **The approved four-update smaller local pilot completed training, evaluation, installation, saved-artifact checks, runtime verification and the first GUI demonstration.** All experiment processes have exited. The final independent delivery review passed 325 checks; no experimental rerun or other task work remains after the final documentation checks.
 
-## User intent and approval boundary
+## User intent and authorization
 
-The current master-plan step remains GPU/parallel training of the first non-trivial Human/Zombie pair plus a comprehensive training/testing/evaluation/save/load/framework guide. The user approved the isolated CUDA installation and scoped implementation, paused, then explicitly requested resumption. The approved limits remain eight active experiment hours, 150 GiB retained study data, and at least 100 GiB physical free disk. Resumption did not expand those limits.
+The current step in `prompts/zombie_game_plans.md` is the first non-trivial Human/Zombie training pipeline using GPU and parallelism, with a comprehensive training/testing/evaluation/save/load/framework guide. The user approved isolated CUDA installation and scoped fixes, requested a pause, then resumed and selected **“Smaller local pilot.”** That choice authorized four alternating updates (two per species), a 4,096-focal-decision rollout target, 32 final evaluation worlds, total 22 active experiment hours and 213 GiB retained data including all earlier work, and a 100-GiB free-disk reserve. The larger eight-update proposal remains unapproved and unexecuted.
 
-All work possible through measurement/admission has finished. The [resource revision proposal](task_3_gpu_resource_revision.md) offers two concrete, **not-yet-approved** options: preserve the original scope with 64 total active hours/657 GiB and at least 376 GiB additional free disk, or a smaller local pilot with 22 total hours/213 GiB. Both totals include consumed resources. Do not launch either until the user chooses and authorizes it. Once authorized, do not ask for the same approval again.
+The [authorization](../artifacts/task3/gpu-study-v1/pilot-authorization-v2.json) has SHA256 `2066f913cd06c7a808a7d7d31f63695213753f16e34f9a4b1a49ed21be017eba`. The user's master plan is unchanged, SHA256 `73535ac0ff1ee825e9d5f1130583cba09417985f0cdd79d71b32df8626ece668`.
 
-## Completed and pending
+## Completed deliverables
 
-- Isolated `.venv-training-gpu`: Python 3.12.3, PyTorch 2.5.1+cu124, CUDA 12.4, cuDNN 9.1; RTX A5500 Laptop, driver 580.178.04. CPU environment and system driver preserved.
-- Final production build `f54706152118d9321ceb8495923bb2031c2d1097a5da3762ce25ece527a2fa4f`: 11/11 GPU supplement cases, zero skips; all 18 CPU qualification commands passed. Final source-integrity check passed for all 137 frozen files. User master-plan hash remains `73535ac0ff1ee825e9d5f1130583cba09417985f0cdd79d71b32df8626ece668`.
-- Four utility probes passed all non-trivial exposure gates. Matched complete open/scarce CUDA collection passed: two overlapping workers, each world 32 initial agents/full 600 seconds, seven declared outcome fields equal to serial. Parallel outer time 1,968.442593 seconds; the 1.9226 serial/parallel cost ratio has different timing inclusion and is not a matched end-to-end speedup claim.
-- Both four-epoch PPO profiles passed with recorded CUDA actor/critic changes: Human 3,694.272997 seconds/19,298 distinct decisions; Zombie 1,841.155775 seconds/9,732. Independent receipt/trace audits passed. Updated profiling tensors were not saved as final trained actors.
-- All four inference-cost conditions passed on two training-origin worlds each. Neural policies are initial frozen exports. Utility/Human-only/Zombie-only/pair outer times were 235.040423/1,091.432492/282.155586/1,878.754894 seconds. Actual neural roles, CUDA traces, policy identities, full horizons, and worker overlap passed independent checks.
-- Main eight-update training, trained actor exports, final validation, sealed tests, exact final-checkpoint audit, and final-actor runtime/GUI demonstrations remain **unstarted**. No capability or convergence claim is supported.
+- [Comprehensive guide](../docs/marl/GPU_TRAINING_GUIDE.md): exact demonstrated environment, GPU settings, preparation/admission, training/checkpoints, validation/strict selection/sealed testing, results, save/load/install/GUI and a separately labeled future-study workflow.
+- [Qualification](../docs/marl/GPU_QUALIFICATION.md): final GPU 11/11 cases with zero skips, CPU 18/18 commands, pilot 175-check orchestration review, final evaluation review, artifact/continuation checks, retained failures and evidence limits.
+- [Training receipt](../artifacts/task3/gpu-study-v1/candidate-04/trained.json): four updates; 50,993 distinct learning decisions, Human 35,090/Zombie 15,903; eight complete 32-agent, 600-second training worlds; 782 actor steps, 276 critic steps and 2,137 captured optimizer CUDA kernel events.
+- [Final evaluation summary](../artifacts/task3/gpu-study-v1/candidate-04/summary.json): all 16 validation and 16 once-only sealed worlds passed, four conditions with one case per family. [Independent review](../artifacts/task3/gpu-study-v1/pilot-final-evaluation-review-v1/report.json) passed 2,447 recorded checks and recomputed 7,900 CUDA kernel events. Summary's pending-delivery text is its immutable core-time snapshot; later receipts close those checks.
+- [Installed actors](../artifacts/task3/gpu-study-v1/candidate-04/installed.json): Human `marlHuman/ea720d5059a4fb8a16ca`, Zombie `marlZombie/45d11682c27d60c7420f`. Directories: `candidate-04/training/actors/update-000004/human` and `zombie`.
+- [Final checkpoint](../artifacts/task3/gpu-study-v1/candidate-04/training/checkpoints/update-000004/manifest.json): full completed-update training state. Pointer-file SHA256 `9f2eff937783897952cd0d2a6de11662cfc7a4d106e316728cd698dfb2219993`; manifest-file SHA256 `62796881b2cb6557dcf13b6b04b0dc486a74a90f9690e92a8c5602d5bf615389`; training payload SHA256 `f9966eadcb103c2723b687951d621f55e199ef604893d12cc9b497689e1213ab`.
+- [Saved-tensor audit](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/tensor-audit.json) and [CUDA checkpoint diagnostic](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/checkpoint/report.json) passed. Fixed-input optimizer roundtrip is bitwise equal; it is not a fifth main update.
+- [Runtime verification](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/runtime-verification.json) and [GUI demonstration](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/gui/report.json) passed under the [closing continuation](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/status.json). Runtime captures verify exact restoration, conversion/controller/memory behavior, both CUDA actors and 484 kernels. GUI installed/selected the exact final pair and completed its independent two-second world using ordinary CPU defaults; GUI CUDA placement was not instrumented.
 
-## Exact stopped state
+## Preserved failure and narrow verification recovery
 
-Root: `/home/fmeng/workspace/zombie_game_simulation/artifacts/task3/gpu-study-v1`.
+The [original final-check attempt](../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/status.json) remains FAIL. Its ordinary runtime simulation and checkpoint reload completed, but the helper counted a generic conversion commit and its detailed causal transition as two conversions. The engine and ontology exporter already distinguish them correctly, so no ontology or production change was required. A separate read-only verifier checked the logical causal pair, infection closure, correct model/memory replacement, five exact restored capture components, checkpoint pins and actual CUDA traces. It used retained evidence only: zero new worlds, model loads, SQLite connections or GPU execution. The original script, report, files and charged FAIL remain unchanged.
 
-Current study: `candidate-03`. Its `admission.json` is `REFUSED` for all three limits; SHA256 `689a9cc38367328599f7041b55e25454375222b00bb246b4802db77d0d43e538`. Remaining full-scope projection: 209,844.98107676778 seconds and 660,914,606,984 bytes. Current closed usage: 17,184.152149270987 seconds and approximately 43,905,360,250 bytes, including carried candidates. The final ledger SHA256 is `b93426e8594b8924504648fa3b15b26b148232027866ad0a4f4b2d7c9f7324c2`.
+The [recovery qualification](../artifacts/task3/gpu-study-v1/pilot-runtime-recovery-review-v1/qualification.json) passed 112 independent checks. The separately frozen continuation reused passing tensor/checkpoint checks, verified runtime evidence, then performed the first GUI demonstration. No main training, final evaluation or passing check was repeated.
 
-The explicit continuation's `candidate-03/pipeline-continuation-01/status.json` is `FAIL` after `admit`, as expected for refusal. It ran only `evaluation-cost` attempt 2 (`PASS`) then `admit` attempt 1 (`FAIL`). Earlier failures remain unchanged. Do not rerun this immutable coordinator or overwrite admission.
+Main execution freeze SHA256: `994a7c391a73ea9b2144b82d99cb1b912a608b710ab22a810badd25a858f4a23`.
+Original postcheck freeze: `ddf509af3db7849168ffde8fa06ec2f8a7700a56c58935ff6fb2a69093944160`.
+Continuation freeze: `4b52aed72ec18def51a448551191b05a733aa0b9c69a56bc02c4cbe49ea64b6a`.
+All 24 pre-continuation ledger rows were preserved; their original file SHA256 was `07e516eca4dbfdca294ae5804cde6085812d669f5766c3a5bd150a1e6924b5cc`.
 
-Execution session 3541 exited 1; coordinator PID 817403 is gone. Resource-observer session 32656 exited 0; observer PID 817507 is gone. `resource-observation-04/summary.json` is `COMPLETED`: 351 samples, no GPU-query errors, 6,882,267,136 bytes peak sampled aggregate RSS, 931,135,488 bytes tracked GPU memory. Device-wide memory/utilization include other applications and are not study-only. `continuation-process-exit-verification-v1.json` independently confirmed that all 12 observed process identities had exited, distinguishing PID reuse by start ticks. Independent receipt/arithmetic monitors also finished.
+## Resource and process closure
 
-## Frozen continuation evidence
+The [closed ledger](../artifacts/task3/gpu-study-v1/candidate-04/ledger.json) records **46,533.770867 active seconds (12.9260 hours)** including 4.7734 hours carried from candidates 01–03 and failed experiment attempts. Retained data is approximately **108.77 GiB**, with **271.68 GiB free** at final coordinator completion. No deletion or compression credit was applied. Read-only verification/documentation time is separate from experimental phase accounting.
 
-The original qualified driver and production sources are unchanged. The separate continuation only substituted two independently audited SQLite SHM modification timestamps in memory, preserving identical bytes/hashes, all persistent data/WAL pins, inventories, and failures. All 63 independent continuation checks passed.
+The [core resource observer](../artifacts/task3/gpu-study-v1/resource-observation-05/summary.json) completed 2,930 samples with zero GPU-query errors: 7.647 GiB peak sampled tracked RSS and 1,134 MiB tracked GPU memory. Device-wide values include unrelated applications. No process-memory sampling is claimed for the short postchecks; their actual CUDA probes and guarded receipts are retained. Two attempted postcheck observer launches failed before observation (invalid interval, then target already exited); both are preserved and confer no measurement evidence.
 
-| Artifact under the evidence root unless indicated | SHA256 |
-| --- | --- |
-| `scripts/task3_gpu_study.py` at repository root | `68640ae7f412b2397ac74f603d5e6e1413101fe7d2510914416fdbc2169cc0b5` |
-| `continue_study_shm_mtime_v1.py` | `5e0e275885e009142edfbd87888eab78e4d2ed8974b4f1ff347e9c1f44788385` |
-| `run_pipeline_continuation_v1.py` | `414f1e6b8c418ab31ef765ef348d1eaee39981e9856c663256234ccb3e47075e` |
-| `execution-freeze-continuation-v1.json` | `09580f6d5d40ea8fcf19bd4cb081f52515cfca17e84e260b7f4ef55569789afc` |
-| `reuse-shm-mtime-amendment-v1.json` | `28aaa2a38338afe2e6f0b8f6306a6f9ca1d481f61737250b0379e3f32e4fe553` |
-| `candidate-03/evaluation-cost/report.json` | `cac5da996ffa6bec7f7da371ee7f59e1c82958bb6f50b9dfa27054b2f8d0e6ce` |
-| `evaluation-cost-receipt-audit-v1/report.json` | `0a54b5f09da690d4d9e48bcc683da509c4eedf11fcc7388b137e8594d68d5c1d` |
-| `evaluation-cost-receipt-audit-v1/completion.json` | `d9362ecd58f590f0cae8a41b2e215c2a04b0d865121a525916868cc137320f26` |
-| `admission-summary-closed-v1.json` | `668b2f760a6c9f7dbde5beabb072ab75155d8834068471903ec18ecab4b89ffd` |
-| `independent-completed-admission-audit-v1.json` | `1457198c2149cb2a9bced23fbabd7901671eb64d54297452c5d603c34d2ae8f3` |
+Main coordinator PID 868375/session 80766 and observer PID 868483/session 92516 exited 0. Original final-check coordinator PID 908275/session 52903 exited 1 at its verifier assertion; its child groups are gone. Continuation PID 910592/session 95503 exited 0, with both child groups gone. These are historical identities, not permission to signal a future process reusing a PID. No active experimental work remains.
 
-Use the full receipts, [guide](../docs/marl/GPU_TRAINING_GUIDE.md), [qualification](../docs/marl/GPU_QUALIFICATION.md), and `work-status.json` for remaining details. The original partial scarce world, recovery verifier failure, corrected verification-only receipt, and first evaluation-cost preflight failure remain retained. Never restore SHM timestamps or erase failed attempts. Read completed SQLite databases immutably only after proving WAL is empty; never ignore a nonempty WAL.
+The [final independent review](../artifacts/task3/gpu-study-v1/pilot-runtime-recovery-review-v1/final-completion-report.json) passed 325 checks: all 137 production files and nine postcheck helpers unchanged, all 43 original failed-attempt files preserved, 29 closed ledger rows with the original 24 unchanged, and all 16 recorded PIDs/13 owned groups absent. GUI durable history contains five Human and two Zombie decisions from the final actors with no model errors/fallbacks. Its committed WAL was read through a pinned copy and clean backup; original DB/WAL/SHM remain intact.
 
-## Resume after the user's decision
+## Interpretation and any future work
 
-1. Read the latest user reply, the resource revision proposal, and the approved original plan. Verify the selected limits and scope, source/environment pins, closed ledger, and actual disk availability.
-2. Keep the existing candidates and their receipts immutable. Create the separately reviewed candidate/driver required by the selected option, carrying all prior costs and reusing completed measurements. No automatic retry of the refused candidate is supported.
-3. Re-run measured admission under the explicitly approved limits before main training. Preserve two-worker CUDA execution, source/condition provenance, failure accounting, and the physical free-disk guard.
-4. Complete the selected main training/validation/freeze/test sequence, then audit saved actors/checkpoints and demonstrate framework installation/use. The existing `audit_final.py` and `framework-demo/review-candidate03-v1.json` were prepared for eight updates and candidate 03; they were **not executed**, and must be rebound/reviewed for the newly declared candidate and counts. Do not blindly invoke their old paths.
-5. Update the guide and qualification with actual final actor IDs and outcomes. No commit, external message, cloud deployment, or data deletion has been requested.
+These are first non-trivial trained policies and a completed pipeline pilot. Against fixed utility opponents, both learned species have lower sealed cohort scores and normalized initial-controller lifetimes than their utility references. The learned pair changes both policies and does not establish fixed-opponent superiority or cooperation. One initialization seed, two updates per species and one sealed layout per family do not establish convergence. Human focal training sampled no infection-family world; all four families occurred overall and in evaluation.
+
+Keep all prior measurements and refused candidate-03 allocation in the [historical record](../docs/marl/GPU_STUDY_MEASUREMENTS.md). Do not rerun frozen coordinators, alter old failures, replace selected actors, repeat sealed tests or silently extend the scope. Any future capability experiment needs its own declared training replication, held-out cases, selection rules and measured resource allocation. The guide's future-study commands are explanatory and have not launched another study.

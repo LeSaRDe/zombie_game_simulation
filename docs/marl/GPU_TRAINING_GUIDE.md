@@ -1,29 +1,25 @@
 # GPU and parallel training: Human and Zombie models
 
-**Execution status: measurements completed; admission REFUSED.** The isolated CUDA installation, all 11 GPU/parallel qualification cases, and all 18 CPU qualification commands passed. Four utility probes passed every exposure gate; both full neural collection worlds and both four-epoch CUDA PPO profiles completed. The reviewed continuation completed **all eight inference-cost worlds across four conditions**, then stopped at resource admission. **No coordinator or observer remains active.** The main eight-update training run, final Human/Zombie actors, validation, sealed testing, installation, and runtime/GUI demonstrations remain pending. The projected remaining requirement is approximately **58.29 additional hours and 615.52 GiB**, or **63.06 total hours and 656.41 GiB including retained work**, beyond the approved eight-hour/150-GiB allocation. Cost-collection worlds used initial frozen measurement policies; these results are not final trained-model results. Earlier failed attempts remain retained and charged.
+**Completed: approved smaller local pilot.** Four alternating updates (two per species), all 32 final evaluation worlds, installation, saved-tensor and CUDA checkpoint checks, runtime verification, and the GUI demonstration passed. Training collected 50,993 distinct learning decisions. Total recorded usage is approximately **12.93 active experiment hours and 108.77 GiB**, including earlier work and failed attempts, within the approved 22 hours/213 GiB. About 271.68 GiB remained free at completion, above the 100-GiB reserve. The pilot ran November 30–December 1, 2026. The initial runtime verifier failure is preserved with its separate passing verification receipt, as explained in section 7.
 
-Sections 3–13 record this study's completed measurements, refused admission, and remaining procedures. Section 14 describes independent future studies through the general CLI/APIs. The v3 driver is specialized to this recovery: omitting `--carry-from` does **not** start a fresh independent study. The original coordinator stopped on its retained preflight failure; the reviewed continuation later completed evaluation-cost attempt 2 and stopped at admission. Neither coordinator can be restarted as an implicit retry. Its wrapper invokes unchanged phase functions with the exact timestamp amendment. Direct driver commands below explain those functions; they are not permission to bypass refused admission, and reuse-checking phases still reject the original timestamp pins. A new resource or scope decision and reviewed execution procedure are required before further study work.
+The [selected resource plan](../../prompts/task_3_gpu_resource_revision.md), [authorization](../../artifacts/task3/gpu-study-v1/pilot-authorization-v2.json), and [current handoff](../../prompts/task_3_gpu_study_handoff.md) define this continuation. The [historical study record](GPU_STUDY_MEASUREMENTS.md) preserves the completed measurements, refused eight-update allocation, earlier failures, and original commands. This guide describes the current four-update procedure; section 12 gives a separate route for future independent studies.
 
-The [current handoff](../../prompts/task_3_gpu_study_handoff.md) records the stopped state. The [resource decision proposal](../../prompts/task_3_gpu_resource_revision.md) compares the original scope with a smaller local pilot; neither revised option is approved. The [historical pause handoff](../../prompts/task_3_gpu_resume_handoff.md) preserves earlier failures and recovery history; work resumed only after the user requested it. The first interrupted probe and original interrupted neural profile remain failed evidence, with their active execution costs carried forward. Completed measurement results are recorded below. Commands for main training and later stages remain procedural examples, and final trained actor paths do not yet exist for this study. The [model guide](../MARL.md) explains the architecture and limitations; the [approved execution plan](../../prompts/task_3_gpu_parallel_execution_plan.md) defines the unchanged scope and resource limits.
+The purpose is a demonstrated GPU training, testing, evaluation, and deployment pipeline. Four updates and one initialization seed do not establish convergence or reliable superiority over utility rules. The [model guide](../MARL.md) explains the architecture and stronger capability-study requirements.
 
-For a new experiment, read [environment setup](#1-use-an-isolated-pinned-environment) and [GPU verification](#2-verify-real-gpu-access), then follow the [general CLI walkthrough](#14-start-an-independent-future-gpu-study-with-the-general-cli). For this resumed study, follow the recorded [measurement sequence](#4-reuse-exposure-compare-workers-and-measure-evaluation-costs) and [resource admission](#5-admit-the-complete-study-against-the-budget). Once trained artifacts exist, the [save/load](#11-save-and-load-the-actors), [framework installation](#12-install-and-enable-the-models-in-the-framework), and [troubleshooting](#troubleshooting) sections cover deployment.
+One recurrent actor is shared by Human agents and another by Zombie agents. Every agent keeps private recurrent memory. The objective combines cohort survival with 25% individual-survival weight, with `alpha=.25` and `eta=.5`. Human conversion ends the Human individual-return trajectory and starts a fresh Zombie controller.
 
-This workflow produces two recurrent actors: one shared by Human agents and one shared by Zombie agents. Each controller keeps its own private recurrent state. Training optimizes cohort survival with 25% individual-survival weight. A living Human that converts starts a fresh Zombie controller; its Human individual-return trajectory ends at conversion.
-
-GPU kernels execute the neural models and gradient updates. Independent simulation worlds run in separate CPU processes, each using the GPU for learned inference. Event scheduling, geometry, legal-action checks, utility baselines, and durable histories remain CPU work. Two workers on one GPU are two concurrent world processes, not two GPUs. Measure end-to-end throughput before assuming that additional workers improve it.
+Neural forwards and gradient updates execute on the GPU. Separate CPU processes simulate independent worlds, using CUDA for learned decisions. Scheduling, geometry, legal actions, utility rules, and history persistence remain CPU work. Two world workers share one GPU. The learner waits for complete collection waves, then updates; weights stay fixed within each world.
 
 ```mermaid
 flowchart LR
-  W1[CPU world worker 1] <-->|observations and actions| G[Local GPU: frozen actor and critic copies]
-  W2[CPU world worker 2] <-->|observations and actions| G
+  W1[CPU world worker 1] <-->|neural tensors| G[CUDA frozen actors and critics]
+  W2[CPU world worker 2] <-->|neural tensors| G
   W1 --> R[Complete histories and rollout shards]
   W2 --> R
-  R --> L[GPU learner after collection finishes]
-  L --> C[Checkpoint and portable actors]
-  C -. next frozen version .-> G
+  R --> L[CUDA learner after collection]
+  L --> C[Completed-update checkpoint and actors]
+  C -. next frozen weights .-> G
 ```
-
-Each worker owns its world and controller memories. The GPU learner starts after the collection workers finish; it does not change a policy midway through a world.
 
 ## 1. Use an isolated, pinned environment
 
@@ -37,8 +33,8 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 MARL_PY="$PWD/.venv-training-gpu/bin/python"
-MARL_STUDY="$PWD/artifacts/task3/gpu-study-v1/candidate-03"
-MARL_PRIOR="$PWD/artifacts/task3/gpu-study-v1/candidate-02"
+MARL_STUDY="$PWD/artifacts/task3/gpu-study-v1/candidate-04"
+MARL_PRIOR="$PWD/artifacts/task3/gpu-study-v1/candidate-03"
 export ZOMBIE_MARL_CATALOG="$MARL_STUDY/catalog.json"
 ```
 
@@ -91,170 +87,96 @@ CUDA availability alone does not qualify the model pipeline. The study's runtime
 
 The [CPU qualification](../../artifacts/task3/gpu-cpu-regression-v2/qualification.json) passed all 18 commands with unchanged source pins. These results qualify the documented bounded pipeline; they do not establish learned capability or full-scale release qualification. The full default 1,000-agent/1,800-second profile and optional scaling/mid-world-training-resume profiles remain outside this qualification. Passing suites need not be rerun merely because a paused experiment resumes under the same verified source and environment.
 
-## 3. Prepare candidate 03 from the verified recovery evidence
 
-Preparation completed following the successful verification-only phase. The reviewed [v3 candidate driver](../../artifacts/task3/gpu-study-v1/task3_gpu_study_v3_candidate.py), SHA256 `68640ae7f412b2397ac74f603d5e6e1413101fe7d2510914416fdbc2169cc0b5`, has been applied to `scripts/task3_gpu_study.py`. Its predecessor is preserved at [study_driver_before_compact.py](../../artifacts/task3/gpu-study-v1/study_driver_before_compact.py), SHA256 `ce7cad0ee5b4666bf741b1bd349c8f54c77bd15084754ce6b3804d1818db9132`.
+## 3. Understand the frozen pilot inputs
 
-The original open world is reused from `candidate-02/profile/workers-1/episode-00-open`. The interrupted scarce prefix at `candidate-02/profile/workers-1/episode-01-scarce` has no completed-world receipt and cannot be reused as a full world. Recovery collected the same declared case, seed, frozen weights, source and environment in **`candidate-02/profile-recovery-01/episode-01-scarce`**. Its `serial-recovery-01` phase remains **FAIL**, with 1,849.79 active seconds charged: collection completed, but its verifier incorrectly required a populated SQLite `live_state` cache from the memory backend.
+Candidate 04 reuses qualified measurements from candidate 03; it does not repeat profiling or cost collection. The production build and original driver remain unchanged. A separate [pilot driver](../../artifacts/task3/gpu-study-v1/pilot_study_v1.py) adapts only preparation, counts, and admission, and delegates training/evaluation to the qualified implementation.
 
-The separate `serial-recovery-verification-01` phase **passed**, charged 22.04 seconds, and did not recollect a world or modify the original data. It validated the final runtime envelope and attributes, exact revision/time, and pinned history sidecar. Read-only reconstruction from both the original history and sidecar matched the checkpoint state at revision 20,471 and time 600. Memory-backend histories may legitimately leave `live_state` empty. The immutable [schema-v2 recovery amendment](../../artifacts/task3/gpu-study-v1/candidate-02/serial-recovery-01-amendment.json), SHA256 `21ea8279aecf544381f7e6c6cd6091c683c236111493ec7bb96c3a4292f91fa4`, binds the original collection failure and later verification pass separately. The original two-case declaration and failed receipts remain unchanged.
+| Item | Pilot declaration |
+| --- | --- |
+| Worlds | Stage 2, 32 initial agents: 21 Humans, 11 Zombies; all eight specialist roles |
+| Duration | 600 simulated seconds; incubation 300 seconds |
+| Families | `open`, `scarce`, `infection`, `barriers` |
+| Training pool | All 32 original training cases; unchanged random sampler |
+| Validation and test | Four cases in each partition: the first original case within each family |
+| Final conditions | Utility reference, Human versus utility, Zombie versus utility, learned pair |
+| Main training | Human, Zombie, Human, Zombie; target 4,096 focal decisions per update |
+| Minimum completed allocation | 16,384 learning-faction decisions; whole-world overshoot can be larger |
+| Execution | `cuda:0`, two world workers, one CPU/tensor thread per process |
+| Algorithm | MAPPO with GAE; hidden size 128; candidate cap 128; learning rate `3e-4`; PPO clip `.2` |
+| Optimization | Up to four epochs; sequence length 32; burn-in 16; minibatch 256; buffer 8,192 |
+| Initialization and selection | Seed `20261129`; final fourth completed update, declared before outcomes |
 
-The earlier [recovery prefix comparison](../../artifacts/task3/gpu-study-v1/candidate-02/recovery-prefix-comparison-v1.json) also passed: all 11,018 recorded policy decisions through 452.5 simulated seconds match the interrupted run across every column, with zero differences. The read-only comparison preserved the original database/WAL hashes, file identity and inventory. The subsequent amendment supplies the separate full-world completion verification.
+Subset selection uses only frozen order, family, seed, and identity metadata. It transfers the selected records unchanged. It does not simulate or select on held-out outcomes. The unchanged strict test loader still requires a valid condition-specific selection receipt. The [subset declaration](../../artifacts/task3/gpu-study-v1/candidate-04/splits/declaration.json) records exact IDs, seeds, source indices, and hashes. The [prepared-input receipt](../../artifacts/task3/gpu-study-v1/candidate-04/prepared-inputs.json), SHA256 `925bb38c17f3e35350ce66956cfb35e141b11a8bc29a85aa4096c06d8604eb85`, binds the subset before admission or training.
 
-Any approved diagnostic must finish and the source ledger must be closed before the new execution freeze is recorded. The new candidate retains all earlier failed/probe/recovery/verification/diagnostic costs. Preparation requires the exact original **FAIL** and later **PASS** ledger rows; it verifies complete rollout commits, 600-second checkpoint/history reconstruction, actor/network identity, source/environment/settings, and the amendment chain. It also verifies that both the interrupted prefix and completed recovered files remain intact; only SQLite SHM reader bookkeeping is excluded from stable byte identity where explicitly declared.
+| Family | Original partition index | Validation seed | Sealed test seed |
+| --- | --- | --- | --- |
+| `open` | 0 | 2000000 | 3000000 |
+| `scarce` | 4 | 2010000 | 3010000 |
+| `infection` | 8 | 2020000 | 3020000 |
+| `barriers` | 12 | 2030000 | 3030000 |
 
-The coordinator completed this preparation command; it is shown for the execution record, not for a second launch:
+Four updates need not sample every training family. Actual sampled-family coverage must be reported. The fixed evaluation subset covers each family once per condition, giving 16 validation and 16 sealed test worlds.
 
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py prepare --study "$MARL_STUDY" \
-  --carry-from "$MARL_PRIOR" \
-  --reuse-driver "$PWD/artifacts/task3/gpu-study-v1/study_driver_before_compact.py"
-```
+## 4. Admit and launch the complete pipeline once
 
-The amendment defaults to `$MARL_PRIOR/serial-recovery-01-amendment.json`; `--recovery-amendment` can name that same verified receipt explicitly. This specialized command references candidate 02's existing split manifest. It does not generate replacement worlds or make a new `candidate-03/splits` directory. It cannot prepare unrelated studies by omitting carry-over. Never erase an old candidate to reset its budget.
+The [pilot coordinator](../../artifacts/task3/gpu-study-v1/run_pilot_v1.py) runs this ordered sequence:
 
-The initial candidate distribution is stage 2: 32 agents, 600 simulated seconds, 300-second incubation, and open, scarce-resource, infection, and barrier families. It includes 21 Humans, 11 Zombies, and all eight specialist roles.
+`prepare → admit → train → validate → freeze → test → install → summarize`
 
-Counts are **per family**: 8 training, 4 validation, and 4 test cases produce 32 training, 16 validation, and 16 test worlds. Each partition has distinct world seeds and distinct layout identities. The split manifest records content hashes. Training may read only the training partition. Held-out outcomes must not influence scenarios, hyperparameters, checkpoint selection, or model changes.
+The execution freeze pins the exact driver, coordinator, authorization, qualified source inventory, environment qualification, historical measurements, and independent reviews. The initial launch requires a fresh candidate directory and does not retry a failed phase. A single launch performs all core phases automatically; do not execute them again manually as the coordinator runs.
 
-All four utility-family probes have already demonstrated the required interactions. Candidate 03 reuses their verified evidence and the exact existing train/validation/test partition; it does not redesign the distribution. If later evidence requires a different distribution or allocation, retain the current evidence and review a concrete new plan. Do not alter split JSON files in place.
-
-The original coordinator used [run_pipeline_v3.py](../../artifacts/task3/gpu-study-v1/run_pipeline_v3.py), SHA256 `cc8375139ec799a2ab7eb9ad60e0f8a5057d511af740f459876891e6e3d2d12e`, and [execution-freeze-v4.json](../../artifacts/task3/gpu-study-v1/execution-freeze-v4.json). That file uses the schema-v3 execution-freeze contract and has SHA256 `cbbc0f69837d31bd8b71411d1cbb4499d25b3db437e7d36e053e53ca0f8110a7`. This **historical fresh-start command** completed preparation/probing/profiling, then stopped on the retained evaluation-cost preflight failure. It requires an absent candidate directory and cannot continue the existing candidate:
-
-```bash
-"$MARL_PY" artifacts/task3/gpu-study-v1/run_pipeline_v3.py \
-  --freeze "$PWD/artifacts/task3/gpu-study-v1/execution-freeze-v4.json" \
-  --freeze-sha256 cbbc0f69837d31bd8b71411d1cbb4499d25b3db437e7d36e053e53ca0f8110a7
-```
-
-The runner verifies the exact driver/build, unchanged GPU v3 and CPU v2 passes, the schema-v2 recovery amendment and closed source ledger. The execution freeze also pins the failed collection script and corrected verification script. It refuses an existing candidate 03 at launch, creates fresh initial logs, then retains logs under `candidate-03/pipeline` after preparation creates the candidate. It stops on the first nonzero result, including admission refusal; it performs no automatic repairs or retries. Coordinator overhead is charged separately without double-counting child phases. A later interruption requires explicit review of retained receipts, not rerunning this fresh-start command.
-
-That runner declared `prepare → probe → profile → evaluation-cost → admit → train → validate → freeze → test → install → summarize`. Its original failed phase and runner receipts remain unchanged.
-
-The completed continuation used [run_pipeline_continuation_v1.py](../../artifacts/task3/gpu-study-v1/run_pipeline_continuation_v1.py), SHA256 `414f1e6b8c418ab31ef765ef348d1eaee39981e9856c663256234ccb3e47075e`, and [continue_study_shm_mtime_v1.py](../../artifacts/task3/gpu-study-v1/continue_study_shm_mtime_v1.py), SHA256 `5e0e275885e009142edfbd87888eab78e4d2ed8974b4f1ff347e9c1f44788385`. The wrapper imports the unchanged v3 driver and overrides only reuse verification. The immutable [timestamp amendment](../../artifacts/task3/gpu-study-v1/reuse-shm-mtime-amendment-v1.json), SHA256 `28aaa2a38338afe2e6f0b8f6306a6f9ca1d481f61737250b0379e3f32e4fe553`, permits only the two exact audited SHM modification-time substitutions in memory. Original content hashes, sizes, database/WAL pins, source/environment checks, and inventories remain enforced; the two files' audited inode/ctime identities are also checked. The original reuse receipt is never rewritten.
-
-Independent review passed **63 checks**: [31 executed wrapper checks](../../artifacts/task3/gpu-study-v1/shm-mtime-wrapper-review-v1/report.json), [11 supplemental checks](../../artifacts/task3/gpu-study-v1/shm-mtime-wrapper-supplement-v1/report.json), [8 mocked runner-flow checks](../../artifacts/task3/gpu-study-v1/continuation-runner-review-v1/report.json), and [13 static delegation/environment checks](../../artifacts/task3/gpu-study-v1/continuation-delegation-static-review-v1.json). These qualify the narrow continuation mechanism; they do not add trained-model or evaluation results.
-
-The coordinator ran under [execution-freeze-continuation-v1.json](../../artifacts/task3/gpu-study-v1/execution-freeze-continuation-v1.json), SHA256 `09580f6d5d40ea8fcf19bd4cb081f52515cfca17e84e260b7f4ef55569789afc`. This is its historical executed command from the repository root; **do not launch it again**:
+All 175 independent orchestration checks passed before launch. The [execution freeze](../../artifacts/task3/gpu-study-v1/execution-freeze-pilot-v1.json) binds 137 qualified production files and 61 evidence/code pins. The actual fresh-start command was:
 
 ```bash
-PYTHONPATH=src:. PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 \
-CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-.venv-training-gpu/bin/python -u \
-artifacts/task3/gpu-study-v1/run_pipeline_continuation_v1.py \
---freeze artifacts/task3/gpu-study-v1/execution-freeze-continuation-v1.json \
---freeze-sha256 09580f6d5d40ea8fcf19bd4cb081f52515cfca17e84e260b7f4ef55569789afc \
-> artifacts/task3/gpu-study-v1/pipeline-continuation-v1.log 2>&1
+"$MARL_PY" -u artifacts/task3/gpu-study-v1/run_pilot_v1.py \
+  --freeze artifacts/task3/gpu-study-v1/execution-freeze-pilot-v1.json \
+  --freeze-sha256 "994a7c391a73ea9b2144b82d99cb1b912a608b710ab22a810badd25a858f4a23"
 ```
 
-Its [closed execution receipt](../../artifacts/task3/gpu-study-v1/candidate-03/pipeline-continuation-01/status.json) records **FAIL at `admit`**, after evaluation-cost attempt 2 passed all four conditions. Former coordinator PID 817403 exited with code 1; the resource observer also completed and exited. No main-training or subsequent phase launched. The declared order was `evaluation-cost → admit → train → validate → freeze → test → install → summarize`, with stopping on the first failure/refusal. The one reviewed retry required the exact earlier preflight failure and an absent evaluation-cost output directory at entry; no later automatic retry is allowed. Completed collection and both optimizer profiles were reused without repetition. All 12 starting ledger rows, previous failures/candidate costs, charged diagnostics, and new phase/coordinator costs remain preserved under the original limits.
+This command has already launched. It is a fresh-start command, not a resume command, and refuses the now-existing candidate 04. The retained output is `artifacts/task3/gpu-study-v1/pipeline-pilot-v1.log`. The main coordinator and resource observer have exited successfully; their historical identities and final receipts are retained in the handoff.
 
-The individual driver commands in sections 4–13 explain the unchanged phase bodies. The recorded wrapper/runner supplied this candidate's continuation checks and ordering; those commands must not substitute for a new approved plan after refused admission.
+Admission carries all earlier active time, failed attempts, and retained candidate data exactly once. Historical measurements project approximately 16.98 additional active hours and 171.22 GiB, for approximately 21.75 total hours and 212.11 GiB before new preparation/coordination costs. The calculation includes a 1.5 safety factor and four checkpoint reserves. It assumes no compression savings. Final-policy costs and final demonstrations can differ from the initial-policy measurements; actual guards remain active throughout.
 
-## 4. Reuse exposure, compare workers, and measure evaluation costs
+The actual [admission receipt](../../artifacts/task3/gpu-study-v1/candidate-04/admission.json) is **ADMITTED**. Including preparation and costs at admission, it projects **21.7581 total hours and 212.1091 GiB**, leaving **168.37 GiB free**. The [independent preparation/admission audit](../../artifacts/task3/gpu-study-v1/pilot-preparation-admission-independent-v1.json) passed exact subset, identity, carry, and arithmetic checks. `REFUSED`, a failed phase, or a resource guard stops the pipeline. Total limits include validation, testing, audits, and demonstrations; user waiting time does not count as active experiment time.
 
-Explanatory original phase commands; the continuation reused the completed probe/profile and completed evaluation-cost through its wrapper:
+Run long jobs in a persistent terminal, retain their logs, and keep the source, environment, recipes, and split files unchanged. Core progress is recorded in `pipeline/status.json`, per-phase logs, and `ledger.json`. The resource observer reports tracked process memory and GPU use; device-wide counters may include other applications.
 
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py probe --study "$MARL_STUDY"
-"$MARL_PY" scripts/task3_gpu_study.py profile --study "$MARL_STUDY"
-"$MARL_PY" scripts/task3_gpu_study.py evaluation-cost --study "$MARL_STUDY"
-```
+## 5. Train, save checkpoints, and handle interruption
 
-V3's `probe` phase verifies and reuses all four completed training-case utility probes; it does not rerun them. Their exposure report must show decisions from both species and all declared roles, combat contacts and attacks, infections and conversions, resource interactions, and obstacle-constrained decisions. Obstacle evidence counts actual dynamic movement blockage separately from movement rejections caused by declared barrier geometry; the latter additionally matches the submitted path to an intersected declared barrier. Objects present in a scene and legal candidates present in a menu are not evidence that those mechanisms were exercised.
+The coordinator requests exactly one additional update at a time. It sets the cumulative target to **actual decisions already collected + 4,096**, then continues from the latest completed-update checkpoint. This handles complete-world overshoot without accidentally skipping a species' next update. Budgeted decisions belong to the currently learning faction; they are not decisions per agent and do not count every opponent decision.
 
-The completed [candidate 02 probe report](../../artifacts/task3/gpu-study-v1/candidate-02/probe/report.json) passed all six exposure gates over four full 600-second worlds. It recorded 22,547 decisions, 36 infections, 16 conversions, 52 deaths, and 25 cures, with every declared specialist role exercised. Collection took approximately 482 seconds with two workers. This is evidence about the scenario distribution under utility policies; it is not a learned-model result or GPU inference measurement.
+After each update, inspect `training/metrics.json`: the alternating species, actual focal decisions, actor and critic steps, finite losses, KL, gradient norms, and CUDA execution receipt. Both actor and critic must receive CUDA gradients. The independent final audit passed comparisons of saved tensors and optimizer states across all four checkpoints, including the unchanged opponent during each focal update.
 
-The worker comparison uses exactly the predeclared first open and scarce training cases, with identical seeds and frozen actors/critics. It reuses the completed original open run and completed scarce recovery, then collects those same two full worlds with two workers. Biological outcomes and action/decision counts must agree. Comparing equal tiny decision targets is misleading because the collector drains every started world and can overshoot those targets by different amounts.
+Each immutable checkpoint holds both actors, both critics, Adam states, global and private random states, the opponent league, counters, scenario/settings identities, and executable/environment pins. `training/latest_checkpoint.json` points to the most recent completed update. The [completed training receipt](../../artifacts/task3/gpu-study-v1/candidate-04/trained.json) identifies the final [Human actor](../../artifacts/task3/gpu-study-v1/candidate-04/training/actors/update-000004/human/manifest.json), [Zombie actor](../../artifacts/task3/gpu-study-v1/candidate-04/training/actors/update-000004/zombie/manifest.json), and [fourth checkpoint](../../artifacts/task3/gpu-study-v1/candidate-04/training/checkpoints/update-000004/manifest.json).
 
-The [candidate 03 collection record](../../artifacts/task3/gpu-study-v1/candidate-03/profile/collection.json) now contains both completed parallel worlds. Each started with 32 agents and reached 600 simulated seconds. The driver passed its `OUTCOME_KEYS` comparison before starting optimization: `scores`, `actions`, `outcomes`, `role_decisions`, `final_counts`, `all_decisions`, and `learning_decisions` match the corresponding serial run exactly. This comparison concerns those recorded fields; it does not establish byte equality of complete histories. The [final profile report](../../artifacts/task3/gpu-study-v1/candidate-03/profile/report.json) and closed ledger phase are now **PASS**. The intermediate collection record retains its earlier `RUNNING` label; it is not the completion receipt.
+All four main updates completed at approximately 02:29 UTC on December 1 (November 30 evening locally). Validation and sealed testing subsequently passed all 32 worlds; the final artifact, runtime and GUI checks are complete. The retained [training metrics](../../artifacts/task3/gpu-study-v1/candidate-04/training/metrics.json) record exact counts and diagnostics.
 
-| Completed collection | All/learning decisions | Human decisions | Zombie decisions | Worker PID | CUDA events in retained traces |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| [Open](../../artifacts/task3/gpu-study-v1/candidate-03/profile/workers-2/episode-00-open/episode.json) | 14,422 | 9,563 | 4,859 | 801828 | 661 |
-| [Scarce](../../artifacts/task3/gpu-study-v1/candidate-03/profile/workers-2/episode-01-scarce/episode.json) | 14,608 | 9,735 | 4,873 | 801825 | 664 |
+| Update | Species | Distinct learning decisions | Epochs | Actor steps | Critic steps | Captured CUDA kernels |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Human | 16,073 | 4 | 246 | 104 | 681 |
+| 2 | Zombie | 9,833 | 4 | 152 | 40 | 678 |
+| 3 | Human | 19,017 | 4 | 292 | 40 | 388 |
+| 4 | Zombie | 6,070 | 4 | 92 | 92 | 390 |
 
-Both workers recorded Human and Zombie actor/critic parameters, inputs, and outputs on `cuda:0`. Each episode receipt identifies four trace files and their hashes, one for each actor/critic role; together those retained traces contain 1,325 CUDA kernel events. The measured execution intervals overlap for PIDs 801828 and 801825. The largest recorded per-worker CUDA allocation during collection was 64,418,816 bytes; this is not a measurement of optimizer memory or all device-resident memory.
+All four updates recorded actor/critic parameters, forwards, and gradients on `cuda:0`. Kernel counts cover retained trace windows, not every kernel executed. The cumulative distinct learning count is **50,993** (Human: 35,090; Zombie: 15,903). The eight training worlds each reached 600 seconds with 32 initial agents and contain 102,033 total faction decisions. Four epochs produced 203,972 learning-decision presentations, 782 actor optimizer steps, and 276 critic steps. Repeated presentations are separate from distinct decisions. The [saved-tensor audit](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/tensor-audit.json) passed against the actual final files.
 
-The separate [early-decision alias diagnostic](../../artifacts/task3/gpu-study-v1/parallel-early-prefix-500-alias-proof-v1.json) compares only the first **500 committed policy-decision rows per world**. Raw comparisons differed, and those failure receipts remain retained. Every differing decoded value was a configured model alias derived from the different absolute artifact locations; the diagnostic verified matching artifact manifests, weight files, and tensor checksums before substituting those exact aliases. All other decoded fields and nondata columns, including chosen actions, then matched. This limited diagnostic does not establish full-world or raw-byte parity.
+Actual training coverage under the fixed sampler was:
 
-The serial runs are noncontiguous because of the pause. Serial cost is the **sum of their completed `wall_seconds` values**, never the elapsed span from the original start to recovery finish. This sum excludes worker/network startup and final commit hashing; the new parallel outer stopwatch includes those costs. The report labels their ratio as a conservative cost comparison with different timing inclusion, not a matched end-to-end speedup measurement. Failed prefixes and recovery overhead remain charged in the resource ledger even though they are excluded from this comparison. Paused time is excluded from active experiment usage.
+| Family | Human learning worlds | Zombie learning worlds |
+| --- | --- | --- |
+| Open | 1 | 1 |
+| Scarce | 1 | 1 |
+| Infection | 0 | 1 |
+| Barriers | 2 | 1 |
 
-The verified serial collector times are 1,947.19 seconds for open and 1,837.32 seconds for scarce, summing to **3,784.505906 seconds**. The completed parallel pair's outer stopwatch measured **1,968.442593 seconds**, including worker/network startup, checkpoints, commit hashing, and pool exit. Their approximately 1.92 ratio retains the different-timing-inclusion caveat above; it is not a matched end-to-end speedup estimate or an admission result. The failed recovery verifier did not persist its outer collection stopwatch, so that value is explicitly unavailable. The later 22.04-second verification duration cannot replace it. Recorded execution timestamps and commit time are checked against the original failed collection's active interval.
+Human had no infection-family draw. Human faced utility once, the latest policy once, and historical snapshots twice. Zombie faced utility once, the latest policy twice, and a historical snapshot once. A historical snapshot can contain the most recent saved policy; source labels do not establish distinct opponent strengths.
 
-The profiler records collection time, separate Human and Zombie optimizer times, startup/outer overhead, complete histories, peak GPU memory, process identifiers, and overlapping worker execution. Both profile actor/critic pairs must change through actual GPU gradients. Profile weights are separate measurement fixtures; these optimizer steps do not constitute the main eight-update training run. It uses one tensor-library thread and one engine worker per world. Four-worker profiling remains an optional separately reviewed measurement, not part of this revised two-worker procedure.
+A world may run for a long time before its completed receipt appears. Growing SQLite/WAL files alone do not prove completion. `episode.json` and `rollout-commit.json` are written after a world finishes. Keep partial histories after interruption.
 
-The completed **Human PPO profile took 3,694.272997 seconds** on 19,298 distinct learning decisions from the two measured worlds. It completed all four epochs without early stopping: 296 actor optimizer steps used 77,192 decision presentations across those epochs; 40 critic steps processed 9,608 team-value targets and 77,192 individual-value targets. Repeated epoch presentations are not additional collected decisions. The fixed [Human profile audit](../../artifacts/task3/gpu-study-v1/human-ppo-profile-review-v1.json) retains the Human receipt snapshot and passed all 18 checks. The final `optimizer-progress.json` and combined profile report now contain both species.
+The pilot coordinator stops owned processes and performs no automatic retry. Resuming a failed or interrupted attempt requires inspecting its closed ledger, retaining failed work and costs, checking the remaining allocation, and using an explicitly reviewed continuation from the last completed update. Mid-world or mid-optimizer training resume is not implemented.
 
-The Human actor and critic parameters, forward inputs/outputs, and gradients were recorded on `cuda:0`. Four retained forward/optimizer trace windows contain 679 CUDA kernel events; this is not a count of every kernel during the full optimization. Recorded peak CUDA allocation was 118,116,864 bytes, and stored numerical diagnostics were finite. The frozen driver compared actor and critic tensor digests before and after the in-process update and recorded that both changed. Updated profiling models and raw gradients were not saved, so the independent audit verifies those recorded assertions and trace files rather than independently comparing updated checkpoint tensors. Neither the profiling updates nor the initial profile actors are the main trained deliverables.
-
-The completed **Zombie PPO profile took 1,841.155775 seconds** on 9,732 distinct learning decisions. All four epochs completed without early stopping: 150 actor steps used 38,928 decision presentations, and 40 critic steps used 9,608 team targets and 38,928 individual targets. Its actor/critic device and gradient receipts identify `cuda:0`; the four verified trace windows contain 679 CUDA kernel events, recorded diagnostics are finite, and peak allocated CUDA memory was 132,447,232 bytes. Both parameter-change flags are true under the same in-process digest check described above. The [Zombie and combined-profile review](../../artifacts/task3/gpu-study-v1/completed-profile-zombie-review-v1.json) passed 16 checks. Combined measured optimization time was **5,535.428772 seconds**.
-
-The next phase's first attempt failed before any evaluation output was created. A [complete reuse audit](../../artifacts/task3/gpu-study-v1/reuse-shm-diagnosis-v1/report.json) found 132 of 134 pins exact and only two existing `rollout.sqlite-shm` modification timestamps changed; both files' hashes and sizes still match. Every durable database/WAL/source/receipt pin and all nine inventories match. The original failed attempt remains charged. SQLite documents the SHM file as shared coordination/cache state rather than database content; WAL files can contain committed data and must remain protected ([SQLite WAL format](https://sqlite.org/walformat.html)). The reviewed continuation in section 3 completed the second attempt using only these two audited timestamp substitutions in memory while retaining every content and inventory check. It did not change timestamps on disk or repeat profiling. The audit does not establish which historical process touched the sidecars.
-
-`evaluation-cost` exports the **unchanged frozen profile actors** and evaluates all four conditions—utility reference, Human versus utility, Zombie versus utility, and learned pair—on the same two **training** cases. The evaluation API labels these eight worlds `development` and retains their training-origin provenance. Every world covers 600 simulated seconds with two workers; learned inference must show actual CUDA activity and overlap, while utility behavior remains CPU rules. This phase measures inference-only cost without training critics. It does not access validation/test cases or measure final trained-policy quality.
-
-Each condition records its outer wall time, actual retained storage and species-specific policy-decision counts. Training-world projection uses the conservative observed focal count across applicable utility and learned opponents as well as the neural training profile; a Human-only or learned-pair-only count can understate the cost of Zombie updates.
-
-The [completed cost report](../../artifacts/task3/gpu-study-v1/candidate-03/evaluation-cost/report.json), SHA256 `cac5da996ffa6bec7f7da371ee7f59e1c82958bb6f50b9dfa27054b2f8d0e6ce`, is **PASS** for all eight worlds. Each condition used two overlapping workers on the same open/scarce training cases, with 32 initial agents and the full 600 simulated seconds. The table reports actual outer time and retained study-byte growth for each pair:
-
-| Condition and report | Pair seconds | Retained GiB | Actual neural roles on `cuda:0` | CUDA events in retained trace windows |
-| --- | ---: | ---: | --- | ---: |
-| [Utility reference](../../artifacts/task3/gpu-study-v1/candidate-03/evaluation-cost/utility-reference/report.json) | 235.040423 | 1.189 | None; CPU utility rules | 0 |
-| [Human versus utility](../../artifacts/task3/gpu-study-v1/candidate-03/evaluation-cost/human-vs-utility/report.json) | 1,091.432492 | 3.879 | `opponent/Human` | 496 |
-| [Zombie versus utility](../../artifacts/task3/gpu-study-v1/candidate-03/evaluation-cost/zombie-vs-utility/report.json) | 282.155586 | 1.322 | `opponent/Zombie` | 490 |
-| [Learned pair](../../artifacts/task3/gpu-study-v1/candidate-03/evaluation-cost/learned-pair/report.json) | 1,878.754894 | 4.794 | `opponent/Human`, `opponent/Zombie` | 986 |
-
-Here “learned pair” is the condition name for the neural actor architecture: these measurements used the **initial frozen profile weights**, not the in-memory PPO-updated weights or final trained actors. No critics or optimization ran in these inference-only worlds. The [independent cost-receipt audit](../../artifacts/task3/gpu-study-v1/evaluation-cost-receipt-audit-v1/report.json) passed completion, case/policy identity, species-count, role/device, trace, and overlap checks for all four conditions. Kernel counts cover retained trace windows, not every kernel in the worlds. These measurements establish cost and execution behavior, not trained-policy quality, convergence, or held-out performance.
-
-## 5. Admit the complete study against the budget
-
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py admit --study "$MARL_STUDY"
-```
-
-The approved envelope remains **eight active experiment hours, 150 GiB retained study data across all candidates, and at least 100 GiB free workspace disk**. Earlier failures, recovery, diagnostics, exposure/profiling, evaluation-cost runs, coordinator overhead, checkpoints, validation, and sealed-test histories all count. Paused wall time does not count; completed and interrupted active work does.
-
-Admission projects eight alternating updates and **16 validation +16 test worlds for each of four conditions: 128 final evaluation worlds**. Each condition uses its actual inference-only measurement, scaled to 16 two-worker waves. Training uses both measured PPO rates, conservative focal decision minima and complete-wave rounding. Raw storage after optimization and per-condition inference storage remain in the projection; no hypothetical compression saving is deducted. The receipt includes a 1.5 safety factor and explicit eight-checkpoint reserves of 256 MiB and 60 seconds each.
-
-The [formal admission receipt](../../artifacts/task3/gpu-study-v1/candidate-03/admission.json), SHA256 `689a9cc38367328599f7041b55e25454375222b00bb246b4802db77d0d43e538`, is **REFUSED** on all three checks: active-time allocation, retained-data allocation, and free-disk reserve. The continuation stopped before main training. The [closed admission summary](../../artifacts/task3/gpu-study-v1/admission-summary-closed-v1.json), SHA256 `668b2f760a6c9f7dbde5beabb072ab75155d8834068471903ec18ecab4b89ffd`, and [independent arithmetic audit](../../artifacts/task3/gpu-study-v1/independent-completed-admission-audit-v1.json) retain the exact measurements and calculations:
-
-| Allocation component | Active hours | Retained GiB |
-| --- | ---: | ---: |
-| Already used, including carried costs and final coordinator overhead | 4.77 | 40.89 |
-| Projected remaining original study | 58.29 | 615.52 |
-| Required total, used plus remaining | 63.06 | 656.41 |
-| Approved total limit | 8.00 | 150.00 |
-
-The closed snapshot has **340.50 GiB free disk**. Retaining the projected remaining data while preserving the required 100 GiB free reserve needs approximately **375.03 GiB additional free capacity**. The rounded proposal for the unchanged full scope is **64 total active hours, 657 GiB retained data, and 376 GiB additional free capacity**. This is a planning proposal, not an approved allocation or a guarantee of completion. No compression savings are assumed.
-
-Opponent-specific decision counts materially changed the training projection: the smallest observed Human neural-policy count was 6,750 decisions per world, requiring two complete worlds per Human update; Zombie versus utility supplied only 1,313 in the limiting world, requiring eight worlds per Zombie update for the 8,192 target. Four updates per species therefore project **40 training worlds**, followed by the unchanged **128 final evaluation worlds**. The receipt includes the 1.5 safety factor and eight-checkpoint reserve described above. It measures only two initial-policy layouts and one PPO profile per species; future policies, other layouts, and final audits/demonstrations can cost differently. Final independent tensor/checkpoint audits, installation, and runtime/GUI demonstrations are not separately measured projection line items. The earlier [training-only resource floor](../../artifacts/task3/gpu-study-v1/profile-resource-audit-v1/report.json) remains historical preliminary evidence, not the final allocation estimate.
-
-Main training did not start because the resource gate failed. A revised allocation or reduced scope requires a separate concrete reviewed decision; neither has been authorized by these measurements. Do not delete unsuccessful histories, shorten worlds, or silently extend the allocation to turn an incomplete run into a successful report.
-
-The [post-run source-integrity receipt](../../artifacts/task3/gpu-study-v1/resumed-study-source-integrity-v1.json) passed with the qualified sources and user's master plan unchanged. The [continuation resource observer](../../artifacts/task3/gpu-study-v1/resource-observation-04/summary.json) is completed; the closed snapshots above describe retained measurements, not a still-running job.
-
-## 6. Train both models
-
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py train --study "$MARL_STUDY"
-```
-
-The demonstration uses MAPPO with GAE, hidden size 128, up to 128 neutral action candidates, learning rate `3e-4`, PPO clip `.2`, rollout target 8,192, up to four PPO epochs, sequence length 32, burn-in 16, minibatch 256, and initialization seed `20261129`. The objective has `alpha=.25`, `eta=.5`, and no opponent-population penalty.
-
-The study driver requests eight alternating completed updates: four Human updates and four Zombie updates. For each update it raises the cumulative decision target to `actual_decisions + 8192`, then continues from the previous completed-update checkpoint. At least 65,536 learning-faction decisions are required if all eight updates complete. Actual work can be larger because complete worlds drain.
-
-The budget counts decisions by the currently learning faction, not all decisions and not 8,192 decisions per agent. Inspect `decisions_by_species`, `updates_log`, actor/critic optimizer steps, losses, full-distribution KL, gradient norms, and the recorded parameter changes. Exporting two directories is insufficient evidence that both species trained. The coordinator stops on interruption and never adds `--resume` automatically. The general training implementation supports completed-update continuation with an audited closed attempt, unchanged pins, remaining allocation, and `--resume`; its earlier failure and consumed resources remain recorded. This candidate's current wrapper exposes no `--resume` option: another failure would require a separately reviewed continuation, not repeating its command.
-
-Run long commands in a terminal session that remains open, and retain their output in a new log file. The study writes `ledger.json` at phase boundaries and `training/metrics.json` after each completed update. A long collection may therefore be healthy without a new optimizer log entry. A world's `episode.json` and `rollout-commit.json` appear only after it completes; growing SQLite/WAL files alone are not completion evidence. Do not change pinned source files, recipes, split files, or environment versions while a study is running.
-
-Collection uses frozen behavior weights for each world. The learner updates after collection completes. Fresh on-policy trajectories are generated as training progresses; arbitrary old simulation histories are not relabeled as fresh PPO training data.
-
-## 7. Understand checkpoints and continue safely
-
-A training checkpoint contains both actors, both critics, optimizer states, random states, opponent league, scenario/settings identities, and executable/environment pins. It is written after a completed optimizer update and completed worlds. `latest_checkpoint.json` points to that immutable checkpoint directory.
-
-For an independently planned CLI study from section 14, the cumulative continuation form is:
+For a separately planned general-CLI study in section 12, the supported cumulative continuation form is:
 
 ```bash
 "$MARL_PY" -m zombie_sim.cli marl train "$MARL_NEW_ROOT/recipe.json" \
@@ -263,53 +185,82 @@ For an independently planned CLI study from section 14, the cumulative continuat
   --decisions "<larger-cumulative-target>"
 ```
 
-Replace the placeholder with the declared cumulative number; do not run it literally. **Do not use this low-level command to bypass the current study's ledger/admission gate.** The specialized study driver performs its own progression and preserves the eight-update budget. Extending beyond the approved study is a new allocation.
+This general command does not enforce the pilot ledger and must not bypass it. Exact continuation requires the same source, scenario distribution, CUDA environment, worker count, numerical settings, and seeds. A CPU smoke checkpoint cannot be resumed as this CUDA study. Changing curriculum or device creates a different experiment.
 
-Exact continuation requires the same source, scenario distribution, device, worker count, numerical profile, optimizer settings, and seed configuration. A CPU smoke checkpoint cannot be resumed as this GPU study. Changing the world horizon, moving to a new curriculum stage, or switching workers is not exact resume. Mid-world training resume is not implemented; after interruption, retain the failed attempt and restart from the last completed update under the supported recovery procedure.
+## 6. Validate, freeze each condition, then test once
 
-## 8. Validate four fixed conditions
-
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py validate --study "$MARL_STUDY"
-```
-
-The final checkpoint is declared in advance for this pipeline demonstration. There is no search for the luckiest checkpoint or seed. The four conditions are:
+The coordinator evaluates the final fourth-update actors in four conditions:
 
 | Condition | Human policy | Zombie policy |
 | --- | --- | --- |
-| Utility reference | Historical utility | Historical utility |
-| Human focal | Learned Human | Historical utility |
-| Zombie focal | Historical utility | Learned Zombie |
-| Learned pair | Learned Human | Learned Zombie |
+| `utility-reference` | Historical utility | Historical utility |
+| `human-vs-utility` | Final learned Human | Historical utility |
+| `zombie-vs-utility` | Historical utility | Final learned Zombie |
+| `learned-pair` | Final learned Human | Final learned Zombie |
 
-All four conditions use the same 16 validation worlds. Learned neural inference uses CUDA; independent worlds use two workers. Utility policies are CPU rules and do not acquire CUDA kernels by being part of a GPU study.
+Every condition uses the same four validation cases and two world workers. Learned inference uses CUDA; utility rules remain CPU work. Evaluation collects no training gradients or critics. A report's `PASS` means its declared worlds completed, not that a learned policy beat utility.
 
-Candidate 03's recipe references **candidate 02's split manifest**; there is no new `$MARL_STUDY/splits/manifest.json`. The driver resolves this reference. Independent CLI evaluation examples appear in section 14. Omitting a species artifact uses its historical utility model. Every evaluation needs a fresh output directory. A `PASS` report means the declared worlds completed successfully; it does not mean the model beat utility.
+The freeze phase creates a separate strict selection for each condition. It binds effective policies, actor hashes, utility opponent identity, validation evidence, split identity, objective, and execution settings. A selected learned pair cannot authorize a Human-versus-utility test.
 
-## 9. Freeze the conditions, then evaluate the sealed cases
+All 16 validation worlds passed, and the four strict selections were frozen before testing began at approximately 04:22 UTC on December 1. All 16 sealed worlds then passed, once per condition. Results cannot trigger checkpoint replacement, seed selection, or scenario redesign within this pilot. Reports and histories live under `validation/<condition>` and `test/<condition>`; condition bindings live under `selections`. The [independent final evaluation review](../../artifacts/task3/gpu-study-v1/pilot-final-evaluation-review-v1/report.json) passed 2,447 recorded checks, including all report and trace hashes, complete horizons, worker overlap, actual CUDA actor roles, and strict selection bindings. Its 32 traces contain 7,900 recomputed CUDA kernel events.
+
+## 7. Verify the saved artifacts and ordinary framework behavior
+
+`CORE_PIPELINE_PASS` covers main training, validation, sealed testing, installation, and summary. Final delivery additionally requires four bounded checks using the same actors:
+
+1. **Saved-tensor audit:** compare all four checkpoint transitions, actual training-rollout counts, immutable actor exports, real CUDA traces, and overlapping workers. Read only completed SQLite files with absent/empty WAL and journal files.
+2. **Checkpoint diagnostic:** restore final actors, critics, Adam, random states, league, and counters; compare an in-memory reference with an additional official save/load round trip on one fixed saved training decision per species. Both branches take the same tiny actor/critic optimizer step and must match bitwise. This adds no main update or world and is not a full fifth recurrent PPO update. The qualified GPU suite separately tests full optimization continuation.
+3. **CUDA runtime demonstration:** install final actors in a separate catalog, run ordinary framework decisions, and verify conversion and checkpoint reload preserve the intended assignment and recurrent behavior.
+4. **GUI demonstration:** use a separate catalog/workspace, select the installed models through the normal configuration flow, and verify runtime behavior and durable results.
+
+The [final-check coordinator](../../artifacts/task3/gpu-study-v1/pilot-framework-demo/run_checks.py) requires the completed core receipt and a separate freeze that binds its exact script bytes, prepared inputs, and starting ledger. It reserves bounded time/output, stops on the first failure, and charges actual work to the same pilot allocation. The saved-tensor audit and [checkpoint diagnostic](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/checkpoint/report.json) passed. The [runtime attempt](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/runtime/report.json) completed its simulation and reload but failed the helper's conversion-count assertion; the first coordinator stopped before GUI execution.
+
+The cause is confined to verification: one logical conversion emits a generic commit and a detailed transition whose `causes` points to that commit. Counting both records as independent conversions is incorrect. The unchanged engine and ontology exporter already implement this distinction. The uninterrupted and restored worlds, events, memories, decisions and random draws match exactly; both CUDA actors and 484 kernel events are retained. A new verifier checked the causal pair, controller replacement, memory retirement, infection closure, final actor identities, exact restore equality, checkpoint integrity and actual CUDA evidence from those saved files. This corrects the interpretation without recollecting a world. The original failure and its costs remain recorded.
+
+The [112-check independent recovery qualification](../../artifacts/task3/gpu-study-v1/pilot-runtime-recovery-review-v1/qualification.json) and root review preceded a separately frozen continuation. Its [runtime verification](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/runtime-verification.json) and first [GUI demonstration](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/gui/report.json) both passed; the [closing coordinator receipt](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/status.json) records cleanup and costs. Passing tensor/checkpoint checks and sealed evaluations were not repeated. The historical execution command was:
 
 ```bash
-"$MARL_PY" scripts/task3_gpu_study.py freeze --study "$MARL_STUDY"
-"$MARL_PY" scripts/task3_gpu_study.py test --study "$MARL_STUDY"
+"$MARL_PY" -u artifacts/task3/gpu-study-v1/pilot-framework-demo/run_checks_continuation_v1.py \
+  --postcheck-freeze artifacts/task3/gpu-study-v1/postcheck-continuation-freeze-pilot-v1.json \
+  --postcheck-freeze-sha256 "4b52aed72ec18def51a448551191b05a733aa0b9c69a56bc02c4cbe49ea64b6a"
 ```
 
-The driver freezes a separate selection receipt for each condition. A receipt binds both effective policies, learned artifact hashes, opponent identity, validation evidence, split identity, and execution profile. The utility reference has no learned artifact but still has a pinned condition. A jointly selected Human/Zombie pair is not interchangeable with a Human-versus-utility test.
+It is a completed one-time continuation, not a retry command. It refuses the existing output directory. The GUI used ordinary portable-actor CPU defaults; its tensor placement was not instrumented. CUDA execution was independently demonstrated in the ordinary runtime, training, checkpoint diagnostic, and learned-policy evaluations.
 
-Sealed evaluation runs each condition once on the 16 test cases: 64 complete held-out worlds in total. Failed worlds remain in the report and retained history. Test results cannot trigger checkpoint replacement or scenario redesign within this study.
+## 8. Interpret and report the results
 
-## 10. Read the results at the right level
+Keep execution readiness separate from behavior. Execution evidence includes actual CUDA tensors/kernels, concurrent world workers, finite optimization, saved actor/critic changes, completed histories, strict sealed selection, checkpoint restoration, and runtime/GUI use.
 
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py summarize --study "$MARL_STUDY"
-```
+Behavioral reports contain integrated and final species populations, original-Human survival, conversions, deaths, actions/outcomes, resource use, and role exposure. Cohort scores integrate the current-species population and add a weighted terminal fraction. Original-Human survival and current Zombie population answer different questions after conversion; report both.
 
-Read execution readiness and behavioral outcomes separately. Execution evidence covers actual CUDA kernels, concurrent workers, finite optimization, complete histories, immutable artifacts, and correct continuation. Behavioral reports cover integrated and final species populations, original-identity survival, conversions, deaths, actions and their outcomes, resource use, and role exposure.
+For this pilot's zero-discount, zero-opponent-penalty objective, the cohort score is `integral(n_species(t), 0..T) / (N0*T) + 0.5*n_species(T)/N0`, with fixed initial total population `N0=32` and `T=600`. The aggregate field `initial_survival_fraction` is the average lifetime of that species' initial controllers divided by 600 seconds. Keep endpoint alive counts as a separate measure. Condition summaries weight the four families equally.
 
-The cohort score integrates current-species population over the declared horizon and adds the weighted terminal fraction. Original-Human survival and current Zombie population answer different questions after conversion. Report both.
+Compare Human-versus-utility with the utility reference to describe the Human model under a fixed opponent, and Zombie-versus-utility with the reference for the Zombie model. The learned-pair condition measures their combined behavior, with both policies changed. Preserve every family result alongside these averages.
 
-One initialization seed and 16 held-out worlds per condition support a pipeline demonstration with descriptive outcomes. They do not establish robust policy superiority, convergence, or cooperation. The proposed capability gate in the model guide additionally needs a meaningful cohort effect, a calibrated paired interval, an individual-survival guard, and independent training-seed replication. A spatial cluster is not by itself evidence of beneficial cooperation.
+The pilot uses one initialization seed and only one test layout per family. Comparisons are descriptive. It does not establish convergence, population-level superiority, or beneficial cooperation. A stronger study needs independent training-seed replication, larger held-out sets, paired uncertainty intervals, a meaningful cohort effect, and an individual-survival guard. Keep test outcomes out of subsequent training and selection.
 
-## 11. Save and load the actors
+The [final core summary](../../artifacts/task3/gpu-study-v1/candidate-04/summary.json) records these actual results. Each row averages four complete worlds, with one per family. The lifetime columns report the normalized average initial-controller lifetime defined above.
+
+| Partition | Condition | Human cohort | Human lifetime | Zombie cohort | Zombie lifetime |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Validation | Utility reference | 0.924910 | 0.962957 | 0.126683 | 0.312216 |
+| Validation | Human vs utility | 0.477260 | 0.709396 | 0.778529 | 1.000000 |
+| Validation | Zombie vs utility | 0.977448 | 0.995397 | 0.126868 | 0.337556 |
+| Validation | Learned pair | 0.965332 | 0.988839 | 0.534668 | 1.000000 |
+| Sealed test | Utility reference | 0.908016 | 0.949119 | 0.209137 | 0.461259 |
+| Sealed test | Human vs utility | 0.569152 | 0.748232 | 0.660127 | 0.994963 |
+| Sealed test | Zombie vs utility | 0.984375 | 1.000000 | 0.146724 | 0.404106 |
+| Sealed test | Learned pair | 0.952760 | 0.981587 | 0.547240 | 1.000000 |
+
+**These first policies do not demonstrate improvement over utility.** On sealed cases with the opposing faction held at utility, the learned Human's cohort score falls from 0.908016 to 0.569152 and its normalized lifetime from 0.949119 to 0.748232. The learned Zombie's cohort score falls from 0.209137 to 0.146724 and its normalized lifetime from 0.461259 to 0.404106. The learned-pair condition has higher scores for both species than the all-utility condition, but changes both policies; it cannot establish better performance against a fixed opponent or cooperation. These outcomes support completing the pipeline pilot and retaining utility as the behavioral reference. No outcome-driven retraining or test repetition was performed.
+
+Actual training counts, coverage, and actor paths are recorded in section 5. The [independent results/device review](../../artifacts/task3/gpu-study-v1/pilot-guide-results-device-review-v1.json) checked every table value and recomputed all 16 species aggregates from the 32 completed world reports. Historical cost-world outcomes used initial frozen measurement actors and are separate from the final trained-policy results above.
+
+Final recorded active time is **46,533.770867 seconds (12.9260 hours)**, including 4.7734 hours of carried work and all failed experiment attempts. Retained study data is approximately **108.77 GiB**, with about **271.68 GiB free** at completion. The [closed ledger](../../artifacts/task3/gpu-study-v1/candidate-04/ledger.json) and closing coordinator receipt are authoritative for phase accounting; time spent awaiting user input is excluded. No compression credit or data deletion was used.
+
+The [main-pipeline resource observer](../../artifacts/task3/gpu-study-v1/resource-observation-05/summary.json) captured 2,930 samples with no GPU-query errors. Sampled tracked-process peaks were **7.647 GiB aggregate RSS** and **1,134 MiB GPU memory**. Sampling can miss brief peaks. Device-wide utilization peaked at 82%, including other applications; it is not the study's exclusive utilization. These observations cover the core pipeline, not the later bounded checks, which retain their own execution receipts and traces.
+
+## 9. Save and load the actors
 
 Each actor directory contains a manifest and tensor-only weights. Its identity pins the species, architecture, representation, source dependencies, checksums, and inference settings. Actor exports are portable across supported execution devices. They are distinct from training checkpoints: actor files alone do not contain the critic, optimizer, league, and random states needed for exact continuation.
 
@@ -319,38 +270,47 @@ Explicit GPU loading in Python is:
 from zombie_sim.marl.model import MARLModel
 
 human = MARLModel.load(
-    "/absolute/path/to/human-actor",
+    "/home/fmeng/workspace/zombie_game_simulation/artifacts/task3/"
+    "gpu-study-v1/candidate-04/training/actors/update-000004/human",
     parameters={"device": "cuda:0"},
 )
 zombie = MARLModel.load(
-    "/absolute/path/to/zombie-actor",
+    "/home/fmeng/workspace/zombie_game_simulation/artifacts/task3/"
+    "gpu-study-v1/candidate-04/training/actors/update-000004/zombie",
     parameters={"device": "cuda:0"},
 )
 ```
 
 Leaving out the device override loads the portable export on CPU. Keep the complete actor directory intact; modifying its weights does not redefine an installed model ID. Preserve the GPU environment record with experimental results even though deployment can use another supported device.
 
-## 12. Install and enable the models in the framework
+## 10. Install and enable the models in the framework
 
-This section is a deployment procedure for the future final actors. The final-actor runtime/CUDA, conversion/reload and GUI demonstrations have not completed. Prepared demonstration scripts and correctness fixtures are not a substitute for those results.
+The core pipeline installs its final portable actors and records their immutable IDs in [installed.json](../../artifacts/task3/gpu-study-v1/candidate-04/installed.json): Human `marlHuman/ea720d5059a4fb8a16ca` and Zombie `marlZombie/45d11682c27d60c7420f`. Installing an actor does not make every deployment use CUDA. Model exports default to CPU unless an explicit device parameter is supplied.
 
-```bash
-"$MARL_PY" scripts/task3_gpu_study.py install --study "$MARL_STUDY"
-ZOMBIE_SIM_PYTHON="$MARL_PY" ./simulate --workspace runs/marl-gpu-study gui
-```
-
-Alternatively, install one actor explicitly:
+For a manual GUI session after installation, inherit the pilot catalog and GPU interpreter:
 
 ```bash
-"$MARL_PY" -m zombie_sim.cli marl install /absolute/path/to/human-actor \
-  --label "GPU pipeline study · Human"
+export ZOMBIE_MARL_CATALOG="$MARL_STUDY/catalog.json"
+ZOMBIE_SIM_PYTHON="$MARL_PY" ./simulate --workspace runs/marl-gpu-pilot gui
 ```
 
-In the GUI, choose the installed Human and Zombie entries under **Configuration → Decision models**, validate the scenario, and launch. The installation result supplies immutable registry IDs for the `human_model` and `zombie_model` scenario fields. Per-agent assignments can include explicit model parameters in Advanced JSON.
+Choose the installed Human and Zombie models under **Configuration → Decision models**, validate the scenario, and launch. There is no global GUI device selector; configured model aliases or explicit assignment parameters determine neural placement. A converted Human starts the scenario's Zombie assignment, so configure both species defaults consistently. Per-agent `model_assignment` overrides take precedence.
 
-There is no global GUI device selector. Installing a model does not force every deployment to use GPU. Explicit runtime device parameters must be verified for the intended assignment and conversion path; conversion starts a new Zombie controller from the scenario's Zombie assignment. This guide's measured deployment section will state the device actually used.
+The completed demonstration installed these exact actors through **Install and select**, verified both picker IDs, validated the independent three-agent scenario, and completed its two-second run in both the GUI and API with no browser page errors. Retained screenshots show the [installed model selection](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/gui/installed-models.png) and [completed world](../../artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/gui/completed-world.png). This small interface check is additional to the 32-agent, 600-second training and evaluation worlds.
 
-For a Python simulation, configure each species' default behavior explicitly so converted Humans also receive the CUDA Zombie assignment:
+The [325-check final independent review](../../artifacts/task3/gpu-study-v1/pilot-runtime-recovery-review-v1/final-completion-report.json) verified the durable GUI history: five Human and two Zombie decisions from the exact trained actors, with zero model errors or fallbacks. It also confirmed all 137 production files unchanged, all 43 original failed-attempt files preserved, the original 24 ledger rows unchanged within the final 29-row ledger, and all recorded processes/owned groups gone.
+
+To install a portable actor into an independent catalog explicitly:
+
+```bash
+MARL_DEPLOY_CATALOG="$PWD/runs/marl-pilot-deployment/catalog.json"
+ZOMBIE_MARL_CATALOG="$MARL_DEPLOY_CATALOG" \
+  "$MARL_PY" -m zombie_sim.cli marl install \
+  "$MARL_STUDY/training/actors/update-000004/human" \
+  --label "GPU pilot · Human"
+```
+
+For a Python simulation with explicit CUDA defaults, first provide a valid `scenario` dictionary and a fresh history path:
 
 ```python
 import json
@@ -361,41 +321,43 @@ from zombie_sim.marl.registration import install_behavior_model
 from zombie_sim.policies import create_model
 
 configure_execution("cuda:0", cpu_threads=1)
-installed = json.loads(Path("/absolute/path/to/study/installed.json").read_text())
+installed = json.loads(Path(
+    "/home/fmeng/workspace/zombie_game_simulation/artifacts/task3/gpu-study-v1/candidate-04/installed.json"
+).read_text())
 human_cuda = install_behavior_model(
     create_model(installed["Human"]["model_id"], {"device": "cuda:0"}), "Human"
 )
 zombie_cuda = install_behavior_model(
     create_model(installed["Zombie"]["model_id"], {"device": "cuda:0"}), "Zombie"
 )
-
-# Start with an otherwise valid scenario and retain the same catalog on reload.
 scenario["human_model"] = human_cuda["model_id"]
 scenario["zombie_model"] = zombie_cuda["model_id"]
-simulation = Simulation(scenario, workers=1, history_path="gpu-runtime.sqlite")
+simulation = Simulation(scenario, workers=1, history_path="gpu-pilot-runtime.sqlite")
 try:
     simulation.advance_until(simulation.horizon, return_snapshot=False)
 finally:
     simulation.close()
 ```
 
-Replace the example study path, use the catalog from step 1, and supply a valid `scenario` dictionary. `installed.json` is produced by the preceding study `install` command. Remove or deliberately update any existing per-agent `model_assignment` overrides, since they take precedence over the species defaults. `install_behavior_model` records a configured behavior alias in the catalog; the portable actor itself remains usable on CPU. For multiprocessing, put execution inside an `if __name__ == "__main__":` guard.
+Retain the same catalog on reload and deliberately reconcile any existing per-agent overrides. `install_behavior_model` creates a configured behavior alias; the underlying portable actor remains usable on CPU. Put multiprocessing entry points inside `if __name__ == "__main__":` in an importable script.
 
-The launcher can reuse an existing service for a workspace. Changing `ZOMBIE_SIM_PYTHON` affects a newly started service; it does not replace the interpreter of one already running. Use the normal service stop/restart controls when changing environments. The catalog path must be inherited by the service and its workers.
+The GUI launcher may reuse an existing service for a workspace. Changing `ZOMBIE_SIM_PYTHON` selects the interpreter for a newly started service; use normal stop/restart controls to replace an existing service. Catalog settings must reach both the service and its workers.
 
-Ordinary simulations use fixed weights. They update the world and private recurrent memory but do not optimize the model. Further learning requires training, validation, export, and installation of a new immutable artifact.
+Ordinary simulation keeps model weights fixed. It updates the world and private recurrent memory, not neural parameters. Further learning creates a new trained, validated, exported, and installed artifact.
 
-## 13. Preserve and relocate the experiment
+## 11. Preserve the complete experiment
 
-Retain the split and study manifests, recipes, all completed and failed histories, behavior artifacts, catalog, exported actors, checkpoints, selections, evaluation reports, GPU traces, resource receipts, and environment lock. A recoverable training history needs the behavior versions that actually produced its decisions, not just the newest actor.
+Retain split/study manifests, recipes, all completed and failed histories, behavior versions, catalog, exported actors, checkpoints, selections, evaluations, traces, resource receipts, and environment lock. A recoverable training history needs the behavior versions that produced its actions, not just the newest actor.
 
-Catalog and checkpoint references may contain absolute paths. A copied folder is not automatically a verified relocation. Restore references through supported installation/recovery procedures and revalidate hashes before using it. Exact runtime checkpoints also pin the executable framework build.
+References can contain absolute paths. A copied folder is not automatically a verified relocation: restore references through supported installation/recovery procedures and revalidate hashes. Exact runtime checkpoints also bind the executable framework build. No historical data was deleted or credited as compressed for this pilot.
 
-## 14. Start an independent future GPU study with the general CLI
+Preserve SQLite sidecars with their database files. The completed GUI history retains committed data in `run.sqlite-wal`; copying only `run.sqlite` would omit that data. Its independent audit pinned the originals, copied DB/WAL/SHM together, consolidated only the copy, inspected a clean immutable snapshot, and verified the originals unchanged. The [copy receipt](../../artifacts/task3/gpu-study-v1/pilot-runtime-recovery-review-v1/gui-history-copy/copy-receipt.json) documents that procedure. Do not open a main database with `immutable=1` while ignoring a nonempty WAL.
 
-Use this route for a new independent experiment, not to resume candidate 03 or replace a refused admission. The general implementation is [marl/cli.py](../../src/zombie_sim/marl/cli.py); its `marl prepare` command is different from the specialized `scripts/task3_gpu_study.py prepare` command. These examples have not been executed as an additional study.
+## 12. Start an independent future GPU study with the general CLI
 
-First declare the objective, cases, training-seed replicates, update/decision target, checkpoint-selection rule and resource allocation. Measure representative complete training and inference workloads before approving a large run. The general CLI has dependency/device checks and a configurable free-disk floor, but **does not implement the current study's eight-hour/150-GiB admission guard**. An independent run needs its own recorded budget and monitoring. Increasing `--decisions` alone is not a guarantee of convergence or balanced updates.
+Use this route for a new independent experiment, not to resume candidate 04 or replace a refused admission. The general implementation is [marl/cli.py](../../src/zombie_sim/marl/cli.py); its `marl prepare` command is different from the specialized `scripts/task3_gpu_study.py prepare` command. These examples have not been executed as an additional study.
+
+First declare the objective, cases, training-seed replicates, update/decision target, checkpoint-selection rule and resource allocation. Measure representative complete training and inference workloads before approving a large run. The general CLI has dependency/device checks and a configurable free-disk floor, but **does not implement the pilot's 22-hour/213-GiB admission guard**. An independent run needs its own recorded budget and monitoring. Increasing `--decisions` alone is not a guarantee of convergence or balanced updates.
 
 **Create distinct partition files and a GPU recipe.** Choose a fresh output root and retain a separate catalog:
 
@@ -452,7 +414,7 @@ print("checkpoint:", metrics["checkpoint"])
 PY
 ```
 
-The recipe's 65,536-decision target is an example starting allocation, not a trained-capability threshold. Whole-world overshoot means this general command does not promise exactly eight updates or four per species. Check actual update counts, actor/critic steps, finite diagnostics and CUDA receipts. If the predeclared plan requires further updates, use a larger cumulative target with the completed checkpoint as shown in section 7; do not train on the held-out results. Multiple independent initialization seeds and adequately powered paired comparisons belong in a more thorough capability study.
+The recipe's 65,536-decision target is an example starting allocation, not a trained-capability threshold. Whole-world overshoot means this general command does not promise exactly eight updates or four per species. Check actual update counts, actor/critic steps, finite diagnostics and CUDA receipts. If the predeclared plan requires further updates, use a larger cumulative target with the completed checkpoint as shown in section 5; do not train on the held-out results. Multiple independent initialization seeds and adequately powered paired comparisons belong in a more thorough capability study.
 
 **Validate the four conditions with frozen actors.** Extract their actual paths from the training receipt:
 
@@ -534,7 +496,7 @@ Failed or incomplete validation cannot produce a valid strict selection. Keep th
 )
 ```
 
-Test execution inherits the frozen condition label, CUDA device and worker profile from its selection receipt. Compare completed reports using the cohort and individual-survival measures in section 10, retain failures, and use sections 11–12 to inspect/load/install the resulting immutable actors. Do not rerun sealed conditions to choose a better outcome.
+Test execution inherits the frozen condition label, CUDA device and worker profile from its selection receipt. Compare completed reports using the cohort and individual-survival measures in section 8, retain failures, and use sections 9–10 to inspect/load/install the resulting immutable actors. Do not rerun sealed conditions to choose a better outcome.
 
 The general Python training entry point is `trainer.train(scenario, output, settings, resume=checkpoint_or_none)`. Direct `train`/`evaluate` API calls with multiple workers must live in an importable script with an `if __name__ == "__main__":` guard, not an interactive/stdin process. The recipe-writing, metrics-reading and selection-freezing snippets above do not spawn world workers. To run the general examples on CPU, use a compatible CPU environment and set `device="cpu"` consistently when declaring the run; this does not permit exact resume of an existing CUDA checkpoint.
 

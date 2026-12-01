@@ -38,11 +38,18 @@ cd /home/fmeng/workspace/zombie_game_simulation
 ./simulate
 ```
 
-No manual environment activation is needed. The script prefers `.runtimeenv`,
-then `.venv`, then `python3`. To select another prepared Python environment, set
-`ZOMBIE_SIM_PYTHON` to its interpreter path. The chosen environment needs Python
-3.12 or later and the GUI dependencies described below; the launcher does not
-install packages automatically.
+No manual environment activation is needed. The script prefers the prepared
+PyTorch-enabled `.venv-training-gpu` environment so installed recurrent models can
+be used in the GUI. If it is absent, the script falls back to `.runtimeenv`, then
+`.venv`, then `python3`. To override this selection, set `ZOMBIE_SIM_PYTHON` to
+another interpreter path. The chosen environment needs Python 3.12 or later and
+the GUI dependencies described below; learned models also require PyTorch. The
+launcher does not install packages automatically, and using this environment
+does not change a model's CPU/GPU inference setting.
+
+An already-running workspace service keeps its original interpreter. To change
+that interpreter, save and stop it with `./simulate shutdown`, then reopen it
+with `./simulate gui`.
 
 Choose **1** to start a small simulation, **9** to open the GUI, or **10** to shut
 down runs and the service. The menu explains whether an action saves a checkpoint.
