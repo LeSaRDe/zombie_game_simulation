@@ -1,0 +1,90 @@
+% Cinematic section photography with an upright, humanist type system.
+\usepackage{fontspec,tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fadings}
+\setsansfont{Lato}
+\setmainfont{Lato}
+% Projected reading surface and its two secondary tones.
+\definecolor{Paper}{HTML}{142228}
+\definecolor{Sea}{HTML}{183039}
+\definecolor{Night}{HTML}{0D191F}
+\definecolor{Ink}{HTML}{F0ECE2}
+\definecolor{Muted}{HTML}{C0CDCF}
+\definecolor{Line}{HTML}{4B626B}
+% The official blue-and-gold logo retains its original colors. These lighter
+% accents keep small marks legible against the dark background.
+\definecolor{BlueMark}{HTML}{A4D3E8}
+\definecolor{GoldMark}{HTML}{F1C77E}
+\definecolor{Forest}{HTML}{B8D7CA}
+\definecolor{Clay}{HTML}{F09D84}
+\definecolor{Sky}{HTML}{253D48}
+\definecolor{Oat}{HTML}{443B31}
+\definecolor{Peach}{HTML}{553E38}
+\definecolor{GreenPanel}{HTML}{314D48}
+\definecolor{LogoPaper}{HTML}{D8CBB2}
+\geometry{paperwidth=960bp,paperheight=540bp}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{footline}{}
+\setbeamercolor{normal text}{fg=Ink,bg=Paper}
+\usefonttheme{professionalfonts}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\newcommand{\T}[5]{\node[anchor=north west,inner sep=0,outer sep=0,text width=#3bp,align=left,font=\sffamily\fontsize{#4bp}{\fpeval{#4*1.17}bp}\selectfont] at (#1,#2) {\raggedright\rightskip=0bp plus 1fil\relax #5\par};}
+\newcommand{\C}[5]{\node[anchor=north,inner sep=0,text width=#3bp,align=center,font=\sffamily\fontsize{#4bp}{\fpeval{#4*1.17}bp}\selectfont] at (#1,#2) {#5};}
+\newcommand{\Q}[5]{\T{#1}{#2}{#3}{#4}{\upshape #5}}
+\newcommand{\A}[4]{\draw[Muted,line width=1.5bp,-{Stealth[length=7bp,width=6bp]}] (#1,#2)--(#3,#4);}
+% The photographic briefs are fictional settings. All technical evidence is native text, diagrams or recorded output.
+\newcommand{\OpenFrame}{\begin{tikzpicture}[remember picture,overlay,line cap=round,line join=round]
+  \begin{scope}[shift={(current page.north west)},x=1bp,y=-1bp]}
+\newcommand{\Scene}[2]{\node[anchor=center,inner sep=0,outer sep=0] at (480,#2) {\includegraphics[width=960bp,height=540bp]{assets/#1.jpg}};}
+\newcommand{\Heading}[2]{\T{54}{30}{850}{13}{\color{GoldMark}\bfseries #1}
+  \T{54}{61}{860}{34}{\bfseries #2}}
+\newcommand{\Start}[3]{\OpenFrame
+  \fill[Paper] (0,0) rectangle (960,540);
+  \begin{scope}
+    \clip (0,0) rectangle (960,125);
+    \Scene{#1}{70}
+    \fill[Night,opacity=.56] (0,0) rectangle (960,125);
+    \fill[Night,path fading=east] (-50,-5) rectangle (990,128);
+  \end{scope}
+  \draw[GoldMark!36!Paper,line width=.55bp] (54,125)--(906,125);
+  \Heading{#2}{#3}}
+\newcommand{\WideStart}[3]{\OpenFrame
+  \Scene{#1}{270}
+  \fill[Night,opacity=.16] (0,0) rectangle (960,540);
+  \fill[Night] (0,0) rectangle (496,540);
+  \fill[Night,path fading=east] (485,-5) rectangle (813,545);
+  \fill[Night,opacity=.67] (0,498) rectangle (960,540);
+  \Heading{#2}{#3}}
+\newcommand{\Stop}{\T{54}{510}{780}{11}{\color{Muted}Misericordia University\hspace{9bp} / \hspace{9bp}Mathematical Science Department}
+  \T{865}{508}{42}{13}{\color{Muted}\hfill\insertframenumber}\end{scope}\end{tikzpicture}}
+% Chapter titles give the setting the full screen above a quiet reading area.
+% #1 is the scene, #2 is its vertical center and #3 is its projected width.
+\newcommand{\PartTitle}[4]{\OpenFrame
+  \fill[Night] (0,0) rectangle (960,540);
+  \begin{scope}
+    \clip (0,0) rectangle (960,309);
+    \node[anchor=east,inner sep=0,outer sep=0] at (960,#2) {\includegraphics[width=#3bp]{assets/#1.jpg}};
+  \end{scope}
+  \T{54}{348}{850}{15}{\color{GoldMark}\bfseries PART \thesection\ OF 4}
+  \T{54}{390}{864}{48}{\bfseries #4}
+  \Stop}
+% A short, spoken question separates the outgoing section from the new title.
+\newcommand{\Transition}[2]{\OpenFrame
+  \fill[Paper] (0,0) rectangle (960,540);
+  \T{82}{146}{805}{23}{\color{Muted}#1}
+  \draw[GoldMark,line width=1.6bp] (83,205)--(157,205);
+  \T{82}{246}{807}{39}{\bfseries #2}
+  \Stop}
+% Letter and outline shape provide independent species cues at small sizes.
+\newcommand{\Human}[3]{\begin{scope}[shift={(#1,#2)}]
+  \filldraw[fill=Sky,draw=BlueMark,line width=\fpeval{1.6*#3}bp] (0,0) circle(\fpeval{23*#3}bp);
+  \node[inner sep=0,text=BlueMark,font=\sffamily\bfseries\fontsize{\fpeval{23*#3}bp}{\fpeval{25*#3}bp}\selectfont] at (0,0){H};
+\end{scope}}
+\newcommand{\Zombie}[3]{\begin{scope}[shift={(#1,#2)}]
+  \path[scale=#3,fill=Oat,draw=GoldMark,line width=\fpeval{1.6*#3}bp] (0,-28)--(28,0)--(0,28)--(-28,0)--cycle;
+  \node[inner sep=0,text=GoldMark,font=\sffamily\bfseries\fontsize{\fpeval{22*#3}bp}{\fpeval{24*#3}bp}\selectfont] at (0,0){Z};
+\end{scope}}
+\newcommand{\Portraits}[3]{\node[anchor=north west,inner sep=0,outer sep=0] at (#1,#2) {\includegraphics[height=#3bp]{assets/conversion-plate.png}};}
+\newcommand{\Doc}[4]{\begin{scope}[shift={(#1,#2)},scale=#3]\path[fill=#4,draw=Ink,line width=1.6bp,rounded corners=3bp](-23,-29)--(9,-29)--(23,-15)--(23,29)--(-23,29)--cycle;\draw[Ink,line width=1.6bp](9,-28)--(9,-15)--(22,-15) (-14,-4)--(13,-4) (-14,5)--(13,5) (-14,14)--(5,14);\end{scope}}
+\newcommand{\PassMark}[3]{\fill[Forest] (#1,#2) circle(#3bp);\draw[Paper,line width=2.2bp] (#1-#3*.5,#2)--(#1-#3*.12,#2+#3*.34)--(#1+#3*.52,#2-#3*.35);}

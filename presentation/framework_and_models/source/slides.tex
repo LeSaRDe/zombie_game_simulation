@@ -1,0 +1,424 @@
+\documentclass[aspectratio=169]{beamer}
+\input{theme.tex}
+\title{Zombie Game Simulation Framework}
+\hypersetup{pdftitle={Zombie Game Simulation Framework},pdfsubject={Responsible AI-driven development of the Zombie Game Simulation Framework and its learned policies},pdfauthor={Misericordia University / Mathematical Science Department}}
+\begin{document}
+
+\begin{frame}[plain]\WideStart{streets}{}{}
+\fill[LogoPaper,rounded corners=2bp] (54,36) rectangle (166,104);
+\node[inner sep=0,anchor=north west] at (63,43) {\includegraphics[width=94bp]{assets/mu-logo.png}};
+\T{54}{165}{510}{53}{\bfseries Zombie Game}
+\T{54}{231}{540}{48}{\bfseries Simulation Framework}
+\draw[GoldMark,line width=2bp] (56,318)--(124,318);
+\T{54}{348}{484}{24}{Building the simulator and training\\its decision models with AI}
+\Stop\end{frame}
+
+\section{Working with AI}
+\begin{frame}[plain]
+\PartTitle{streets}{158}{960}{Working with AI}
+\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{Where can AI assistance save work?}
+\Doc{162}{267}{1.6}{Oat}
+\C{162}{337}{220}{20}{\bfseries One reviewed rule}
+\draw[Ink,line width=1.5bp] (216,267)--(335,267) (335,177)--(335,355);
+\foreach \y in {177,266,355}{\A{335}{\y}{476}{\y}}\Doc{518}{177}{0.78}{Sky}
+\T{570}{162}{315}{24}{Update the engine}
+\Doc{518}{266}{0.78}{GreenPanel}
+\T{570}{251}{315}{24}{Draft boundary tests}
+\Doc{518}{355}{0.78}{Peach}
+\T{570}{340}{315}{24}{Explain the rule}
+\Q{54}{449}{858}{19}{AI drafts the connected changes. An engineer checks that all three express the same deadline.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{How does a language model learn to answer?}
+\T{58}{157}{260}{13}{\color{Forest}\bfseries 01   /   PRETRAINING}
+\T{356}{157}{250}{13}{\color{Forest}\bfseries 02   /   FEEDBACK}
+\T{661}{157}{250}{13}{\color{Forest}\bfseries 03   /   GENERATION}
+\fill[Sky,rounded corners=12bp] (55,213) rectangle (286,291);
+\C{171}{233}{219}{23}{A cure succeeds …}
+\A{300}{250}{332}{250}
+\Doc{452}{248}{1.1}{Oat}
+\PassMark{489}{266}{13}
+\A{583}{250}{636}{250}
+\fill[GreenPanel,rounded corners=12bp] (656,213) rectangle (905,291);
+\C{780}{233}{235}{23}{before conversion}
+\C{174}{330}{250}{20}{Predict text tokens. Adjust the weights.}
+\C{473}{330}{245}{20}{Examples and preferences shape responses.}
+\C{779}{330}{249}{20}{Attention uses context to generate the next token.}
+\Q{54}{449}{858}{19}{A coding agent can add a real test result to its context before answering again.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{Three ways a plausible answer can go wrong}
+\Doc{93}{192}{0.65}{Peach}
+\T{144}{175}{280}{21}{\bfseries Ambiguous meaning}
+\A{421}{192}{471}{192}
+\T{495}{171}{405}{20}{At the deadline, does the cure succeed?}
+\Doc{93}{287}{0.65}{Oat}
+\T{144}{270}{280}{21}{\bfseries An unexpected change}
+\A{421}{287}{471}{287}
+\T{495}{266}{405}{20}{Did the assistant enlarge the world to make placement easier?}
+\Doc{93}{382}{0.65}{Sky}
+\T{144}{365}{280}{21}{\bfseries Invented evidence}
+\A{421}{382}{471}{382}
+\T{495}{361}{405}{20}{Which recorded test run supports the claimed pass count?}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{Eight stages, with human review at every step}
+\draw[GoldMark!75!Ink,line width=3bp,-{Stealth}] (118,216)--(782,216) .. controls (933,216) and (933,365) .. (782,365)--(112,365);
+\fill[Forest] (118,216) circle(17bp);
+\C{118}{206}{35}{15}{\color{Paper}\bfseries 1}
+\C{118}{249}{202}{19}{\bfseries Formulate the problem}
+\fill[Forest] (340,216) circle(17bp);
+\C{340}{206}{35}{15}{\color{Paper}\bfseries 2}
+\C{340}{249}{202}{19}{\bfseries Collect resources}
+\fill[Forest] (560,216) circle(17bp);
+\C{560}{206}{35}{15}{\color{Paper}\bfseries 3}
+\C{560}{249}{202}{19}{\bfseries Build a knowledge base}
+\fill[Forest] (782,216) circle(17bp);
+\C{782}{206}{35}{15}{\color{Paper}\bfseries 4}
+\C{782}{249}{202}{19}{\bfseries Define specifications}
+\fill[Forest] (782,365) circle(17bp);
+\C{782}{355}{35}{15}{\color{Paper}\bfseries 5}
+\C{782}{398}{202}{19}{\bfseries Implement}
+\fill[Forest] (560,365) circle(17bp);
+\C{560}{355}{35}{15}{\color{Paper}\bfseries 6}
+\C{560}{398}{202}{19}{\bfseries Test and evaluate}
+\fill[Forest] (340,365) circle(17bp);
+\C{340}{355}{35}{15}{\color{Paper}\bfseries 7}
+\C{340}{398}{202}{19}{\bfseries Iterate}
+\fill[Forest] (118,365) circle(17bp);
+\C{118}{355}{35}{15}{\color{Paper}\bfseries 8}
+\C{118}{398}{202}{19}{\bfseries Evolve}
+\T{55}{452}{850}{17}{Agree on the checks before implementation. Run them when an artifact is ready.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{A review cycle for every stage}
+\fill[Sky,rounded corners=12bp] (55,156) rectangle (422,315);
+\fill[Oat,rounded corners=12bp] (535,156) rectangle (904,315);
+\T{78}{177}{318}{13}{\color{Forest}\bfseries PROJECT OWNER  /  EXAMPLE}
+\Q{78}{209}{317}{25}{“What happens if treatment and conversion finish together?”}
+\T{558}{177}{318}{13}{\color{Forest}\bfseries ASSISTANT}
+\Q{558}{209}{322}{25}{“At equality, conversion takes priority.”}
+\A{429}{235}{527}{235}
+\draw[BlueMark,thick,-{Stealth}] (716,326)--(716,366)--(234,366)--(234,325);\C{480}{371}{800}{19}{The owner reviews the example and corrects the wording until it fits.}
+\Q{54}{449}{858}{19}{For costly work, approve the plan and its budget before the agent begins.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{Where should the coding agent stop?}
+\Doc{160}{233}{1.1}{Sky}
+\A{210}{234}{365}{234}
+\draw[Forest,line width=3bp,rounded corners=8bp] (402,277)--(402,195)--(509,195)--(509,277);\draw[Forest,thick] (411,206)--(499,264) (411,264)--(499,206);\A{543}{234}{699}{234}
+\Doc{765}{233}{1.1}{GreenPanel}
+\C{159}{309}{237}{22}{\bfseries Approved inputs}
+\C{458}{309}{232}{22}{\bfseries Bounded actions}
+\C{768}{309}{242}{22}{\bfseries Independent tests}
+\C{159}{357}{238}{17}{Pin rules and source versions.}
+\C{458}{357}{240}{17}{Scope file writes and compute.}
+\C{768}{357}{250}{17}{Keep expected answers in the harness.}
+\Q{54}{449}{858}{19}{A proposed change to the goal, rules or budget goes back to the owner.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Working with AI}{How do sources become a trusted specification?}
+\T{57}{148}{260}{13}{\color{Forest}\bfseries COLLECT}
+\T{368}{148}{215}{13}{\color{Forest}\bfseries CHECK WITH THE OWNER}
+\T{682}{148}{216}{13}{\color{Forest}\bfseries PRESERVE}
+\Doc{86}{227}{0.65}{Oat}
+\T{126}{204}{182}{19}{Game rules and examples}
+\A{315}{227}{350}{227}
+\T{367}{204}{247}{19}{Resolve equal-time events}
+\A{610}{227}{654}{227}
+\T{680}{204}{220}{19}{Ontology and fixtures}
+\Doc{86}{334}{0.65}{Sky}
+\T{126}{311}{182}{19}{Learning papers and scenarios}
+\A{315}{334}{350}{334}
+\T{367}{311}{247}{19}{Match assumptions to the simulator}
+\A{610}{334}{654}{334}
+\T{680}{311}{220}{19}{Reward and observation contracts}
+\Q{54}{449}{858}{19}{Versioned scenarios and recorded trajectories supply the data for learning and evaluation.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]
+\Transition{The owner has approved the game rules.}{How do we test the engine against them?}
+\end{frame}
+
+\section{Building the simulator}
+\begin{frame}[plain]
+\PartTitle{station}{151}{960}{Building the simulator}
+\end{frame}
+
+\begin{frame}[plain]\Start{station}{Building the simulator}{One identity across a conversion}
+% Crop two windows from the same plate to reserve the central arrow for the transition.
+\begin{scope}
+  \clip (143,137) rectangle (305,342);
+  \Portraits{156}{137}{204}
+\end{scope}
+\begin{scope}
+  \clip (625,137) rectangle (810,342);
+  \Portraits{472}{137}{204}
+\end{scope}
+\draw[BlueMark,line width=1bp] (123,342)--(326,342);
+\draw[GoldMark,line width=1bp] (612,342)--(815,342);
+\C{468}{207}{242}{21}{\bfseries Conversion}
+\A{361}{255}{578}{255}
+\Human{139}{368}{.55}\T{164}{354}{191}{21}{\bfseries Human controller}
+\Zombie{627}{368}{.55}\T{653}{354}{193}{21}{\bfseries Zombie controller}
+\Q{92}{430}{808}{22}{The agent keeps its ID. The new controller starts with fresh memory.}
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{station}{Building the simulator}{An ontology bounds what the assistant can build}
+\Doc{180}{245}{2.0}{Oat}
+\C{181}{337}{250}{21}{\bfseries Reviewed vocabulary}
+\T{355}{164}{535}{32}{\bfseries 29 actions  ·  8 roles}
+\T{355}{228}{530}{21}{OWL checks logical relationships.}
+\T{355}{291}{529}{21}{SHACL checks constraints on recorded examples.}
+\T{355}{360}{531}{20}{A disputed behavior leads back to its source rule and tests.}
+\Q{54}{449}{858}{19}{Formal checks cover selected rules. The review process governs additions.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{station}{Building the simulator}{Does a cure at the conversion deadline succeed?}
+\draw[Ink,thick,-{Stealth}] (193,230)--(868,230);\draw[Ink,thick,-{Stealth}] (193,351)--(868,351);\T{54}{211}{140}{18}{\bfseries At equality}
+\T{54}{331}{140}{18}{\bfseries 1 ns earlier}
+\fill[Clay] (540,230) circle(8bp);
+\fill[BlueMark] (540,351) circle(8bp);
+\fill[Clay] (705,351) circle(8bp);
+\C{540}{171}{418}{22}{Cure and conversion due at 4 s}
+\C{540}{376}{236}{18}{Cure finishes at 4 s}
+\C{718}{296}{318}{18}{Conversion due at 4.000000001 s}
+\T{64}{451}{810}{19}{Conversion takes priority at equality. A cure completed before the deadline succeeds.}
+\T{704}{250}{204}{12}{\color{Muted}Schematic time axis}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{station}{Building the simulator}{From a proposed action to a recorded outcome}
+\Human{161}{244}{1.18}
+\A{235}{246}{360}{246}
+\draw[Forest,line width=2.3bp] (427,208)--(464,221)--(459,251)..controls(454,270) and(431,279)..(427,280)..controls(409,270) and(399,257)..(397,250)--(392,221)--cycle;\PassMark{428}{243}{13}
+\A{520}{246}{651}{246}
+\Doc{743}{243}{1.25}{Oat}
+\C{160}{322}{250}{22}{\bfseries Policy proposes}
+\C{428}{322}{249}{22}{\bfseries Engine resolves}
+\C{744}{322}{242}{22}{\bfseries Coordinator commits}
+\C{160}{365}{231}{18}{Choose a local action.}
+\C{428}{365}{233}{18}{Apply timing and rules.}
+\C{744}{365}{247}{18}{Publish after durable storage.}
+\Q{54}{449}{858}{19}{Acceptance tests exercise the finished framework against expectations agreed in advance.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{station}{Building the simulator}{A valid form is only the start of a ready world}
+\fill[Oat,rounded corners=9bp] (77,153) rectangle(356,415);\draw[Muted,thick] (105,177) rectangle(328,390);
+\foreach \x in {120,136,152,168,184}{\foreach \y in {200,214,228,242}{\fill[BlueMark] (\x,\y) circle(4bp);}}
+\foreach \x in {240,256,272,288,304}{\foreach \y in {301,315,329,343}{\path[fill=GoldMark] (\x,\y-5)--(\x+5,\y)--(\x,\y+5)--(\x-5,\y)--cycle;}}
+\C{216}{427}{300}{13}{Population schematic · 20 m × 20 m}
+\T{415}{168}{450}{13}{\color{Forest}\bfseries HUMAN TESTING EXPOSED THE GAP}
+\T{415}{206}{480}{24}{40 agents. A 15 m gap between species. The form passed, but placement could still fail.}
+\T{415}{316}{449}{13}{\color{Forest}\bfseries REVIEWED CHANGE}
+\T{415}{354}{470}{23}{Prepare the actual state first. Launch reuses it, or the editor explains the failed search.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]
+\Transition{The simulator decides which actions are legal.}{How should an agent choose among them?}
+\end{frame}
+
+\section{Training decision models}
+\begin{frame}[plain]
+\PartTitle{control}{157}{960}{Training decision models}
+\end{frame}
+
+\begin{frame}[plain]\WideStart{control}{Training decision models}{Whose survival counts in the reward?}
+\draw[GoldMark,line width=23bp] (161,270) circle(80bp);
+\draw[BlueMark,line width=23bp,line cap=butt] (161,190)
+  ..controls (205.18,190) and (241,225.82).. (241,270)
+  ..controls (241,314.18) and (205.18,350).. (161,350)
+  ..controls (116.82,350) and (81,314.18).. (81,270);
+\C{161}{250}{145}{30}{\bfseries 75 / 25}
+\fill[BlueMark] (298,226) circle(6bp);
+\T{316}{209}{245}{21}{\bfseries 75\% faction survival}
+\fill[GoldMark] (298,295) circle(6bp);
+\T{316}{279}{245}{21}{\bfseries 25\% individual survival}
+\T{54}{409}{497}{20}{At conversion, individual Human credit ends. Human faction credit continues.}
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{What can a policy see?}
+\fill[Sky,rounded corners=12bp] (56,159) rectangle (443,422);
+\fill[GreenPanel,rounded corners=12bp] (480,159) rectangle (905,422);
+\T{81}{181}{310}{13}{\color{Forest}\bfseries DURING SIMULATION}
+\T{503}{181}{360}{13}{\color{Forest}\bfseries DURING TRAINING}
+\Human{140}{276}{1.05}
+\draw[BlueMark,dashed,line width=1.5bp] (140,276) ellipse (56bp and 46bp);\T{215}{230}{200}{23}{\bfseries Actor}
+\T{215}{273}{201}{18}{Local observations, role and private memory}
+\Zombie{572}{261}{0.75}
+\Human{620}{273}{0.72}
+\T{674}{229}{207}{23}{\bfseries Critic}
+\T{674}{273}{196}{18}{Global state and observed returns}
+\C{247}{373}{342}{18}{Scores candidate actions}
+\C{689}{373}{361}{18}{Estimates future return}
+\Q{54}{449}{858}{19}{The deployed Human and Zombie actors each use local information.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{Three tests before the first training run}
+\fill[BlueMark] (79,199) circle(10bp);
+\T{111}{184}{337}{22}{\bfseries Change only hidden state}
+\A{449}{200}{514}{200}
+\T{540}{185}{349}{21}{Same action probabilities}
+\fill[GoldMark] (79,290) circle(10bp);
+\T{111}{275}{337}{22}{\bfseries Split a wait into two}
+\A{449}{291}{514}{291}
+\T{540}{276}{349}{21}{Same total survival credit}
+\fill[Forest] (79,381) circle(10bp);
+\T{111}{366}{337}{22}{\bfseries Save and reload the actor}
+\A{449}{382}{514}{382}
+\T{540}{367}{349}{21}{Same output on the same input}
+\Q{54}{449}{858}{19}{The independent test harness owns the expected results.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{How experience changes a policy}
+\draw[GoldMark!80!Ink,line width=2bp,-{Stealth}] (180,246)..controls(260,163)and(340,164)..(410,229);\draw[GoldMark!80!Ink,line width=2bp,-{Stealth}](512,243)..controls(606,156)and(686,168)..(748,229);\draw[Forest,thick,-{Stealth}](789,361)..controls(676,450)and(247,449)..(159,364);\Human{151}{247}{1.15}
+\Doc{466}{246}{1.04}{Oat}
+\draw[BlueMark,line width=3bp] (745,271)--(771,247)--(790,255)--(817,218);\fill[BlueMark] (817,218) circle(4bp);\C{151}{315}{251}{22}{\bfseries Play a world}
+\C{462}{315}{253}{22}{\bfseries Estimate advantage}
+\C{785}{315}{234}{22}{\bfseries Update the actor}
+\Q{54}{449}{858}{19}{PPO favors actions with better-than-predicted returns and limits the incentive for large changes.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{Four updates on the local GPU}
+\T{56}{145}{800}{13}{\color{Forest}\bfseries DISTINCT LEARNING DECISIONS PER UPDATE}
+\fill[BlueMark,rounded corners=3bp] (70,247) rectangle (150,381);
+\C{110}{214}{120}{20}{\bfseries 16,073}
+\C{110}{397}{141}{16}{1 · Human}
+\fill[GoldMark,rounded corners=3bp] (213,299) rectangle (293,381);
+\C{253}{266}{120}{20}{\bfseries 9,833}
+\C{253}{397}{141}{16}{2 · Zombie}
+\fill[BlueMark,rounded corners=3bp] (356,223) rectangle (436,381);
+\C{396}{190}{120}{20}{\bfseries 19,017}
+\C{396}{397}{141}{16}{3 · Human}
+\fill[GoldMark,rounded corners=3bp] (499,330) rectangle (579,381);
+\C{539}{297}{120}{20}{\bfseries 6,070}
+\C{539}{397}{141}{16}{4 · Zombie}
+\T{663}{215}{245}{37}{\bfseries 50,993}
+\T{664}{273}{234}{19}{learning decisions across eight complete worlds}
+\Q{54}{449}{858}{19}{The owner approved a pilot with 32 agents per world and 600 seconds of simulated time.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{Which policy changed the outcome?}
+\T{54}{151}{400}{13}{\color{Forest}\bfseries TEST ALL FOUR PAIRINGS}
+\C{265}{199}{150}{17}{Utility Zombie}
+\C{413}{199}{146}{17}{Learned Zombie}
+\T{54}{268}{130}{18}{Utility Human}
+\T{54}{357}{139}{18}{Learned Human}
+\fill[Oat,rounded corners=12bp] (200,244) rectangle (330,308);
+\C{265}{263}{124}{16}{\bfseries Reference}
+\fill[GreenPanel,rounded corners=12bp] (345,244) rectangle (475,308);
+\C{410}{263}{124}{16}{\bfseries Zombie test}
+\fill[Sky,rounded corners=12bp] (200,331) rectangle (330,395);
+\C{265}{350}{124}{16}{\bfseries Human test}
+\fill[Peach,rounded corners=12bp] (345,331) rectangle (475,395);
+\C{410}{350}{124}{16}{\bfseries Joint test}
+\T{554}{197}{342}{13}{\color{Forest}\bfseries EVALUATION ORDER}
+\T{554}{239}{337}{25}{\bfseries 16 validation worlds}
+\A{579}{282}{579}{314}
+\T{554}{344}{344}{25}{\bfseries 16 sealed worlds}\T{554}{397}{340}{15}{Open, scarce-resource, infection and barrier layouts.}
+\Q{54}{449}{858}{19}{Utility is the hand-designed policy. Each pairing runs once in each of four scenario families.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{Both learned policies scored below utility}
+\T{54}{145}{847}{13}{\color{Forest}\bfseries HELD-OUT COHORT SURVIVAL SCORE  /  OPPONENT HELD AT UTILITY}
+\fill[Ink] (75,193) circle(7bp);
+\T{95}{181}{173}{18}{Utility reference}
+\fill[BlueMark] (299,193) circle(7bp);
+\T{320}{181}{209}{18}{Learned policy}
+\draw[Line,thin] (234,222)--(234,391);\C{234}{398}{72}{13}{0}
+\draw[Line,thin] (384,222)--(384,391);\C{384}{398}{72}{13}{0.25}
+\draw[Line,thin] (534,222)--(534,391);\C{534}{398}{72}{13}{0.50}
+\draw[Line,thin] (684,222)--(684,391);\C{684}{398}{72}{13}{0.75}
+\draw[Line,thin] (834,222)--(834,391);\C{834}{398}{72}{13}{1.00}
+\Human{78}{249}{0.5}
+\T{105}{242}{123}{20}{\bfseries Human}
+\fill[Ink] (234,238) rectangle(778.8095,253);\T{787.8094794299706}{235}{88}{17}{0.908}
+\fill[BlueMark] (234,264) rectangle(575.4914,279);\T{584.4913698068049}{261}{88}{17}{0.569}
+\Zombie{78}{335}{0.5}
+\T{105}{328}{123}{20}{\bfseries Zombie}
+\fill[Ink] (234,324) rectangle(359.4821,339);\T{368.48205194054924}{321}{88}{17}{0.209}
+\fill[BlueMark] (234,350) rectangle(322.0343,365);\T{331.03434605169673}{347}{88}{17}{0.147}
+\Q{54}{449}{858}{19}{Each bar averages four held-out worlds. The pilot used one training seed.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{control}{Training decision models}{The trained actors made decisions in the game}
+\fill[Sky,rounded corners=6bp] (53,148) rectangle (466,443);
+\node[anchor=north west,inner sep=0] at (63,155) {\includegraphics[width=393bp,trim=187bp 102bp 727bp 525bp,clip]{assets/installed-models.png}};\Human{544}{208}{0.72}
+\T{596}{196}{295}{20}{\bfseries Human actor selected}
+\Zombie{544}{295}{0.72}
+\T{596}{283}{300}{20}{\bfseries Zombie actor selected}
+\T{502}{372}{388}{21}{In two seconds, the installed actors made five Human and two Zombie decisions.}
+\T{55}{458}{425}{13}{Recorded installation screen from the final pilot.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]
+\Transition{Both trained actors can play the game.}{Did either outperform the utility policy?}
+\end{frame}
+
+\section{Review and discussion}
+\begin{frame}[plain]
+\PartTitle{control}{241}{1420}{Review and discussion}
+\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Review and discussion}{Why did one conversion appear twice?}
+\Doc{159}{219}{1.02}{Oat}
+\Doc{159}{338}{1.02}{Sky}
+\T{213}{206}{241}{19}{Generic commit}
+\T{213}{326}{241}{19}{Detailed causal event}
+\draw[Ink,thick] (421,219)--(486,219)--(486,338)--(421,338);\A{487}{280}{597}{280}\Zombie{698}{271}{1.42}
+\C{703}{320}{304}{25}{\bfseries One transition}
+\Q{54}{449}{858}{19}{The verifier counted both records. The team traced them to one conversion and kept the failed check.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\Start{streets}{Review and discussion}{When would a new policy earn adoption?}
+\T{54}{150}{853}{13}{\color{Forest}\bfseries PROPOSED CRITERIA FOR A REPLICATED STUDY}
+\T{68}{202}{255}{36}{\bfseries ≥ 0.05}
+\T{68}{278}{246}{20}{Gain in cohort survival score}
+\T{360}{202}{255}{36}{\bfseries > 0}
+\T{360}{278}{246}{20}{Lower bound of a paired 95\% interval}
+\T{652}{202}{255}{36}{\bfseries ≤ 0.05}
+\T{652}{278}{246}{20}{Decline in initial-controller survival fraction}
+\PassMark{86}{397}{13}
+\T{117}{384}{766}{22}{Use independent training seeds and fresh held-out worlds.}
+\Q{54}{449}{858}{19}{The current pilot supports keeping utility as the reference.}
+
+\Stop\end{frame}
+
+\begin{frame}[plain]\WideStart{station}{Review and discussion}{Two decisions for discussion}
+\T{54}{151}{545}{14}{\color{GoldMark}\bfseries 01  /  THE CURE DEADLINE}
+\T{54}{182}{531}{26}{\bfseries Does the cure save the Human?}
+\T{54}{225}{521}{19}{Treatment finishes exactly when conversion is due. Which outcome should the engine record?}
+\T{54}{322}{545}{14}{\color{GoldMark}\bfseries 02  /  THE POLICY CHOICE}
+\T{54}{354}{550}{26}{\bfseries What would justify replacing utility?}
+\T{54}{398}{524}{19}{Both learned actors can run in the game. How would you tell whether either improves on the hand-designed policy?}
+\Stop\end{frame}
+
+\begin{frame}[plain]\WideStart{control}{Review and discussion}{Why the cure fails and utility stays}
+\T{54}{151}{540}{14}{\color{GoldMark}\bfseries 01  /  THE CURE DEADLINE}
+\T{54}{182}{545}{26}{\bfseries The Human converts.}
+\T{54}{225}{532}{19}{The cure must finish before conversion. In the paired test, moving the conversion deadline one nanosecond later lets the same cure succeed.}
+\T{54}{322}{545}{14}{\color{GoldMark}\bfseries 02  /  THE POLICY CHOICE}
+\T{54}{354}{545}{26}{\bfseries Keep the hand-designed policy.}
+\T{54}{398}{535}{19}{Against a fixed opponent, both learned actors scored lower. Adoption needs a repeatable survival gain on fresh worlds and across training seeds.}
+\Stop\end{frame}
+\end{document}

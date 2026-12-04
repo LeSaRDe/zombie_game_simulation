@@ -1,0 +1,249 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage{fontspec,xcolor,hyperref}
+\setmainfont{Lato}\setsansfont{Lato}\urlstyle{same}
+\definecolor{Ink}{HTML}{11334A}\definecolor{MUBlue}{HTML}{0068B3}\definecolor{MUGold}{HTML}{C59429}
+\hypersetup{pdftitle={Simulator and decision models | presenter notes},colorlinks=true,urlcolor=MUBlue}
+\setlength{\parindent}{0pt}\raggedright\setlength{\parskip}{7pt}
+\newcommand{\refitem}[1]{{\scriptsize\sffamily\color{MUBlue}#1}\par}
+\begin{document}\color{Ink}
+{\sffamily\large Mathematical Science Department}\par {\LARGE Zombie Game Simulation Framework}\par Presenter notes · 32 slides · 29:30 rehearsal target\par\vspace{8pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 01  /  0:00–0:40}\par
+{\Large Zombie Game Simulation Framework}\par
+This project used AI in two distinct ways. A coding assistant helped turn the project owner’s requirements into a simulator, tests and experiment software. Inside the simulator, reinforcement learning trained two policies that choose actions. Follow what the team had to specify before either kind of AI could produce a result worth interpreting. The street, station and control room are fictional settings for the talk. The installation screen and experiment results come from the project records.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 02  /  0:40–0:46}\par
+{\Large Working with AI}\par
+An assistant can draft the code and tests. The owner decides what the rules mean.\par
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 03  /  0:46–1:51}\par
+{\Large Where can AI assistance save work?}\par
+The advantage here is drafting and comparing related artifacts from one reviewed rule. A small team can afford to explore a specialized simulator and more test cases. The engineer still pays the cost of review. Peng and colleagues measured an advantage for a particular HTTP-server programming task. The project records provide no measurement of development time under a manual alternative.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\href{https://arxiv.org/abs/2302.06590}{Peng et al. · The impact of AI on developer productivity}}
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 04  /  1:51–3:06}\par
+{\Large How does a language model learn to answer?}\par
+Imagine the prompt ends with the words “a cure succeeds if.” The model can generate several plausible continuations from learned patterns. Training changes the weights that assign probabilities to those tokens. During ordinary inference the prompt, retrieved material and tool results change the context while the trained weights normally stay fixed. Procedures vary across model families.\par
+\refitem{\href{https://arxiv.org/abs/1706.03762}{Vaswani et al. · Attention Is All You Need}}
+\refitem{\href{https://arxiv.org/abs/2203.02155}{Ouyang et al. · Training language models to follow instructions with human feedback}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 05  /  3:06–4:21}\par
+{\Large Three ways a plausible answer can go wrong}\par
+Fluent restatement demonstrates what interpretation the assistant expresses. It gives the reviewer no direct view into what the model internally represents. The equality example exposes an ambiguous requirement. An automatic resize and an invented pass count illustrate potential failures. The project’s actual placement correction kept the approved world dimensions.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\nolinkurl{docs/EXACT_PLACEMENT_FIXES.md}}
+\refitem{\nolinkurl{artifacts/issue32-fix/verification.json}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 06  /  4:21–5:46}\par
+{\Large Eight stages, with human review at every step}\par
+Follow the numbered path across the upper row and back along the lower row. Each stage has an output that a human can examine. The team designs expected results before implementation and runs those checks once an implementation exists. Iteration repairs a mismatch with the current goal. Evolution starts a new cycle when the goal itself changes. The following examples map project records onto this reusable process.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 07  /  5:46–6:51}\par
+{\Large A review cycle for every stage}\par
+The dialogue illustrates a review exchange. Use this cycle at all eight stages. A restatement is observable evidence of the interpretation the model will use. A counterexample tests that interpretation. For work with expensive or consequential effects, review the proposed inputs, tools, outputs and stopping conditions first. Return to the restatement whenever the review exposes a mismatch. The owner’s choice of a smaller local pilot is one documented project decision.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 08  /  6:51–7:56}\par
+{\Large Where should the coding agent stop?}\par
+These are design principles for a coding agent and its surrounding tools. The case study implements specific examples. The acceptance harness owns expected outputs. The pilot binds its inputs before training and its selections before sealed tests. It also retains the failed verifier attempt. Together those controls limit what a generated edit or reported result can silently change.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\nolinkurl{tests/task3/ADAPTER_CONTRACT.md}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 09  /  7:56–9:06}\par
+{\Large How do sources become a trusted specification?}\par
+The project’s knowledge base is distributed across versioned documents and executable examples. For a rule dispute, start with the owner’s intent and ontology. For a learning choice, trace the proposal to the method paper, the actual simulator interface and the chosen objective. The MAPPO paper studies cooperative benchmarks. Its results motivate a candidate method while the game requires its own evaluation.\par
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\refitem{\nolinkurl{prompts/task_3_decision_modeling_proposal.md}}
+\refitem{\href{https://arxiv.org/abs/2103.01955}{Yu et al. · The surprising effectiveness of PPO in cooperative, multi-agent games}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 10  /  9:06–9:18}\par
+{\Large How do we test the engine against them?}\par
+We can take a rule the owner has approved and predict the outcome of one event. That prediction becomes an independent check on the engine.\par
+\refitem{\nolinkurl{tests/spec/lifecycle_geometry.py}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 11  /  9:18–9:24}\par
+{\Large Building the simulator}\par
+Follow one individual through conversion to see how the simulator enforces a reviewed rule.\par
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 12  /  9:24–10:34}\par
+{\Large One identity across a conversion}\par
+Point to the matching faces and jacket seams. They represent one agent before and after conversion. The engine owns this transition and preserves the agent’s identifier, so a researcher can follow the same individual across it. The biological state changes, so role availability, model assignment and private controller memory must follow the lifecycle rule. This same distinction matters later when we define individual survival and faction survival.\par
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\refitem{\nolinkurl{docs/ARCHITECTURE.md}}
+\refitem{\nolinkurl{docs/MARL.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 13  /  10:34–11:34}\par
+{\Large An ontology bounds what the assistant can build}\par
+The team used the readable ontology to preserve the owner’s intended meanings. The action catalog names allowed actions and identifies the conditions that govern them. The formal package tests selected logical and data constraints, with positive and negative examples. OWL’s open-world semantics do not by themselves prohibit every unexpected addition. The controlled scope comes from the reviewed catalog, explicit constraints, tests, versioning and the requirement to review changes. The validation record reports 62 expected outcomes within that scope.\par
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\refitem{\nolinkurl{ontology/formal_v0.1/VALIDATION_REPORT.md}}
+\refitem{\nolinkurl{ontology/formal_v0.1/COVERAGE.md}}
+\refitem{\nolinkurl{docs/ONTOLOGY_IMPLEMENTATION_MAP.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 14  /  11:34–12:54}\par
+{\Large Does a cure at the conversion deadline succeed?}\par
+This is one element of the specification closure. The reviewed ontology defines the action, its preconditions, the affected state and timestamp ordering. OWL checks logical relations and SHACL checks constraints on records. The catalog covers 29 actions and eight roles with partial formal coverage. If the implementation cures at equality, trace the observed transition through the handler and the two independent test cases back to the rule.\par
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\refitem{\nolinkurl{ontology/formal_v0.1/COVERAGE.md}}
+\refitem{\nolinkurl{tests/spec/lifecycle_geometry.py}}
+\refitem{\nolinkurl{docs/ONTOLOGY_IMPLEMENTATION_MAP.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 15  /  12:54–14:09}\par
+{\Large From a proposed action to a recorded outcome}\par
+The owner and assistant reviewed the implementation and testing plans. The documented initial implementation followed the formulation, ontology and plan without inspecting the supplied acceptance suite. The subsequent acceptance run used a production adapter. Keeping expectations in an independent harness gave failures diagnostic value. In the I32 record all 543 selected cases passed. The full 1,000-agent, 1,800-second baseline was excluded from that run.\par
+\refitem{\nolinkurl{docs/APPLICATION_VALIDATION.md}}
+\refitem{\nolinkurl{tests/ADAPTER_CONTRACT.md}}
+\refitem{\nolinkurl{docs/ARCHITECTURE.md}}
+\refitem{\nolinkurl{artifacts/issue32-fix/verification.json}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 16  /  14:09–15:14}\par
+{\Large A valid form is only the start of a ready world}\par
+The user’s 20-Human, 20-Zombie scenario exposed a mismatch between the meaning of “valid” and the experience of launching. A constructive placement establishes feasibility, yet exact sampling can exhaust a finite budget. The review preserved the seed, geometry, population and sampler. This correction made readiness a property the software actually checks.\par
+\refitem{\nolinkurl{docs/EXACT_PLACEMENT_ISSUE_REVIEW.md}}
+\refitem{\nolinkurl{docs/EXACT_PLACEMENT_FIXES.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 17  /  15:14–15:26}\par
+{\Large How should an agent choose among them?}\par
+Several actions may be legal at once. Training needs a way to value their consequences for the individual and its faction.\par
+\refitem{\nolinkurl{docs/MARL.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 18  /  15:26–15:32}\par
+{\Large Training decision models}\par
+Learning begins with a choice about whose survival counts.\par
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 19  /  15:32–16:52}\par
+{\Large Whose survival counts in the reward?}\par
+The project owner selected cohort survival balanced with individual survival. The pilot mixed the faction advantage at 0.75 and the individual advantage at 0.25 before normalization. The faction score integrates current population share over time and adds half its share at the endpoint. Individual credit follows the controller’s same-species lifetime. The pilot assigned zero penalty to the opponent’s score. This choice leaves cooperation as an empirical question.\par
+\refitem{\nolinkurl{prompts/task_3_decision_modeling_proposal.md}}
+\refitem{\nolinkurl{training/task3/objectives.json}}
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 20  /  16:52–18:12}\par
+{\Large What can a policy see?}\par
+Two recurrent actors share parameters within species. Each individual keeps its own private memory. Role and capabilities are inputs, so a single Human policy can act differently for a Doctor and a Warrior. A recurrent network summarizes local history and scores a bounded set of neutral candidates. The centralized critic can use global state during learning. Exported actors run on local inputs alone. This is a recurrent adaptation of multi-agent proximal policy optimization, or MAPPO.\par
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{prompts/task_3_decision_modeling_proposal.md}}
+\refitem{\href{https://arxiv.org/abs/2103.01955}{Yu et al. · The surprising effectiveness of PPO in cooperative, multi-agent games}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 21  /  18:12–19:22}\par
+{\Large Three tests before the first training run}\par
+The modeling proposal preceded the test plan and case matrix. The test suite froze inputs and expected outcomes before product implementation. Scalar reward oracles are separate from production tensor code. These examples examine semantics even for a randomly initialized actor. Later GPU qualification exercised 11 of 11 GPU cases with zero skips. That result supports execution correctness. Comparing survival across unseen worlds answers a different question.\par
+\refitem{\nolinkurl{prompts/task_3_testing_plan.md}}
+\refitem{\nolinkurl{prompts/task_3_test_case_matrix.md}}
+\refitem{\nolinkurl{tests/task3/README.md}}
+\refitem{\nolinkurl{docs/marl/GPU_QUALIFICATION.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 22  /  19:22–20:27}\par
+{\Large How experience changes a policy}\par
+The team built the actor, critic and rollout collector as different components. For the selected learning species the collector records decisions from complete worlds. Time-aware reward estimates assign credit across intervals of different lengths. The optimizer combines faction and individual advantages and updates parameters on the GPU. Favoring actions with positive advantage describes the update direction. Repeated updates can still yield a weaker policy on held-out cases. The owner approved a four-update experiment that alternated the learning species.\par
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 23  /  20:27–21:52}\par
+{\Large Four updates on the local GPU}\par
+The owner approved a smaller local GPU pilot after profiling. In each update, parallel workers finished their worlds with a fixed opponent. The training process compared observed returns with the critic’s estimate and used clipped PPO updates to adjust the focal policy. It then alternated species. Complete-world collection can overshoot the target of 4,096 learning decisions per update. Four training passes reused each rollout. The total of 50,993 counts each distinct learning decision once.\par
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/trained.json}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/training/metrics.json}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 24  /  21:52–23:07}\par
+{\Large Which policy changed the outcome?}\par
+The team bound the cases and seeds before training and recorded the four condition-specific selections before sealed testing. The evaluation weights each family equally. A single initialization seed and one sealed layout per family limit inference. Holding the opponent fixed supports a descriptive focal-policy comparison. Changing both policies measures a joint outcome and leaves the contribution of each species unresolved.\par
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/splits/declaration.json}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/summary.json}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 25  /  23:07–24:42}\par
+{\Large Both learned policies scored below utility}\par
+The Human score fell from 0.908016 to 0.569152 when the Zombie opponent stayed at utility. For Zombies it fell from 0.209137 to 0.146724 against utility Humans. Normalized initial-controller lifetimes also fell, from 0.949119 to 0.748232 for Humans and from 0.461259 to 0.404106 for Zombies. The learned pair produced higher scores than the all-utility pair for both species, with both opponents changing. These descriptive results justify retaining utility as the behavioral reference. One seed and four layouts give limited evidence about other training runs or worlds.\par
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/summary.json}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 26  /  24:42–25:37}\par
+{\Large The trained actors made decisions in the game}\par
+The export contains versioned weights, input definitions and checksums. The final demonstration selected both installed actors by artifact identity and used ordinary CPU inference in the GUI. Separate runtime checks exercised the actors on CUDA and verified checkpoint restoration. An actor export supports inference. A full training checkpoint also retains critic, optimizer and random state for a compatible continuation.\par
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/installed.json}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/gui/report.json}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 27  /  25:37–25:49}\par
+{\Large Did either outperform the utility policy?}\par
+Installation shows that the engine can use the learned actors. To judge their choices, we need a comparison against a known policy.\par
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/summary.json}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 28  /  25:49–25:55}\par
+{\Large Review and discussion}\par
+We’ll close with an audit of the pilot and a decision about the learned policies.\par
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 29  /  25:55–26:55}\par
+{\Large Why did one conversion appear twice?}\par
+This is an example of the test itself needing scrutiny. The recorded simulation and reload completed, but a helper miscounted events. The follow-up verified the causal pair, the closed infection episode and replacement of controller memory. Training, sealed evaluation and the original failure all remained traceable. The separate closing checks completed the handoff.\par
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/final-checks-01/status.json}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/final-checks-02/runtime-verification.json}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 30  /  26:55–28:05}\par
+{\Large When would a new policy earn adoption?}\par
+The pilot’s sample size supported a pipeline demonstration. The proposed capability criteria require independent training seeds and an evaluation design with enough held-out worlds. The owner can change the objective, such as testing group behavior, by starting a new formulation and designing measurements before another run. A future study could test alternative explanations for grouping, including attraction to the same resource. A new accepted actor would receive its own artifact identity.\par
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\refitem{\nolinkurl{prompts/task_3_gpu_study_handoff.md}}
+\clearpage
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 31  /  28:05–28:55}\par
+{\Large Two decisions for discussion}\par
+Give the audience time to discuss each decision. For the cure, ask why the order of events matters when the clock shows the same time. For the policy, ask why a successful installation provides different evidence from a survival comparison against a fixed opponent. Invite one answer to each question before advancing.\par
+\refitem{\nolinkurl{prompts/zombie_game_plans.md}}
+\refitem{\nolinkurl{ontology/zombie_game_ontology_v0.1.md}}
+\refitem{\nolinkurl{docs/marl/GPU_TRAINING_GUIDE.md}}
+\vspace{10pt}
+{\color{MUGold}\rule{1in}{1pt}}\par
+{\sffamily\bfseries\color{MUBlue}SLIDE 32  /  28:55–29:30}\par
+{\Large Why the cure fails and utility stays}\par
+Accept conversion in the equal-time case. A four-second cure succeeds in the companion test when conversion is due at 4.000000001 seconds. For the policy choice, keep utility. Across four held-out worlds the Human cohort score fell from 0.908 to 0.569 against utility Zombies. The Zombie score fell from 0.209 to 0.147 against utility Humans. A new study would need independent training seeds, fresh held-out cases, at least 0.05 cohort-score improvement, a paired 95\% lower bound above zero, and at most 0.05 loss in initial-controller survival fraction.\par
+\refitem{\nolinkurl{tests/spec/lifecycle_geometry.py}}
+\refitem{\nolinkurl{docs/MARL.md}}
+\refitem{\nolinkurl{artifacts/task3/gpu-study-v1/candidate-04/summary.json}}
+\end{document}

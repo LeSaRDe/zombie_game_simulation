@@ -119,3 +119,5 @@ An initial version of the slides has been created, and is in the folder "present
 - You must implement the slides using LaTeX.
 
 **Issues:**
+- Much better now. Just one more issue: Can you insert some "title" and "separator" slides for each main section and between sections?
+- Addressed in the [revised slides](../presentation/framework_and_models/slides.pdf). Section title slides and PDF bookmarks open the four main sections on slides 2, 11, 18 and 28. Slides 10, 17 and 27 connect adjacent sections with a question. The 32-slide presentation has a rehearsal target of 29 minutes 30 seconds.
