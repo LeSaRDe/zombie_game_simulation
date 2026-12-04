@@ -63,7 +63,7 @@ A test suite specific to the decision-making models has been created.
 
 The decision-making models have been implemented and tested.
 
-The current step is to train the first non-trivial version of the decision-making models using GPU and parallelism techniques, and create a step-by-step guide for modeling training, testing, and evaluation.
+Two decision-making models have been trained, one for humans, and the other for zombies.
 
 **Requirements:**
 - The main purpose of this step is to ensure the pipeline for the model training, tesing, and evaluation with GPU and parallelism technique is so ready.
@@ -73,35 +73,49 @@ The current step is to train the first non-trivial version of the decision-makin
 - If you have questions during the generation, you must ask me before continuing.
 
 
-### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework
-In this side task, you must create a set of themed slides for presenting the entire work of developing the Zombie Game Simulation Framework from top to bottom. 
+### [SIDE TASK]: Create Presentation Slides for Developing Zombie Game Simulation Framework and Decision-Making Models
+In this side task, you must create a set of themed slides for presenting the entire work of developing the Zombie Game Simulation Framework, as well as training the decision-making models, from top to bottom. 
 
 An initial version of the slides has been created, and is in the folder "presentation".
 
 **Requirements:**
-- The theme must follow the theme of Misericordia University (MU). A few themed logos for MU can be found in the folder "presentation/images". In general, the color pattern of MU is the combination of blue, gold, and white. You can find those colors from the aforementioned images. You must propose the theme to be implemented.
-- We also need to add the Mathematical Science Department into the theme explicitly. You will proposed how to implement this part. 
+- The theme must follow the theme of Misericordia University (MU). A few themed logos for MU can be found in the folder "presentation/images". In general, the color pattern of MU is the combination of blue, gold, and white. You can find those colors from the aforementioned images. You must propose the theme to be implemented. Your design must look elegant and high-end and cool enough.
+- We also need to add the Mathematical Science Department into the theme explicitly. You will propose how to implement this part. 
 - The presentation is planned to be around 15-30 minutes. You will determine the number of slides.
-- The main motivation and purpose are to demonstrate and let people understand how to practice AI-driven software development in complex projects in a responsible and controlled way. 
-- The content must cover the entire development procedure:
-  - Problem Formulation: Ensure Human and AI are on the same page about what to be developed.
-    - Human: Propose project decription -> AI: Problem formulation -> Human: Review problem formulation
-  - Ontology Formalization: Define a bounded scope for all considered concepts and relations in the development.
-    - AI: Propose an ontology formalization plan -> Human: Review plan -> AI: Ontology generation and validation
-  - Implementation Planning: Ensure the development will follow a determined plan consistent with the problem formulation and the ontology.
-    - AI: Propose an implementation plan -> Human: Review plan -> AI: Finalize the plan
-  - Test Suite: Create a comprehensive test suite consistent with the problem formulation and the ontology before the implementation.
-    - AI: Propose a testing plan -> Human: Review plan -> AI: Implement the test suite
-  - Implementation: Concretely implement the framework.
-    - AI: Implement the framework following the problem formulation, the ontology, and the implementation plan, without looking at the test suite -> AI: Test the implementation against the test suite, fix issues in failures, and deliver the first version -> Human: Test the implementation from human perspectives, and iterate with AI to refine the implementation.
-  - Documentation & Others: Create necessary deliverables to make humans fully understand the entire development procedure and the implementation.
-    - AI and Human will create the documents, visualizations, interpretations, and other items in helping humans understand the development and the deliverables, interactively.
-  - You may also explain how modern AI models, like you, work in and are trained for software development, in a brief, intuitive, and super friendly way. 
-  - If there are other relevant topics you believe should be introduced, if any, you must propose. 
-- You must implement the slides using LaTex.
-- You must explain a bit more (but not verbose) about how modern AI models are trained and how they work in general.
-- You must explain a bit about why AI-driven software development is actully needed in the near future, especially on the point that many tasks become addressable now with AI compared with traditional software development, and why humans cannot be and will not be replaced by AI during software development, especially on the point that Computer Science and related areas are becoming even more important than ever before rather than fading out.
+- The main motivation and purpose are to demonstrate how to practice AI-driven software development and modeling in complex projects in a responsible and controlled way. 
+- The major topics of the presentation are as follows. And, you must expand those topics with details and develop slides for them.
+  - Why do we need to use AI to develop software and models? Why is AI-driven development is superior to traditional methods?
+  - You must briefly explain how modern AI models are created and trained and how they work. This is a very necessary background for people to understand what modern AI is.
+  - AI-driven software development and modeling can be challenging due to the facts that AI actually does not understand semantics in human languages, and thus AI may not understand your needs or requirements precisely, and AI may not strictly follow human commands and introduce unexpected items, and AI may produce hallucinations during the generation. 
+  - The goal of principled and canonical AI-driven software development and modeling is to enforce a generic healthy, responsible, and controlled development and evolution process. Following this process, humans can keep using AI to develop and evolve responsible software and models without losing control. 
+  - AI-driven software development and modeling must be regulated and ruled through principled and canonical control processes, together with some special designs for AI agentic systems. 
+  - A general pipeline for AI-driven development is as follows:
+    - **Problem formulation**
+      - Human and AI collaborate to formulate and formalize the problem to be addressed
+    - **Resource collection**
+      - Relevant data
+      - Literature for knowledge base
+      - Other materials for background and scenarios
+    - **Knowledge base construction**
+      - Construct a credible and trustworthy knowledge base for addressing the problem
+    - **Specification definition**
+      - Define a closure of concept and relation specifications of the software and/or models to be developed, using verifiable tools, such as ontologies, to validate concepts and relations to be involved in the solution, to ensure no unexpected items will be introduced and to enable backtracking when issues occur.
+    - **Implementation**
+      - AI will develop the desired software and/or models following the problem formulation, the knowledge base, and the specifications.
+    - **Testing and Evaluation**
+      - AI-generated software and models will be tested and evaluated against comprehensive test suites generated by AI and/or humans before implementation.
+    - **Iteration**
+      - Human and AI will keep collaborating to identify and resolve issues in the implementations. 
+    - **Evolution**
+      - Human and AI will keep collaborating to make the software and models evolve, fulfilling new requirements. 
+    - For each step in the pipeline above, a general working cycle is applied:
+      - Humans specify and describe requirements using a human language.
+      - AI reads the requirements, formulates the requirements, and outputs human-language texts. These text outputs are a representation of the latent statistics inside AI encoding the human input. 
+      - Humans review the AI-generated formulation to confirm the semantics in the original requirements has been well encoded inside AI. If misalignment occurs, humans must send AI more inputs to correct what AI encodes, until humans approve the AI-generated formulation. 
+      - For some steps, such as Knowledge Base Construction, Implementation, and Testing and Evaluation, humans may also ask AI to generate a plan beforehand, and humans will review the plan until satisfied, and finally send AI commands to actually start the generation. 
+  - You must present how the Zombie Game Simulation Framework was created together with me following the above pipeline.
+  - You must present how the decision-making models were created and trained together with me following the above pipeline.
+- Graphics are highly encouraged in slides to tell stories in a more friendly and accessible way. 
+- You must implement the slides using LaTeX.
 
 **Issues:**
-- The current theme does not look elegant or high-end enough. Rather, it looks mediocre to me. You must refine the theme, including colors, backgrounds, fonts, and layouts. 
-- The screenshots of the simulation GUI look rather weirdly outstanding. People could get confused about what those screenshots are supposed to express. You need to make them look more informative and intuitive.
